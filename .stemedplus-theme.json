@@ -9,6 +9,10 @@
     {
       "file": "site/open/index.html",
       "logo": "../stemedplus-commons-logo-white.png"
+    },
+    {
+      "file": "site/build/index.html",
+      "logo": "../stemedplus-commons-logo-white.png"
     }
   ]
 }
