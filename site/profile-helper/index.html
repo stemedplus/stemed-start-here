@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile Helper · STEMEd+ Commons</title>
+<meta name="description" content="Turn your CV into ready-to-paste sections for your STEMEd+ Commons profile. Your CV is read in your browser and never uploaded.">
+<link rel="stylesheet" href="../stemedplus-theme.css">
+<style>
+:root{--bg:#f2f7f2;--card:#fff;--ink:#0f1a0f;--body:#3a463a;--muted:#5b675b;--line:#d3e3d3;--g:#014704;--rust:#993319;--pale:#e7f1e7}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{background:var(--pale);border-bottom:1px solid var(--line);padding:40px 20px 32px}
+.hero .in{max-width:860px;margin:0 auto}
+.hero h1{color:var(--ink);font-size:clamp(30px,4.2vw,42px);line-height:1.12;margin:0 0 10px}
+.hero p{font-size:18px;margin:0 0 6px}
+.lock svg{flex-shrink:0}
+.lock{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;color:var(--ink)}
+main.helper{max-width:860px;margin:0 auto;padding:24px 20px 56px}
+.drop{display:block;background:var(--card);border:2px dashed #9fbf9f;border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--g);background:#f7fbf7}
+.drop strong{color:var(--ink);font-size:19px;display:block;margin-bottom:4px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop .alt{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.drop .pick{display:inline-block;margin-top:12px;background:var(--g);color:#fff;font-weight:700;border-radius:8px;padding:9px 18px}
+.drop:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.status{margin:14px 2px 0;min-height:1.6em;color:var(--ink)}
+.status.err{color:var(--rust);font-weight:600}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 22px;margin:22px 0}
+.steps h2{font-size:18px;color:var(--ink);margin:4px 0}
+.steps ol{margin:6px 0 4px;padding-left:22px}
+#results[hidden]{display:none}
+.field{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+.field .top{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.field h3{margin:0;color:var(--ink);font-size:19px}
+.field .note{margin:2px 0 10px;font-size:14px;color:var(--muted)}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:2.4em;background:#fbfdfb;color:var(--ink);font-size:15px;max-height:340px;overflow:auto}
+.box:focus{outline:3px solid var(--g);outline-offset:1px}
+.box ul{margin:0;padding-left:20px}.box li{margin:3px 0}
+.box:empty::before{content:attr(data-empty);color:var(--muted)}
+.nudge{margin:8px 0 0;font-size:14px;color:var(--rust);font-weight:600}
+.copy{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--g);background:#fff;color:var(--g);border-radius:8px;padding:5px 14px;cursor:pointer;min-height:36px}
+.copy:hover{background:var(--pale)}.copy.done{background:var(--g);color:#fff}
+.copy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:10px 16px}
+.kv label{display:block;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.kv .row{display:flex;gap:6px}
+.kv input{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);background:#fbfdfb}
+.kv .copy{padding:4px 10px}
+.limit{font-size:14px;color:var(--muted)}.limit select{font:inherit;font-size:14px;margin-left:4px}
+.sub{margin:14px 0 6px;color:var(--ink);font-size:16px}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{display:inline-flex;align-items:center;gap:6px;background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px;color:var(--ink);font-size:15px}
+.tags li.offer{background:#e6f0e6;border-color:#014704}
+.tags li.need{background:#f8ece8;border-color:#993319}
+.tags .copy{min-height:30px;padding:2px 10px;font-size:13px}
+.tags .rm{font:inherit;font-size:18px;line-height:1;border:0;background:none;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:50%}
+.tags .rm:hover{color:var(--rust)}.tags .rm:focus-visible{outline:2px solid var(--ink)}
+.addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.addrow label{font-weight:700;color:var(--ink);min-width:5.5em}
+.addrow input{flex:1;min-width:12rem;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fbfdfb}
+details.other{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:14px 0}
+details.other summary{cursor:pointer;color:var(--g);font-weight:700}
+details.other h4{margin:14px 0 4px;color:var(--ink)}
+.again{margin-top:22px}
+.fine{font-size:14px;color:var(--muted);margin-top:28px}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAGsUlEQVR4nO2bbVAV1xnHf2fvBVQwjDrYWBzUoo4lqFhlMhJjBBzhmowvqTMqpWkN6odmRhMSE9NO0qhNapzYTNJIbNr4EtGZNmpGlPCmwaixscJlAK0vECQVNRa1gCDgvezph8RU3V3u3svlLhV/H5/nvPzPs2fP666gM6YThRI0Wwj5ODAcGAqEdprHelqAOqBWIvYhXXso5LxRYqFrfYJIxW17VUqRAdi6U20AUAVilypcL5JP7d1ObQBm2OYIIbYBYYFSGCCuSyHTye/Iud1459NNCVouBJuAkECrCwAhAjGfUbYGqtVjt4z/6wHfPvldgGKVwgChSiHn3uoJ3wbAwVCh2k/dg93eiOtSdY+hiIsKgKLaVveixgP0VxTbKgDBdKKEzV5zD4z23tIhFfdwBXvQnF7YeAAbatBsRUjpsFqJVQgpZyogR1otxDIE0QqIB63WYSGRSi8b/e8m7F5f9HjkfgCsFmA19q5kHvnDaBzxqTw85mGih0QzoP8A7IqdxhuNXLp2ieNnSiguL+bwiSNIKf2n2o8IkWL3Wln86Em88fTrJI1PRAj9I4XbOVN3lt/teJ3tn+3wVWe34XUAVj31Gr9esBKb4v3icfcXn5D+5lO03WzzOm934dUYsH7pW7yS9hufGg/w5CNz2fnK33zO3x2Y7gGO+FRy1+z1S6XLspbzXk6WqbRCCJY4MjT23GN5XLh6octaTAfAuaGEuOjxuj6X20XuPz6l+uJX3Gi/wYgHhzMz3sGgBwbppq9vrCcyLQp3h9tjvYpQcOe1a+wzXk5lf9kBM9I7xdQs8OOoMYaNP/dNLckvTaf28td32MP6hvHB8o0smDZfkyciPILE8dMocu73VbffMDUGxA6LNfSt2b5G03iA5tZmFq3PoL6xXjdf3I/0AxpoTPWAHwwYbOi70nTV0Nfuamd19hrGjhin8ekFzQpMBaCxpcnQt3L+SxSXH6SlrUXXv2Hv+76rCwCmXgFntdPQlxAzmbKsUpY4MogIj/CntoBgehYo3XCcCdFxnaZRpUp5TQWHTxzh6MmjFJcfNBwD7iYpLhFFaJ+HEIKCN/I09pUfvoyzuky3rJKqUhqaG0zVazoAj8ZOYf/aQoLsQaYK5ruAOKvK2Fq0lW0HttN0w/hVaslpom9wX9Nld8a0FUkcqjxsKq3pleDhE0d4+g+LaXdp52TDwoXCpNET+eMz71K1+TRLZy42nTdQeLUU3v7ZDqZkTuXvp770uqKI8Ag2LnufrSs296ilsNfnAaVVTqZkTiVxRTJbij7i8n8ue5X/58nprFv8prfVdhs+bYfvLEAQO+whpsQ+QkJMAklxiQwZOKTTPKpUmfhMPOU1Fd/b9q7eQ0iQ9k5WCEFyXJLG7qwu49r1a7rlP/+nF6isPWFSfxcDoMe4EWNZlLKIJY4M+oX0003zXk4Wy7KWeyzL8r1Av5B+JMRM1vUdrPhcd0NTca6S5zZmkn0gm+J1Bwjrqz14fmzcVF81+xWPAQjtE0rh7/N1fbFLx/HPf50yzFta5SS/pIB5j/5U4xsysGdcR3gcBK80XTGc+tKS0jxWENpH/5Oi1vZWM/q6HY8BkFLy5eljur4X5mUyN2GOYd6F0xaQMmmGru98fZ03OrsNU5uh3Ud289hY7TsbbA9m16sfU+TcT5GziHPf1NLuamfY4ChmTZ7F9AnJhoemBSUFXVfvB0zNAqF9Qjn5QQVRg6P8UmnrzVZiFo/l63973hIrQuHsptMa+y/e+iVfnDzaZS2mp8HUSSnsee0Tr/YCRqz484us3/V2l8vxB6ZXgvklBaStTe/ykfbav67rMY3Hl4XQqMiRvPurd0iZqD+4GXH2QhXPbcwk77j+lGoVPq8ER0eOYmHiQhJiJvOTkRM0J8BtN9uoOFdJSVUpOw/t5PPKQz3yesxvS2G7zU54aDjB9mAamhtovdkz5nlPdOly9HbcHW6udnJA2lPp9dfj9wNgtQCruR8AqwVYzf0AAM1Wi7CQJgW4aLUKC7moADVWq7AMSY0iEblW67AKidinIF17gA6rxViAG5trr0Ih54WUW6xWE2iElB+SR50CoAZ3/Ba4brWoANKkio5VfL8O2McFKeX8XvIqqFLKdAq4xB3/Cn0lqxllaxCQYvhL7f8/qpTiWQrd224ZtA1Ntc0SUmQD/QOtrptpklL+jMKOfbcbtRf11fIMo9W/KKoSgmDiPbBcVgUiW+KeQ6HUfOzUeVd3MBQ1aLZAPg6M+O73+Z7+i00zUIekRioiF+HKIQ/Da6j/AqoDKglp5Ez1AAAAAElFTkSuQmCC"></head><body>
+<div class="sp-bar"><div class="sp-in"><a class="sp-logo" href="https://stemedplus.org/"><img src="../stemedplus-commons-logo-white.png" alt="STEMEd+ Commons home" width="263" height="91"></a><input type="checkbox" id="sp-menu-toggle" class="sp-toggle"><label for="sp-menu-toggle" class="sp-burger"><span class="sp-burger-icon" aria-hidden="true"></span>Menu</label><nav class="sp-nav" aria-label="STEMEd+ Commons"><ul class="sp-top"><li><a href="https://stemedplus.github.io/stemed-start-here/">Why STEMEd+?</a></li><li class="sp-has sp-has-mega"><button type="button" class="sp-label" aria-haspopup="true">Find</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega"><div class="sp-group"><p class="sp-head">Careers &amp; Learning</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/">Jobs</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/">Graduate Programs</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/">Professional Development</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html">Where to Publish</a></li></ul></div><div class="sp-group"><p class="sp-head">Research &amp; Funding</p><ul><li><a href="https://stemedplus.github.io/stemed-funding/">Funding</a></li><li><a href="https://stemedplus.github.io/stemed-awards/">Awards</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/">Digest</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/">Conferences</a></li><li><a href="https://stemedplus.github.io/stemed-deadlines/">Deadlines</a></li></ul></div><div class="sp-group"><p class="sp-head">People &amp; Communities</p><ul><li><a href="https://stemedplus.github.io/stemed-collaborators/">Find Collaborators</a></li><li><a href="https://stemedplus.org/stemed-groups/">STEMEd+ Groups to Join</a></li><li><a href="https://stemedplus.org/sites/">STEMEd+ Sites to Explore</a></li><li><a href="https://stemedplus.profile.hcommons.org/members/">STEMEd+ Members</a></li></ul></div><div class="sp-group"><p class="sp-head">Library</p><ul><li><a href="https://works.hcommons.org/collections/stemedplus/records?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Library</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Build</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-one"><div class="sp-group"><p class="sp-head">For You &amp; Your Team</p><ul><li><a href="https://stemedplus.profile.hcommons.org/edit-profile/">Set Up Your STEMEd+ Profile</a></li><li><a href="https://stemedplus.org/stemed-groups/create/step/group-details/">Create a STEMEd+ Group</a></li><li><a href="https://stemedplus.org/sites/create/">Create a STEMEd+ Site</a></li><li><a href="https://stemedplus.org/contact-us/">Request a STEMEd+ Collection</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Share</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small"><div class="sp-group"><p class="sp-head">Your Work</p><ul><li><a href="https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1">Add a Work to the STEMEd+ Library</a></li><li><a href="https://works.hcommons.org/collections/stemedplus-data/?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Data</a></li></ul></div><div class="sp-group"><p class="sp-head">Opportunities</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/#add">Post a Job</a></li><li><a href="https://stemedplus.github.io/stemed-funding/#add">Share a Funding Opportunity</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/#add">Add a Conference</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/#add">Add a Professional Development Program</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/#add">Add a Graduate Program</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html#add">Suggest a Journal</a></li></ul></div></div></li><li class="sp-has"><a href="https://stemedplus.org/about/">About</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-three"><div class="sp-group"><p class="sp-head">Who We Are</p><ul><li><a href="https://stemedplus.org/about/">About STEMEd+</a></li><li><a href="https://stemedplus.org/vision-research/">Vision &amp; Research</a></li><li><a href="https://stemedplus.org/governance/">Governance</a></li><li><a href="https://stemedplus.org/collaborate/">Partner with Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Get Help</p><ul><li><a href="https://stemedplus.org/stemed-commons-frequently-asked-questions/">FAQ</a></li><li><a href="https://support.hcommons.org/">Help &amp; Support</a></li><li><a href="https://stemedplus.org/contact-us/">Contact Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Policies</p><ul><li><a href="https://about.hcommons.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service<span class="sp-sr"> (opens in a new tab)</span></a></li><li><a href="https://stemedplus.org/privacy/">Privacy Statement</a></li><li><a href="https://about.hcommons.org/guidelines-for-use/" target="_blank" rel="noopener">Guidelines for Use<span class="sp-sr"> (opens in a new tab)</span></a></li></ul></div></div></li><li class="sp-btn"><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li></ul></nav><a class="sp-login" href="https://stemedplus.org/wp-login.php">Log in</a></div></div>
+<header class="hero"><div class="in">
+<h1>Fill in your STEMEd+ profile from your CV</h1>
+<p>Drop in your CV and get each profile section ready to paste: About, Education, Upcoming Talks, Projects, Publications, Memberships and more.</p>
+<span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#014704" d="M12 1a5 5 0 0 0-5 5v4H5v13h14V10h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Your CV stays on your computer. It is read by your browser and never uploaded.</span>
+</div></header>
+<main class="helper" id="main">
+<label class="drop" id="drop">
+  <strong>Choose your CV, or drag it here</strong>
+  Use a Word file (.docx) or plain text (.txt) for the best results. For an older .doc file, save it as .docx first.
+  <span class="alt">A PDF works too, but tables and some headings may come out jumbled.</span>
+  <input type="file" id="file" accept=".docx,.txt,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+  <span class="pick" aria-hidden="true">Choose a file</span>
+</label>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+
+<section class="steps" aria-labelledby="how">
+<h2 id="how">How to use it</h2>
+<ol>
+<li>Choose your CV above. Check each box below and fix anything that came out wrong; you can type in every box.</li>
+<li>Open your <a href="https://stemedplus.profile.hcommons.org/">STEMEd+ profile</a> and click the green <b>Edit</b> button.</li>
+<li>Copy each section here and paste it into the matching section of your profile. Lists paste as lists.</li>
+<li>Upload the CV itself in the profile's CV field, then click the green <b>Save</b> button at the top.</li>
+</ol>
+</section>
+
+<div id="results" hidden>
+  <section class="field" aria-labelledby="h-basic">
+    <div class="top"><h3 id="h-basic">Name, title, affiliation and links</h3></div>
+    <p class="note">These go in the boxes at the top of the Edit page.</p>
+    <div class="grid" id="basics"></div>
+  </section>
+  <div id="sections"></div>
+  <details class="other" id="otherwrap"><summary>Other parts of your CV</summary>
+    <p class="note">Profiles has no separate place for these. You can copy pieces into About or Projects if you like.</p>
+    <div id="other"></div>
+  </details>
+  <p class="again"><button class="copy" type="button" id="again">Start over with another CV</button></p>
+</div>
+
+<p class="fine">This helper finds sections by their headings, such as Education or Publications, so unusual layouts may need more fixing. To make a plain text file, open your CV in Word and choose File → Save As → Plain Text (.txt). It works offline once loaded, and nothing you choose or type here is stored or sent anywhere. Questions or ideas: <a href="https://stemedplus.org/contact-us/">contact us</a>.</p>
+</main>
+<footer class="sp-footer"><div class="sp-fin"><p><strong>This site is part of <a href="https://stemedplus.org/">STEMEd+ Commons</a>, a Commons within <a href="https://hcommons.org/">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271">OAC-2226271</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946">DRL-2321946</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819">OAC-2531819</a> and by Michigan State University through the <a href="https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support">Jenison Fund</a>.</p></div><script data-goatcounter="https://stemedplus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></footer>
+
+<script src="vendor/jszip.min.js"></script>
+<script src="cvparse.js"></script>
+<script type="module">
+import * as pdfjs from "./vendor/pdf.min.mjs";
+pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", import.meta.url).href;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+// ---------- reading Word files ----------
+const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+function wText(node) {
+  let out = "";
+  const walk = (n) => {
+    for (const c of n.childNodes) {
+      if (c.namespaceURI !== W) { walk(c); continue; }
+      if (c.localName === "r") {
+        // Single-letter superscripts are trainee or footnote marks ("Smith, J.t"); leave them out.
+        const va = c.getElementsByTagNameNS(W, "vertAlign")[0];
+        if (va && va.getAttributeNS(W, "val") === "superscript" && c.textContent.trim().length <= 1) continue;
+        walk(c);
+      }
+      else if (c.localName === "t") out += c.textContent;
+      else if (c.localName === "tab") out += "\t";
+      else if (c.localName === "br" || c.localName === "cr") out += " ";
+      else if (c.localName === "del" || c.localName === "instrText") continue;
+      else walk(c);
+    }
+  };
+  walk(node);
+  return out;
+}
+async function readDocx(buf) {
+  const zip = await JSZip.loadAsync(buf);
+  const parse = async (name) => { const f = zip.file(name); return f ? new DOMParser().parseFromString(await f.async("string"), "application/xml") : null; };
+  const doc = await parse("word/document.xml");
+  if (!doc) throw new Error("This doesn't look like a Word document.");
+  const levels = {};
+  const styles = await parse("word/styles.xml");
+  if (styles) for (const s of styles.getElementsByTagNameNS(W, "style")) {
+    const id = s.getAttributeNS(W, "styleId"), nm = s.getElementsByTagNameNS(W, "name")[0];
+    const name = nm ? (nm.getAttributeNS(W, "val") || "").toLowerCase() : "";
+    const ol = s.getElementsByTagNameNS(W, "outlineLvl")[0];
+    let lvl = /^heading 1$|^title$/.test(name) ? 1 : /^heading [2-9]$/.test(name) ? 2 : 0;
+    if (!lvl && ol) lvl = +ol.getAttributeNS(W, "val") === 0 ? 1 : 2;
+    if (lvl) levels[id] = lvl;
+  }
+  const blocks = [];
+  const body = doc.getElementsByTagNameNS(W, "body")[0];
+  const visit = (el) => {
+    for (const c of el.children) {
+      if (c.localName === "p") {
+        const ps = c.getElementsByTagNameNS(W, "pStyle")[0];
+        const st = ps ? ps.getAttributeNS(W, "val") : "";
+        blocks.push({kind: "p", text: wText(c), level: levels[st] || 0});
+      } else if (c.localName === "tbl") {
+        const rows = [];
+        for (const tr of c.children) if (tr.localName === "tr")
+          rows.push([...tr.children].filter((tc) => tc.localName === "tc").map((tc) => wText(tc)));
+        blocks.push({kind: "table", rows});
+      } else if (c.localName === "sdt" || c.localName === "sdtContent" || c.localName === "customXml") visit(c);
+    }
+  };
+  visit(body);
+  let header = "";
+  for (const name of Object.keys(zip.files).filter((n) => /^word\/header\d*\.xml$/.test(n)).sort()) {
+    const h = await parse(name); if (h) header += wText(h) + "\n";
+  }
+  return {blocks, header};
+}
+
+// ---------- reading plain text ----------
+function readTxt(text) {
+  // Word's "Save as Plain Text" puts each paragraph on one line and table cells between tabs.
+  const lines = text.replace(/\r\n?/g, "\n").split("\n");
+  const blocks = [];
+  let header = "";
+  const capsHeading = (t) => {
+    const core = t.replace(/\(.*?\)/g, " ").replace(/\b(and|of|the|for|in|or)\b/g, " ");
+    return t.length < 70 && !/\d/.test(core) && core.replace(/[^A-Za-z]/g, "").length >= 6 && core === core.toUpperCase();
+  };
+  for (const raw of lines) {
+    const t = raw.trim();
+    if (!t) continue;
+    const last = blocks[blocks.length - 1];
+    const cells = raw.split("\t").map((c) => c.trim());
+    if (cells.filter(Boolean).length >= 3) {   // a table row (two columns is just a date and an entry)
+      if (last && last.kind === "table") last.rows.push(cells); else blocks.push({kind: "table", rows: [cells]});
+      continue;
+    }
+    if (!header) header = t;
+    const core = t.replace(/^[#=*_\-\s]+|[#=*_:\-\s]+$/g, "");
+    const caps = capsHeading(core);
+    const named = core.length < 50 && !/[.,;]$/.test(core) && CVParse.headingKey(core) && (/^#|:$/.test(t) || core.split(/\s+/).length <= 4);
+    blocks.push({kind: "p", text: caps || named ? core : t.replace(/^[•\u2022\uf0b7\-–*]\s+/, ""), level: caps || named ? 1 : 0});
+  }
+  // A one-line label between table rows ("Completed grants") belongs to the table.
+  const out = [];
+  blocks.forEach((b, i) => {
+    const prev = out[out.length - 1], next = blocks[i + 1];
+    if (b.kind === "p" && !b.level && next && next.kind === "table" && b.text.length < 100) {
+      if (prev && prev.kind === "table") { prev.rows.push([b.text]); return; }
+      if (next.rows[0].some((c) => /^(title|project)/i.test(c))) { next.rows.unshift([b.text]); return; }
+    }
+    if (b.kind === "table" && prev && prev.kind === "table") { prev.rows.push(...b.rows); return; }
+    out.push(b);
+  });
+  return {blocks: out, header};
+}
+
+// ---------- reading PDFs ----------
+async function readPdf(buf) {
+  const pdf = await pdfjs.getDocument({data: buf, isEvalSupported: false}).promise;
+  const pages = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i), tc = await page.getTextContent();
+    const lines = [];
+    for (const it of tc.items) {
+      if (!it.str || !it.str.trim()) continue;
+      const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
+      let line = lines.find((l) => Math.abs(l.y - y) < Math.max(h, l.h) * 0.6);
+      if (!line) { line = {y, h, items: []}; lines.push(line); }
+      line.items.push({x, y, w: it.width, s: it.str, h, bold: /bold|black|heavy|semibold/i.test(it.fontName + " " + ((tc.styles[it.fontName] || {}).fontFamily || ""))});
+      line.h = Math.max(line.h, h);
+    }
+    lines.sort((a, b) => b.y - a.y);
+    pages.push(lines);
+  }
+  const hs = {};
+  pages.flat().forEach((l) => l.items.forEach((it) => { const k = Math.round(it.h); hs[k] = (hs[k] || 0) + it.s.length; }));
+  const bodyH = +Object.keys(hs).sort((a, b) => hs[b] - hs[a])[0] || 10;
+  pages.forEach((lines, pi) => {
+    for (const l of lines) {
+      l.items.sort((a, b) => a.x - b.x);
+      // Tiny raised marks (trainee "t", footnote numbers) are not part of the text.
+      const items = l.items.filter((it) => !(it.h < bodyH * 0.8 && it.s.trim().length <= 2));
+      if (!items.length) { l.text = ""; continue; }
+      l.h = Math.max(...items.map((it) => it.h));
+      l.y = items.reduce((m, it) => it.h >= m.h ? it : m, items[0]).y;   // the baseline of the main text, not of raised marks
+      let text = "", end = null;
+      for (const it of items) {
+        if (end !== null) text += it.x - end > l.h * 1.5 ? "\t" : it.x - end > l.h * 0.15 && !/\s$/.test(text) ? " " : "";
+        text += it.s; end = it.x + it.w;
+      }
+      l.text = text.trim(); l.x = items[0].x; l.right = end; l.bold = items.every((it) => it.bold);
+    }
+    pages[pi] = lines.filter((l) => l.text).sort((a, b) => b.y - a.y);
+  });
+  // Running headers, footers and page numbers repeat on every page.
+  const count = {};
+  pages.forEach((ls) => new Set(ls.map((l) => l.text.replace(/\d+/g, "#"))).forEach((t) => count[t] = (count[t] || 0) + 1));
+  const repeated = (t) => pages.length > 2 && count[t.replace(/\d+/g, "#")] >= pages.length * 0.6;
+  const blocks = [];
+  let header = "", prev = null;
+  pages.forEach((ls, pi) => {
+    if (!ls.length) return;
+    const minX = Math.min(...ls.map((l) => l.x)), maxR = Math.max(...ls.map((l) => l.right));
+    ls.forEach((l) => {
+      if (repeated(l.text)) { if (pi === 0 && !header) header = l.text; return; }
+      // Headings are often in capitals, sometimes with "(selected)" or "and" in lower case.
+      const core = l.text.replace(/\(.*?\)/g, " ").replace(/\b(and|of|the|for|in|or)\b/g, " ");
+      const big = l.h >= bodyH * 1.18, caps = l.text.length < 70 && !/\t/.test(l.text) && !/\d/.test(core) && core.replace(/[^A-Za-z]/g, "").length >= 6 && core === core.toUpperCase();
+      const level = big ? 1 : (l.bold && l.text.length < 70 && !/[.,;]$/.test(l.text)) || caps ? (caps ? 1 : 2) : 0;
+      const gap = prev && prev.page === pi ? prev.y - l.y : 0;   // an entry can carry over to the next page
+      // A wrapped line runs to the right margin; a line that stops short ends its entry.
+      const prevShort = prev && prev.right < maxR - l.h * 8;
+      const startsEntry = l.x <= minX + 3 && (prevShort || /[.)]\s*$/.test(prev ? prev.text : "") || /^\s*((19|20)\d{2}|[A-Z][a-z]+\.? (19|20)\d{2}|[•\u2022\uf0b7\uf0a7\u25aa\u25cf\-–*]|\d+\.)/.test(l.text) || /\t/.test(l.text));
+      const last = blocks[blocks.length - 1];
+      if (level || !prev || !last || last.kind !== "p" || last.level || gap > l.h * 1.6 || startsEntry) {
+        blocks.push({kind: "p", text: l.text.replace(/^[\s•\u2022\uf0b7\uf0a7\uf076\u25aa\u25cf\u00b7\-–*]+/, ""), level});
+      } else {
+        last.text = last.text.replace(/-$/, "") + (/-$/.test(last.text) ? "" : " ") + l.text;
+      }
+      prev = {y: l.y, text: l.text, page: pi, right: l.right};
+    });
+  });
+  return {blocks, header};
+}
+
+// ---------- showing the results ----------
+function copyBtn(get, label) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "copy"; b.textContent = "Copy"; b.setAttribute("aria-label", "Copy " + label);
+  b.addEventListener("click", async () => {
+    const {html, text} = get();
+    try {
+      if (html && window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({"text/html": new Blob([html], {type: "text/html"}), "text/plain": new Blob([text], {type: "text/plain"})})]);
+      else await navigator.clipboard.writeText(text);
+      b.textContent = "Copied ✓"; b.classList.add("done");
+    } catch (e) { b.textContent = "Select and press Ctrl/⌘+C"; }
+    setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 2200);
+  });
+  return b;
+}
+function kv(label, value) {
+  const d = document.createElement("div"); d.className = "kv";
+  const id = "f-" + label.toLowerCase().replace(/[^a-z]+/g, "-");
+  d.innerHTML = `<label for="${id}">${esc(label)}</label><div class="row"><input id="${id}" value="${esc(value || "")}" placeholder="Not found"></div>`;
+  const input = d.querySelector("input");
+  d.querySelector(".row").appendChild(copyBtn(() => ({text: input.value}), label));
+  return d;
+}
+function listHtml(items) { return items.length ? "<ul>" + items.map((i) => "<li>" + esc(i) + "</li>").join("") + "</ul>" : ""; }
+function field(id, title, note, items, opts = {}) {
+  const sec = document.createElement("section"); sec.className = "field"; sec.setAttribute("aria-labelledby", "h-" + id);
+  sec.innerHTML = `<div class="top"><h3 id="h-${id}">${esc(title)}</h3></div><p class="note">${note}</p>`;
+  const box = document.createElement("div");
+  box.className = "box"; box.contentEditable = "true"; box.id = "box-" + id; box.setAttribute("role", "textbox"); box.setAttribute("aria-multiline", "true");
+  box.setAttribute("aria-labelledby", "h-" + id); box.dataset.empty = opts.empty || "Nothing found. Leave this section blank in your profile, or type here.";
+  const render = (n) => { box.innerHTML = opts.paragraph ? (items[0] ? "<p>" + esc(items[0]) + "</p>" : "") : listHtml(n ? items.slice(0, n) : items); };
+  render(opts.limit && items.length > opts.limit ? opts.limit : 0);
+  const top = sec.querySelector(".top");
+  if (opts.limit && items.length > opts.limit) {
+    const l = document.createElement("label"); l.className = "limit";
+    l.innerHTML = `Show <select><option value="${opts.limit}">${opts.limit} most recent</option><option value="25">25</option><option value="0">all ${items.length}</option></select>`;
+    l.querySelector("select").addEventListener("change", (e) => render(+e.target.value));
+    top.appendChild(l);
+  }
+  top.appendChild(copyBtn(() => ({html: box.innerHTML, text: box.innerText}), title));
+  sec.appendChild(box);
+  if (opts.nudge) { const n = document.createElement("p"); n.className = "nudge"; n.textContent = opts.nudge; sec.appendChild(n); }
+  return sec;
+}
+
+// Academic interests are added one at a time, so each gets its own Copy button.
+// "Offer:" and "Need:" interests put you in the Collaborators directory's Offering and Looking for views.
+function interestsField(found) {
+  const sec = document.createElement("section"); sec.className = "field"; sec.setAttribute("aria-labelledby", "h-interests");
+  sec.innerHTML = `<div class="top"><h3 id="h-interests">Academic interests</h3></div>
+    <p class="note">In your profile, type each interest into the interests box one at a time; it suggests matching tags as you type. Copy them from here.</p>
+    <h4 class="sub">Topics from your CV</h4>
+    <ul class="tags" id="tags-found"></ul>
+    <p class="addrow"><label for="add-topic">Add a topic</label><input id="add-topic" placeholder="for example: teacher learning"><button type="button" class="copy" data-add="">Add</button></p>
+    <h4 class="sub">What you can offer and what you need</h4>
+    <p class="note">Interests that start with <b>Offer:</b> or <b>Need:</b> show on your card in the <a href="https://stemedplus.github.io/stemed-collaborators/">STEMEd+ Collaborators</a> directory as "I can offer" and "I'm looking for", and let people find you. Separate several with commas.</p>
+    <p class="addrow"><label for="add-offer">Offer:</label><input id="add-offer" placeholder="for example: qualitative coding, K-12 classroom access"><button type="button" class="copy" data-add="Offer: ">Add</button></p>
+    <p class="addrow"><label for="add-need">Need:</label><input id="add-need" placeholder="for example: psychometrics help, partner schools"><button type="button" class="copy" data-add="Need: ">Add</button></p>
+    <ul class="tags" id="tags-on"></ul>`;
+  const tag = (text, where) => {
+    const li = document.createElement("li");
+    const label = document.createElement("span"); label.textContent = text;
+    if (/^(Offer|Need):/.test(text)) li.className = /^Offer/.test(text) ? "offer" : "need";
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove " + text);
+    rm.addEventListener("click", () => li.remove());
+    li.append(label, copyBtn(() => ({text}), text), rm);
+    sec.querySelector(where).appendChild(li);
+  };
+  found.forEach((t) => tag(t, "#tags-found"));
+  if (!found.length) sec.querySelector("#tags-found").outerHTML = '<p class="note">No interests found in your CV. Add three to six topics people might search for.</p>';
+  sec.querySelectorAll("[data-add]").forEach((b) => {
+    const input = b.previousElementSibling, prefix = b.dataset.add;
+    const add = () => {
+      input.value.split(",").map((v) => v.trim().replace(/^(offer|need)\s*:\s*/i, "")).filter(Boolean)
+        .forEach((v) => tag(prefix + v, prefix ? "#tags-on" : (sec.querySelector("#tags-found") ? "#tags-found" : "#tags-on")));
+      input.value = "";
+    };
+    b.addEventListener("click", add);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+  });
+  return sec;
+}
+
+function show(r, fileName) {
+  const basics = $("basics"); basics.innerHTML = "";
+  [["Name", r.name], ["Title", r.title], ["Institutional affiliation", r.institution], ["Website", r.website],
+   ["ORCID", r.social.orcid], ["Mastodon", r.social.mastodon], ["Bluesky", r.social.bluesky], ["GitHub", r.social.github],
+   ["LinkedIn", r.social.linkedin], ["Twitter/X", r.social.twitter], ["Facebook", r.social.facebook]]
+    .forEach(([k, v]) => basics.appendChild(kv(k, v)));
+  const s = $("sections"); s.innerHTML = "";
+  s.appendChild(interestsField(r.interests));
+  s.appendChild(field("about", "About", r.aboutIsDraft
+      ? "A first draft built from your current position, highest degree and interests. Edit it here or after pasting."
+      : "From the statement or summary in your CV.",
+    [r.about], {paragraph: true, empty: "Nothing to build a draft from. Write two or three sentences about your work here.",
+      nudge: "Add a sentence in your own words: what you're working on now, or what you'd like to connect with others about."}));
+  s.appendChild(field("education", "Education", "One degree per line.", r.education));
+  s.appendChild(field("talks", "Upcoming Talks", "Only talks dated from today on. Past talks have no section in Profiles.", r.talks,
+    {empty: "No upcoming talks found. Leave this blank, or add talks you have scheduled."}));
+  s.appendChild(field("projects", "Projects", r.projectsUnreadable ? "Your projects are in a table, which can't be read reliably from a PDF. Try the Word (.docx) version of your CV, or type your current projects here."
+      : r.projectsAreCurrent ? "Current grants and projects (end date today or later)." : "No current projects found, so these are the most recent ones. Keep the ones you want.", r.projects));
+  s.appendChild(field("publications", "Publications", "Listed as in your CV. Works under review or in preparation are left out.", r.publications, {limit: 10}));
+  s.appendChild(field("memberships", "Memberships", "Professional societies and organizations.", r.memberships,
+    {empty: "No Memberships section found in your CV. Leave this blank, or list societies you belong to."}));
+  const other = $("other"); other.innerHTML = "";
+  r.other.forEach((o) => { other.insertAdjacentHTML("beforeend", `<h4>${esc(o.heading)}</h4>` + listHtml(o.items.slice(0, 30))); });
+  $("otherwrap").hidden = !r.other.length;
+  $("results").hidden = false;
+  const found = ["about", "education", "talks", "projects", "publications", "memberships", "interests"].filter((k) => {
+    const v = k === "about" ? r.about : r[k]; return v && v.length; }).length;
+  $("status").textContent = `Read ${fileName}: ${found} of 7 sections have something to paste. Check each one before copying.`;
+  $("results").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+async function handle(file) {
+  const st = $("status"); st.className = "status"; st.textContent = "Reading " + file.name + "…";
+  try {
+    const buf = await file.arrayBuffer();
+    let doc;
+    if (/\.docx$/i.test(file.name)) doc = await readDocx(buf);
+    else if (/\.txt$/i.test(file.name) || file.type === "text/plain") doc = readTxt(new TextDecoder("utf-8").decode(buf));
+    else if (/\.pdf$/i.test(file.name) || file.type === "application/pdf") doc = await readPdf(buf);
+    else throw new Error("Please choose a Word (.docx) or plain text (.txt) file. For an older .doc file, save it as .docx first.");
+    if (!doc.blocks.some((b) => (b.text || "").trim() || b.rows)) throw new Error("No text found. If your CV is a scanned image, save it from your word processor as a PDF instead.");
+    window.__cv = CVParse.parse(doc, new Date());
+    show(window.__cv, file.name);
+  } catch (e) {
+    st.className = "status err"; st.textContent = e.message || "Something went wrong reading that file.";
+  }
+}
+$("file").addEventListener("change", (e) => { if (e.target.files[0]) handle(e.target.files[0]); });
+const drop = $("drop");
+["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) handle(f); });
+$("again").addEventListener("click", () => { $("results").hidden = true; $("file").value = ""; $("status").textContent = ""; drop.scrollIntoView({behavior: "smooth"}); });
+</script>
+</body></html>
