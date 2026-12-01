@@ -44,6 +44,17 @@ main.helper{max-width:860px;margin:0 auto;padding:24px 20px 56px}
 .kv input{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--ink);background:#fbfdfb}
 .kv .copy{padding:4px 10px}
 .limit{font-size:14px;color:var(--muted)}.limit select{font:inherit;font-size:14px;margin-left:4px}
+.sub{margin:14px 0 6px;color:var(--ink);font-size:16px}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{display:inline-flex;align-items:center;gap:6px;background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px;color:var(--ink);font-size:15px}
+.tags li.offer{background:#e6f0e6;border-color:#014704}
+.tags li.need{background:#f8ece8;border-color:#993319}
+.tags .copy{min-height:30px;padding:2px 10px;font-size:13px}
+.tags .rm{font:inherit;font-size:18px;line-height:1;border:0;background:none;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:50%}
+.tags .rm:hover{color:var(--rust)}.tags .rm:focus-visible{outline:2px solid var(--ink)}
+.addrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.addrow label{font-weight:700;color:var(--ink);min-width:5.5em}
+.addrow input{flex:1;min-width:12rem;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fbfdfb}
 details.other{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;margin:14px 0}
 details.other summary{cursor:pointer;color:var(--g);font-weight:700}
 details.other h4{margin:14px 0 4px;color:var(--ink)}
@@ -319,6 +330,44 @@ function field(id, title, note, items, opts = {}) {
   return sec;
 }
 
+// Academic interests are added one at a time, so each gets its own Copy button.
+// "Offer:" and "Need:" interests put you in the Collaborators directory's Offering and Looking for views.
+function interestsField(found) {
+  const sec = document.createElement("section"); sec.className = "field"; sec.setAttribute("aria-labelledby", "h-interests");
+  sec.innerHTML = `<div class="top"><h3 id="h-interests">Academic interests</h3></div>
+    <p class="note">In your profile, type each interest into the interests box one at a time; it suggests matching tags as you type. Copy them from here.</p>
+    <h4 class="sub">Topics from your CV</h4>
+    <ul class="tags" id="tags-found"></ul>
+    <p class="addrow"><label for="add-topic">Add a topic</label><input id="add-topic" placeholder="for example: teacher learning"><button type="button" class="copy" data-add="">Add</button></p>
+    <h4 class="sub">What you can offer and what you need</h4>
+    <p class="note">Interests that start with <b>Offer:</b> or <b>Need:</b> show on your card in the <a href="https://stemedplus.github.io/stemed-collaborators/">STEMEd+ Collaborators</a> directory as "I can offer" and "I'm looking for", and let people find you. Separate several with commas.</p>
+    <p class="addrow"><label for="add-offer">Offer:</label><input id="add-offer" placeholder="for example: qualitative coding, K-12 classroom access"><button type="button" class="copy" data-add="Offer: ">Add</button></p>
+    <p class="addrow"><label for="add-need">Need:</label><input id="add-need" placeholder="for example: psychometrics help, partner schools"><button type="button" class="copy" data-add="Need: ">Add</button></p>
+    <ul class="tags" id="tags-on"></ul>`;
+  const tag = (text, where) => {
+    const li = document.createElement("li");
+    const label = document.createElement("span"); label.textContent = text;
+    if (/^(Offer|Need):/.test(text)) li.className = /^Offer/.test(text) ? "offer" : "need";
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remove " + text);
+    rm.addEventListener("click", () => li.remove());
+    li.append(label, copyBtn(() => ({text}), text), rm);
+    sec.querySelector(where).appendChild(li);
+  };
+  found.forEach((t) => tag(t, "#tags-found"));
+  if (!found.length) sec.querySelector("#tags-found").outerHTML = '<p class="note">No interests found in your CV. Add three to six topics people might search for.</p>';
+  sec.querySelectorAll("[data-add]").forEach((b) => {
+    const input = b.previousElementSibling, prefix = b.dataset.add;
+    const add = () => {
+      input.value.split(",").map((v) => v.trim().replace(/^(offer|need)\s*:\s*/i, "")).filter(Boolean)
+        .forEach((v) => tag(prefix + v, prefix ? "#tags-on" : (sec.querySelector("#tags-found") ? "#tags-found" : "#tags-on")));
+      input.value = "";
+    };
+    b.addEventListener("click", add);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+  });
+  return sec;
+}
+
 function show(r, fileName) {
   const basics = $("basics"); basics.innerHTML = "";
   [["Name", r.name], ["Title", r.title], ["Institutional affiliation", r.institution], ["Website", r.website],
@@ -326,6 +375,7 @@ function show(r, fileName) {
    ["LinkedIn", r.social.linkedin], ["Twitter/X", r.social.twitter], ["Facebook", r.social.facebook]]
     .forEach(([k, v]) => basics.appendChild(kv(k, v)));
   const s = $("sections"); s.innerHTML = "";
+  s.appendChild(interestsField(r.interests));
   s.appendChild(field("about", "About", r.aboutIsDraft
       ? "A first draft built from your current position, highest degree and interests. Edit it here or after pasting."
       : "From the statement or summary in your CV.",
@@ -339,9 +389,6 @@ function show(r, fileName) {
   s.appendChild(field("publications", "Publications", "Listed as in your CV. Works under review or in preparation are left out.", r.publications, {limit: 10}));
   s.appendChild(field("memberships", "Memberships", "Professional societies and organizations.", r.memberships,
     {empty: "No Memberships section found in your CV. Leave this blank, or list societies you belong to."}));
-  const interests = field("interests", "Academic interests", "Type these one at a time into the interests box; it suggests matching tags as you type.", r.interests,
-    {empty: "No interests found. Think of three to six topics people might search for."});
-  s.appendChild(interests);
   const other = $("other"); other.innerHTML = "";
   r.other.forEach((o) => { other.insertAdjacentHTML("beforeend", `<h4>${esc(o.heading)}</h4>` + listHtml(o.items.slice(0, 30))); });
   $("otherwrap").hidden = !r.other.length;
