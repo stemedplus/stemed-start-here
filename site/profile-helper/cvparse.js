@@ -54,7 +54,7 @@
     var t = clean(text);
     if (!t || t.length > 70 || /[.;]$/.test(t) && !/\)\.?$/.test(t)) return false;
     var letters = t.replace(/\(.*?\)/g, " ").replace(/\b(and|of|the|for|in|or)\b/g, " ").replace(/[^A-Za-z]/g, "");
-    return letters.length >= 6 && !/\t/.test(t) && letters === letters.toUpperCase();
+    return letters.length >= 6 && !/\t/.test(t) && !/\d/.test(t.replace(/\(.*?\)/g, "")) && letters === letters.toUpperCase();
   }
 
   // ---- dates ----------------------------------------------------------------
@@ -100,7 +100,8 @@
       var key = headingKey(text);
       var isHeading = b.level > 0 || (looksLikeHeading(text) && key);
       // A heading for a section we use starts it, at any level ("Funded projects", "Publications").
-      if (isHeading && key && key !== "other" && !(current === "publications" && key === "publications")) { current = key; sub = null; return; }
+      if (isHeading && key && key !== "other" && key === current) { sub = text; return; }   // "Publications (140)" inside Publications
+      if (isHeading && key && key !== "other") { current = key; sub = null; return; }
       if (isHeading && b.level !== 2 && (b.level === 1 || key !== null || current === null)) {
         current = "other"; sub = null;
         other.push({heading: text, items: []});
