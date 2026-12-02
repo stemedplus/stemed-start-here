@@ -7,6 +7,7 @@ const B = require("../site/build/builder.js");
 
 const PLACEHOLDERS = path.join(__dirname, "..", "site", "build", "placeholders");
 const full = {
+  pages: Object.keys(B.PAGES).map((id) => ({id, desc: "About <b>us</b> & more", count: "4"})).concat([{id: "nope"}]),
   siteName: "Lab <script>alert(1)</script> & Co", tagline: "Earth & people", intro: "We study \"places\".",
   color: "#7a1f2b", button1Text: "Join", button1Url: "javascript:alert(1)", button2Text: "Research", button2Url: "/research/",
   email: "lab@example.edu", address: "East Lansing", maintainer: "A. Rivera", institution: "Lakeside University",
@@ -22,9 +23,10 @@ function blocksBalance(code) {
 for (const design of Object.keys(B.DESIGNS)) {
   for (const answers of [Object.assign({design}, full), {design}]) {
     const out = B.build(answers);
-    const parts = ["header", "footer", "home", "page"].concat(B.DESIGNS[design].blog ? ["single"] : []);
+    const parts = ["header", "footer", "home", "page", "pages"].concat(B.DESIGNS[design].blog ? ["single"] : []);
     assert.deepStrictEqual(Object.keys(out).sort(), parts.sort(), design + ": the right pieces");
-    for (const [name, code] of Object.entries(out)) {
+    const pieces = Object.entries(out).filter(([k]) => k !== "pages").concat(out.pages.map((p) => ["page " + p.slug, p.code]));
+    for (const [name, code] of pieces) {
       const where = design + " " + name;
       assert.ok(blocksBalance(code), where + ": every block that opens also closes");
       assert.ok(!/undefined|NaN|\[object Object\]/.test(code), where + ": no leftover values");
@@ -38,6 +40,19 @@ for (const design of Object.keys(B.DESIGNS)) {
     assert.ok(out.header.includes("stemedplus-commons-logo.png"), design + ": header keeps the STEMEd+ bar");
     assert.ok(out.header.includes("wp:page-list"), design + ": the menu lists pages on its own");
   }
+}
+
+// Pages: one per known choice, in order, with menu order and links between them.
+{
+  const out = B.build(Object.assign({design: "landmark"}, full));
+  assert.deepStrictEqual(out.pages.map((p) => p.slug), Object.keys(B.PAGES), "every page type, unknown ones dropped");
+  assert.deepStrictEqual(out.pages.map((p) => p.order), out.pages.map((_, i) => i + 1), "menu order follows the list");
+  assert.ok(out.pages[0].code.includes("About &lt;b&gt;us&lt;/b&gt; &amp; more"), "page descriptions are escaped");
+  assert.ok(out.pages.find((p) => p.id === "people").code.split("[Name]").length - 1 === 4, "the chosen number of people");
+  const renamed = B.build({design: "bold", pages: [{id: "join-us", title: "Opportunities"}, {id: "people"}]});
+  assert.strictEqual(renamed.pages[0].slug, "opportunities", "a renamed page gets its own address");
+  assert.ok(renamed.pages[1].code.includes('href="/opportunities/"'), "People links to the renamed Join Us page");
+  assert.strictEqual(B.slugOf("Équipe & Partners"), "equipe-and-partners");
 }
 
 // Photo collage: the chosen number of photos, own photos with their descriptions, placeholders for the rest.
@@ -69,12 +84,14 @@ assert.strictEqual(B.safeUrl("javascript:alert(1)"), "");
 
 // The preview link carries the code to WordPress Playground.
 const answers = Object.assign({design: "bulletin"}, full, {siteName: "Laboratorio Ñandú"});
-const url = B.previewUrl(B.build(answers), answers);
-assert.ok(url.startsWith("https://playground.wordpress.net/#"));
-const blueprint = JSON.parse(Buffer.from(url.split("#")[1], "base64").toString("binary"));
-const data = JSON.parse(Buffer.from(blueprint.steps[0].code.match(/base64_decode\('([^']+)'\)/)[1], "base64").toString("binary"));
-assert.strictEqual(data.name, "Laboratorio Ñandú");
-assert.ok(data.blog);
-assert.ok(url.length < 200000, "the preview link stays a reasonable size");
-
-console.log("site builder: all checks passed");
+B.previewUrl(B.build(answers), answers).then((url) => {
+  assert.ok(url.startsWith("https://playground.wordpress.net/#"));
+  const blueprint = JSON.parse(Buffer.from(url.split("#")[1], "base64").toString("binary"));
+  const packed = Buffer.from(blueprint.steps[0].code.match(/base64_decode\('([^']+)'\)/)[1], "base64");
+  const data = JSON.parse(require("zlib").inflateRawSync(packed).toString("binary"));
+  assert.strictEqual(data.name, "Laboratorio Ñandú");
+  assert.ok(data.blog);
+  assert.strictEqual(data.out.pages.length, Object.keys(B.PAGES).length, "the preview has every page");
+  assert.ok(url.length < 60000, "the preview link stays short: " + url.length);
+  console.log("site builder: all checks passed");
+}).catch((e) => { console.error(e); process.exit(1); });

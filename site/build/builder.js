@@ -713,15 +713,27 @@
     if (typeof btoa === "function") return btoa(str);
     return Buffer.from(str, "binary").toString("base64");
   }
+  /** Raw DEFLATE, as a binary string: the browser's CompressionStream, or Node's zlib in the tests. */
+  async function deflateRaw(text) {
+    if (typeof CompressionStream === "function") {
+      const stream = new Blob([text]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+      const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+      let out = "";
+      for (let i = 0; i < bytes.length; i += 8192) out += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      return out;
+    }
+    return require("zlib").deflateRawSync(Buffer.from(text, "binary")).toString("binary");
+  }
   /**
    * A link that opens a throwaway WordPress site (WordPress Playground) with this site's
    * header, footer, home page, and templates, plus sample pages and posts to show them off.
    */
-  function previewUrl(out, answers) {
+  async function previewUrl(out, answers) {
     const a = answers || {};
-    const data = b64(asciiJson({out, name: a.siteName || "Your site", blog: !!(DESIGNS[a.design] || {}).blog}));
+    // The site's code is compressed so the link stays short enough for every browser.
+    const data = b64(await deflateRaw(asciiJson({out, name: a.siteName || "Your site", blog: !!(DESIGNS[a.design] || {}).blog})));
     const php = "<?php require '/wordpress/wp-load.php';\n" +
-      "$d=json_decode(base64_decode('" + data + "'),true); $o=$d['out'];\n" +
+      "$d=json_decode(gzinflate(base64_decode('" + data + "')),true); $o=$d['out'];\n" +
       "function sb_save($type,$slug,$content,$area=null){ $q=get_posts(['post_type'=>$type,'name'=>$slug,'post_status'=>'any','numberposts'=>1]);\n" +
       " $arr=['post_type'=>$type,'post_name'=>$slug,'post_title'=>ucfirst($slug),'post_status'=>'publish','post_content'=>wp_slash($content)];\n" +
       " if($q){$arr['ID']=$q[0]->ID; wp_update_post($arr);} else { $id=wp_insert_post($arr); wp_set_post_terms($id,[get_stylesheet()],'wp_theme'); if($area) wp_set_post_terms($id,[$area],'wp_template_part_area'); } }\n" +
