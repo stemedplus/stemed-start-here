@@ -33,6 +33,7 @@ label.inline{display:inline-block;margin-right:18px}
 .req{font-weight:500;color:var(--body)}
 input:not([type=radio]):not([type=color]),textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #b8ccb8;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
 label.inline input[type=color],input[type=color]{display:block;margin-top:4px;width:72px;height:44px;border:1px solid #b8ccb8;border-radius:10px;padding:2px;background:#fff}
+select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #b8ccb8;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
 label.inline input{width:auto}
 input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.pick:focus-within,a:focus-visible{outline:3px solid #8fc28f;outline-offset:2px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 16px}
@@ -126,6 +127,18 @@ computer, so you can come back and change them. Leave anything blank that you do
 <label>Heading above your posts<input name="latestHeading" maxlength="40" placeholder="Latest"></label>
 </fieldset>
 
+<fieldset><legend>Photo collage</legend>
+<p class="hint">A mosaic of photos in mixed sizes, like the one on the PLaCES Lab home page, but each photo is separate, so you can change one without remaking the rest.
+Until you add your own, each spot shows placeholder art in your color.</p>
+<div class="pair"><label>How many photos?<select name="photoCount"><option value="0">No collage</option><option value="4">4 photos</option><option value="6">6 photos</option><option value="8">8 photos</option><option value="10">10 photos</option></select></label>
+<label>Heading above the photos (optional)<input name="photosHeading" maxlength="60" placeholder="Our work in pictures"></label></div>
+<p class="hint" data-for="landmark">In Landmark, the collage takes the place of the wide picture.</p>
+<details class="more" id="photoRows"><summary>Already have the photos online? Add their addresses (optional)</summary>
+<p class="hint">Most people add photos later in WordPress instead: click a placeholder, choose <b>Replace</b>, and upload. Tip: upload all your photos at once in <b>Media → Add New Media File</b> first, then pick each one from the Media Library.
+Describe each photo for people who cannot see it.</p>
+<div class="pair photo" data-n="0"><label>Photo 1 address<input name="p0url" placeholder="https://…/photo.jpg"></label><label>Describe photo 1<input name="p0alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="1"><label>Photo 2 address<input name="p1url" placeholder="https://…/photo.jpg"></label><label>Describe photo 2<input name="p1alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="2"><label>Photo 3 address<input name="p2url" placeholder="https://…/photo.jpg"></label><label>Describe photo 3<input name="p2alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="3"><label>Photo 4 address<input name="p3url" placeholder="https://…/photo.jpg"></label><label>Describe photo 4<input name="p3alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="4"><label>Photo 5 address<input name="p4url" placeholder="https://…/photo.jpg"></label><label>Describe photo 5<input name="p4alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="5"><label>Photo 6 address<input name="p5url" placeholder="https://…/photo.jpg"></label><label>Describe photo 6<input name="p5alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="6"><label>Photo 7 address<input name="p6url" placeholder="https://…/photo.jpg"></label><label>Describe photo 7<input name="p6alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="7"><label>Photo 8 address<input name="p7url" placeholder="https://…/photo.jpg"></label><label>Describe photo 8<input name="p7alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="8"><label>Photo 9 address<input name="p8url" placeholder="https://…/photo.jpg"></label><label>Describe photo 9<input name="p8alt" maxlength="150" placeholder="Students measuring a stream"></label></div><div class="pair photo" data-n="9"><label>Photo 10 address<input name="p9url" placeholder="https://…/photo.jpg"></label><label>Describe photo 10<input name="p9alt" maxlength="150" placeholder="Students measuring a stream"></label></div></details>
+</fieldset>
+
 <fieldset><legend>Contact and footer</legend>
 <div class="pair"><label>Email<input name="email" type="email" placeholder="yourlab@university.edu"></label>
 <label>Address or place<input name="address" maxlength="120" placeholder="Michigan State University, East Lansing"></label></div>
@@ -184,7 +197,7 @@ If you change the form later, copy again: the code updates as you type.</p>
 <li>Open <b>⋮ Options → Code editor</b>, paste, and click <b>Exit code editor</b>.</li>
 <li>In the settings panel on the right, set <b>Template</b> to <b>Page No Title</b>, then click <b>Publish</b>.</li>
 <li>In the Dashboard, go to <b>Settings → Reading</b>, choose <b>A static page</b>, set <b>Homepage</b> to <b>Home</b>, and click <b>Save Changes</b>.</li></ol>
-<p class="hint">To change a picture, click it and choose <b>Replace</b>. To change words, click them and type. To remove a section, click it and choose <b>Delete</b> from its <b>⋮</b> menu.</p>
+<p class="hint">To change a picture, click it and choose <b>Replace</b>. To change words, click them and type. To remove a section, click it and choose <b>Delete</b> from its <b>⋮</b> menu. To swap a collage photo, click it and choose <b>Replace</b>.</p>
 <div class="card" data-out="home"></div>
 
 <h3 id="s-page"><span class="n">E</span> Paste your page layout</h3>

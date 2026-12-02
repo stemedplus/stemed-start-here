@@ -478,6 +478,7 @@
           separator(c.line, {align: "wide"}),
           postsQuery(2, {perPage: 6, offset: 1, grid: 2, paginate: true}, row),
         ]),
+        collage(ctx),
         aboutBand(ctx, "tiles"),
       ]);
     },
@@ -534,6 +535,7 @@
           ]),
           postsQuery(1, {perPage: 6, grid: 3, paginate: true, empty: "News will appear here."}, card),
         ]),
+        collage(ctx),
         highlightBand(ctx, false),
       ]);
     },
@@ -573,7 +575,7 @@
           paragraph(esc(a.tagline || "[One line that says what you study or do]"), {align: "center", style: {typography: {fontSize: "1.25rem", lineHeight: "1.5"}, color: {text: c.muted}}}),
           buttons(ctaButtons(ctx), {layout: {type: "flex", justifyContent: "center"}, style: {spacing: {margin: {top: S(30)}}}}),
         ]),
-        image(img(ctx, a.heroImage, "waves"), a.heroAlt || "", {aspectRatio: "21/9", align: "wide", style: {border: {radius: ctx.radius.image}}}),
+        photoCount(a) ? collage(ctx) : image(img(ctx, a.heroImage, "waves"), a.heroAlt || "", {aspectRatio: "21/9", align: "wide", style: {border: {radius: ctx.radius.image}}}),
         group({align: "wide", style: {spacing: {padding: {top: S(70), bottom: S(40)}, blockGap: S(30)}}, layout: {type: "constrained", contentSize: "720px"}}, [
           heading(esc(a.whatHeading || "What we do"), {level: 2, textAlign: "center", style: {typography: {fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: "700", letterSpacing: "-0.01em"}}}),
           paragraph(esc(a.intro || "[Two or three sentences about who you are and what this site offers.]"), {align: "center", style: {typography: {fontSize: "1.15rem", lineHeight: "1.65"}, color: {text: c.muted}}}),
@@ -625,6 +627,7 @@
         group({align: "wide", style: {spacing: {padding: {top: S(70), bottom: S(50)}, blockGap: S(40)}}, layout: {type: "default"}}, [
           group({style: {spacing: {blockGap: S(30)}}, layout: {type: "grid", columnCount: 3, minimumColumnWidth: "16rem"}}, cards),
         ]),
+        collage(ctx),
         aboutBand(ctx, "contours", true),
         contactBand(ctx, "color"),
       ]);
@@ -658,6 +661,40 @@
       group({style: {spacing: {blockGap: S(30)}}, layout: {type: "grid", columnCount: 3, minimumColumnWidth: "16rem"}}, tiles),
     ]);
   }
+  /* Photo collage: a mosaic on a four-column grid. Each layout lists [columns, rows] per photo. */
+  const MOSAICS = {
+    4: [[2, 2], [1, 1], [1, 1], [2, 1]],
+    6: [[2, 1], [1, 1], [1, 1], [1, 1], [1, 1], [2, 1]],
+    8: [[2, 2], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [2, 1], [1, 1]],
+    10: [[2, 2], [1, 1], [1, 1], [1, 1], [1, 1], [1, 1], [2, 1], [1, 1], [2, 1], [2, 1]],
+  };
+  const COLLAGE_MOTIFS = ["contours", "cells", "waves", "network", "tiles"];
+  function photoCount(a) {
+    const n = parseInt(a.photoCount, 10);
+    return MOSAICS[n] ? n : 0;
+  }
+  function collage(ctx, opts) {
+    const {c, a} = ctx;
+    const n = photoCount(a);
+    if (!n) return "";
+    const photos = a.photos || [];
+    const cells = MOSAICS[n].map(([cols, rows], i) => {
+      const p = photos[i] || {};
+      const own = safeUrl(p.url);
+      const src = own && /^https?:/i.test(own) ? own : ph(ctx, COLLAGE_MOTIFS[(i + (ctx.family.length % 5)) % 5]);
+      // Each cell is 4:3; a cell two columns wide or two rows tall keeps that shape per column and row.
+      const [w, h] = [cols * 4, rows * 3];
+      const g = (x, y) => (y ? g(y, x % y) : x);
+      const d = g(w, h);
+      const attrs = {aspectRatio: (w / d) + "/" + (h / d), style: {border: {radius: "8px"}, layout: {columnSpan: cols, rowSpan: rows}}};
+      return image(src, src === own ? (p.alt || "") : "", attrs);
+    });
+    return group({align: opts && opts.align || "wide", style: {spacing: {padding: {top: S(60), bottom: S(60)}, blockGap: S(30)}}, layout: {type: "default"}}, [
+      a.photosHeading ? heading(esc(a.photosHeading), {level: 2, style: {typography: {fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: "800", letterSpacing: "-0.01em"}}}) : "",
+      group({style: {spacing: {blockGap: "10px"}}, layout: {type: "grid", columnCount: 4, minimumColumnWidth: "10rem"}}, cells),
+    ]);
+  }
+
   function contactBand(ctx, variant) {
     const {c, a} = ctx;
     const dark = variant === "color";

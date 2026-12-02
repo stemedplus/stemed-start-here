@@ -36,6 +36,8 @@
     for (const [k, v] of f.entries()) a[k] = String(v).trim();
     a.highlights = [0, 1, 2].map((i) => ({title: a["h" + i + "title"], text: a["h" + i + "text"], url: a["h" + i + "url"], image: a["h" + i + "image"]}))
       .filter((h) => h.title || h.text);
+    a.photos = [];
+    for (let i = 0; i < 10; i++) a.photos.push({url: a["p" + i + "url"] || "", alt: a["p" + i + "alt"] || ""});
     return a;
   }
   function save() {
@@ -99,6 +101,9 @@
     const a = answers();
     const design = B.DESIGNS[a.design] ? a.design : "journal";
     document.querySelectorAll("[data-for]").forEach((el) => { el.hidden = !el.dataset.for.split(" ").includes(design); });
+    const count = parseInt(a.photoCount, 10) || 0;
+    document.getElementById("photoRows").hidden = !count;
+    document.querySelectorAll(".photo[data-n]").forEach((el) => { el.hidden = +el.dataset.n >= count; });
     const c = B.colors(a.color);
     const root = document.documentElement.style;
     root.setProperty("--acc", c.accent); root.setProperty("--deep", c.deep);

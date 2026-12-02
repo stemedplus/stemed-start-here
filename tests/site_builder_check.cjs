@@ -40,6 +40,17 @@ for (const design of Object.keys(B.DESIGNS)) {
   }
 }
 
+// Photo collage: the chosen number of photos, own photos with their descriptions, placeholders for the rest.
+for (const design of Object.keys(B.DESIGNS)) {
+  for (const n of [4, 6, 8, 10]) {
+    const out = B.build({design, photoCount: String(n), photos: [{url: "https://example.org/river.jpg", alt: "Students at a river"}]});
+    const grid = out.home.slice(out.home.indexOf('"columnCount":4'));
+    assert.strictEqual((grid.match(/<!-- wp:image /g) || []).length >= n, true, design + " " + n + " photos");
+    assert.ok(out.home.includes('src="https://example.org/river.jpg" alt="Students at a river"'), design + ": own photo and its description");
+  }
+  assert.ok(!B.build({design, photoCount: "0"}).home.includes('"columnCount":4'), design + ": no collage unless asked");
+}
+
 // Colors: the site color is darkened until white text reads on it.
 for (const c of ["#ffee58", "#9cc09c", "#87ceeb", "#ffffff", "#014704"]) {
   assert.ok(B.contrast(B.readable(c), "#ffffff") >= 4.5, c + " is made readable");
