@@ -293,6 +293,13 @@
     return COMMONS_FOOTER;
   }
 
+  /** A short bar in the site color, above a heading. */
+  function accentBar(color) {
+    return group({style: {spacing: {margin: {bottom: S(20)}}}, layout: {type: "flex", flexWrap: "nowrap"}}, [
+      group({style: {layout: {selfStretch: "fixed", flexSize: "48px"}, dimensions: {minHeight: "4px"}, border: {radius: "2px"}, color: {background: color}}, layout: {type: "default"}}, []),
+    ]);
+  }
+
   /* ---------- placeholders ---------- */
   function ph(ctx, motif) {
     return ctx.placeholderBase + ctx.family + "-" + motif + ".svg";
@@ -451,7 +458,6 @@
       const lead = columns([
         column([postImage(ctx, "contours", "420px", ctx.radius.image)], {width: "58%"}),
         column([
-          selfClosing("post-terms", {term: "category", style: {typography: {fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: "700"}, elements: {link: {color: {text: c.accent}}}}}),
           selfClosing("post-title", {level: 2, isLink: true, style: {typography: {fontSize: "clamp(1.8rem, 3.2vw, 2.6rem)", fontWeight: "700", lineHeight: "1.1", letterSpacing: "-0.02em"}, elements: {link: {color: {text: c.ink}}}}}),
           selfClosing("post-excerpt", {excerptLength: 32, moreText: "", style: {typography: {fontSize: "1.1rem"}, color: {text: c.muted}}}),
           postDate(c.muted),
@@ -555,9 +561,9 @@
     home(ctx) {
       const {c, a} = ctx;
       const tiles = highlights(a).map((h, i) => group({style: {spacing: {blockGap: "12px"}}, layout: {type: "default"}}, [
-        separator(c.accent, {style: {spacing: {margin: {top: "0", bottom: S(20)}}}}),
+        accentBar(c.accent),
         heading(esc(h.title), {level: 3, style: {typography: {fontSize: "1.3rem", fontWeight: "700", lineHeight: "1.25"}}}),
-        paragraph(esc(h.text), {style: {color: {text: c.muted}}}),
+        paragraph(esc(h.text), {style: {color: {text: c.muted}, typography: {fontSize: "1rem", lineHeight: "1.6"}}}),
         h.url ? paragraph('<a href="' + escAttr(safeUrl(h.url)) + '">' + esc(h.linkText || "Learn more") + " →</a>") : "",
       ]));
       return join([
@@ -572,7 +578,7 @@
           heading(esc(a.whatHeading || "What we do"), {level: 2, textAlign: "center", style: {typography: {fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: "700", letterSpacing: "-0.01em"}}}),
           paragraph(esc(a.intro || "[Two or three sentences about who you are and what this site offers.]"), {align: "center", style: {typography: {fontSize: "1.15rem", lineHeight: "1.65"}, color: {text: c.muted}}}),
         ]),
-        group({align: "wide", style: {spacing: {padding: {bottom: S(70)}, blockGap: S(60)}}, layout: {type: "grid", minimumColumnWidth: "18rem"}}, tiles),
+        group({align: "wide", style: {spacing: {padding: {bottom: S(70)}, blockGap: S(60)}}, layout: {type: "grid", columnCount: 3, minimumColumnWidth: "16rem"}}, tiles),
         contactBand(ctx, "tint"),
       ]);
     },
@@ -605,19 +611,19 @@
       }, [
         image(img(ctx, h.image, MOTIFS[i % MOTIFS.length]), "", {aspectRatio: "16/10", style: {border: {radius: ctx.radius.image}}}),
         heading(esc(h.title), {level: 3, style: {typography: {fontSize: "1.35rem", fontWeight: "800", lineHeight: "1.2"}, color: {text: c.deep}}}),
-        paragraph(esc(h.text), {style: {color: {text: c.muted}}}),
+        paragraph(esc(h.text), {style: {color: {text: c.muted}, typography: {fontSize: "1rem", lineHeight: "1.6"}}}),
         h.url ? paragraph('<a href="' + escAttr(safeUrl(h.url)) + '">' + esc(h.linkText || "Learn more") + " ↗</a>", {style: {typography: {fontWeight: "700"}}}) : "",
       ]));
       return join([
-        group({align: "full", style: {spacing: {padding: pad(S(80), S(50), S(80)), margin: {top: "0"}},
-          dimensions: {minHeight: "62vh"}, color: {gradient: "linear-gradient(160deg," + c.soft + " 0%," + c.accent + " 55%," + c.deep + " 100%)", text: "#ffffff"}},
+        group({align: "full", style: {spacing: {padding: pad("clamp(80px, 12vw, 180px)", S(50)), margin: {top: "0"}},
+          color: {gradient: "linear-gradient(135deg," + c.accent + " 0%," + c.deep + " 100%)", text: "#ffffff"}},
           layout: {type: "constrained", contentSize: "1180px"}}, [
           heading(esc(a.siteName || "[Your site name]"), {level: 1, style: {typography: {fontSize: "clamp(3rem, 8vw, 6.5rem)", fontWeight: "800", lineHeight: "0.95", letterSpacing: "-0.04em"}, color: {text: "#ffffff"}}}),
           paragraph(esc(a.tagline || "[One line that says what you study or do]"), {style: {typography: {fontSize: "clamp(1.2rem, 2vw, 1.6rem)", fontWeight: "600"}, color: {text: "#ffffff"}}}),
           buttons(ctaButtons(ctx, "light"), {style: {spacing: {margin: {top: S(40)}}}}),
         ]),
         group({align: "wide", style: {spacing: {padding: {top: S(70), bottom: S(50)}, blockGap: S(40)}}, layout: {type: "default"}}, [
-          group({style: {spacing: {blockGap: S(30)}}, layout: {type: "grid", minimumColumnWidth: "18rem"}}, cards),
+          group({style: {spacing: {blockGap: S(30)}}, layout: {type: "grid", columnCount: 3, minimumColumnWidth: "16rem"}}, cards),
         ]),
         aboutBand(ctx, "contours", true),
         contactBand(ctx, "color"),
@@ -644,12 +650,12 @@
     const {c, a} = ctx;
     const tiles = highlights(a).map((h) => group({style: {spacing: {padding: pad(S(30), S(30)), blockGap: "10px"}, border: {radius: ctx.radius.card}, color: {background: "#ffffff"}}, layout: {type: "default"}}, [
       heading(esc(h.title), {level: 3, style: {typography: {fontSize: "1.2rem", fontWeight: "800"}, color: {text: c.deep}}}),
-      paragraph(esc(h.text), {style: {color: {text: c.muted}}}),
+      paragraph(esc(h.text), {style: {color: {text: c.muted}, typography: {fontSize: "1rem", lineHeight: "1.6"}}}),
       h.url ? paragraph('<a href="' + escAttr(safeUrl(h.url)) + '">' + esc(h.linkText || "Learn more") + " →</a>") : "",
     ]));
     return group({align: "full", style: {spacing: {padding: pad(S(70), S(50), S(70)), margin: {top: "0"}}, color: {background: c.tint}}, layout: {type: "constrained", contentSize: "1180px"}}, [
       heading(esc(a.whatHeading || "What we do"), {level: 2, style: {typography: {fontSize: "1.6rem", fontWeight: "800"}}}),
-      group({style: {spacing: {blockGap: S(30)}}, layout: {type: "grid", minimumColumnWidth: "16rem"}}, tiles),
+      group({style: {spacing: {blockGap: S(30)}}, layout: {type: "grid", columnCount: 3, minimumColumnWidth: "16rem"}}, tiles),
     ]);
   }
   function contactBand(ctx, variant) {
@@ -658,7 +664,7 @@
     const email = a.email ? [{text: "Email " + a.email, url: a.email, bg: dark ? "#ffffff" : c.accent, color: dark ? c.deep : "#ffffff", radius: ctx.radius.button}] : [];
     return group({align: "full", style: {spacing: {padding: pad(S(70), S(50), S(70)), margin: {top: "0"}}, color: dark ? {background: c.deep, text: "#ffffff"} : {background: c.tint}}, layout: {type: "constrained", contentSize: "760px"}}, [
       heading(esc(a.contactHeading || "Get in touch"), {level: 2, textAlign: "center", style: {typography: {fontSize: "clamp(1.8rem, 3vw, 2.4rem)", fontWeight: "800"}}}),
-      paragraph(esc(a.contactText || "[How people can reach you, join, or work with you.]"), {align: "center", style: {typography: {fontSize: "1.15rem"}}}),
+      a.contactText ? paragraph(esc(a.contactText), {align: "center", style: {typography: {fontSize: "1.15rem"}}}) : "",
       buttons(email, {layout: {type: "flex", justifyContent: "center"}}),
     ]);
   }
