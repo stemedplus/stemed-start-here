@@ -33,3 +33,23 @@ counts distinct usernames. Only the number and the date are kept, nothing about 
 API can't be read, stops part way, or the total looks wrong (less than half the last one), the last
 good number stays. The homepage block shows the number typed into it until the file loads.
 Tests: `python -m unittest discover -s tests -v`.
+
+## Site Builder
+
+`site/build/` is the **Build Your STEMEd+ Site** page (stemedplus.github.io/stemed-start-here/build/).
+A site owner fills in a short form and picks one of four designs; the page writes the WordPress
+block code for their header, footer, home page, page layout, and (for blog designs) post layout,
+with their name, words, and color already in it. A **Preview** button opens the result in a free
+test WordPress site (WordPress Playground) before they touch their real site.
+
+| Design | Home page | Modeled on |
+|---|---|---|
+| Journal | Blog: newest post large, recent posts in two columns, an "about" band | publictheology.com |
+| Bulletin | Blog: a welcome with buttons, news cards, "what we do" | cantomensurable.hcommons.org |
+| Landmark | Centered name, wide picture, three short sections, contact | hierotopoi.hcommons.org |
+| Bold | A big welcome in the site color, cards, about, contact | questhumanitiesatplay.hcommons.org |
+
+- `site/build/builder.js` makes the code (all in the visitor's browser; nothing is sent anywhere).
+- `site/build/app.js` runs the form and the copy buttons.
+- `site/build/placeholders/` holds the placeholder pictures: five patterns in nine color families,
+  made by `scripts/make_placeholders.py`. The builder picks the family closest to the site color.

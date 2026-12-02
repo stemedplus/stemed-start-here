@@ -27,7 +27,7 @@
     "<span><b>" + d.label + "</b>" + (d.blog ? ' <em class="tag">blog home</em>' : "") + "<br>" + PICK_TEXT[id] + "</span></label>").join("");
 
   const sw = document.getElementById("swatches");
-  sw.innerHTML = SWATCHES.map((c) => '<button type="button" data-c="' + c + '" style="background:' + c + '"><span class="sp-sr">Use ' + c + "</span></button>").join("");
+  sw.innerHTML = SWATCHES.map((c) => '<button type="button" data-c="' + c + '" style="background:' + c + '"><span class="sr">Use ' + c + "</span></button>").join("");
 
   /* ---------- reading and saving the form ---------- */
   function answers() {

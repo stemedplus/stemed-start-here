@@ -32,7 +32,7 @@ label{display:block;font-weight:700;font-size:14.5px;margin:10px 0}
 label.inline{display:inline-block;margin-right:18px}
 .req{font-weight:500;color:var(--body)}
 input:not([type=radio]):not([type=color]),textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #b8ccb8;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
-input[type=color]{display:block;margin-top:4px;width:72px;height:44px;border:1px solid #b8ccb8;border-radius:10px;padding:2px;background:#fff}
+label.inline input[type=color],input[type=color]{display:block;margin-top:4px;width:72px;height:44px;border:1px solid #b8ccb8;border-radius:10px;padding:2px;background:#fff}
 label.inline input{width:auto}
 input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.pick:focus-within,a:focus-visible{outline:3px solid #8fc28f;outline-offset:2px}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 16px}
@@ -42,7 +42,9 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-vi
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .swatches button{width:36px;height:36px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 1px #b8ccb8;cursor:pointer}
 .note{font-size:14.5px;margin:6px 0}
-.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px}
+@media(min-width:640px){.picks{grid-template-columns:1fr 1fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pick{position:relative;margin:0;border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;font-weight:400;font-size:14px;color:var(--body);background:#fff}
 .pick:has(input:checked){border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
 .pick input{position:absolute;opacity:0;pointer-events:none}
@@ -151,7 +153,7 @@ paste their web addresses here.</p>
 <h2 id="pv-h">2. Preview it</h2>
 <p>See your site in a free test copy of WordPress, with sample pages and posts, before you change anything on STEMEd+.
 It opens in a new tab and takes about 30 seconds to start. Nothing you do there affects your real site.</p>
-<p><a class="btn" id="previewLink" href="#" target="_blank" rel="noopener">Preview my site<span class="sp-sr"> (opens in a new tab)</span></a></p>
+<p><a class="btn" id="previewLink" href="#" target="_blank" rel="noopener">Preview my site<span class="sr"> (opens in a new tab)</span></a></p>
 <p class="hint" id="previewNote" aria-live="polite"></p>
 </section>
 

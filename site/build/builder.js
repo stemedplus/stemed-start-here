@@ -378,13 +378,13 @@
       ], {width: "50%"}),
       column([
         heading("Contact", {level: 2, style: {typography: {fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: "700"}, color: {text: sub}}}),
-        paragraph(contact.length ? contact.join("<br>") : "[Your email and institution]", {style: {typography: {fontSize: "0.95rem"}}}),
+        paragraph(contact.length ? contact.join("<br>") : "[Your email or address]", {style: {typography: {fontSize: "0.95rem"}}}),
       ]),
-      column([
+      a.maintainer ? column([
         heading("About this site", {level: 2, style: {typography: {fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: "700"}, color: {text: sub}}}),
-        paragraph("Maintained by " + esc(a.maintainer || "[your name or group]") + (a.institution ? " at " + esc(a.institution) : "") + ".", {style: {typography: {fontSize: "0.95rem"}}}),
-      ]),
-    ];
+        paragraph("Maintained by " + esc(a.maintainer) + (a.institution ? " at " + esc(a.institution) : "") + ".", {style: {typography: {fontSize: "0.95rem"}}}),
+      ]) : "",
+    ].filter(Boolean);
     return group({
       style: {spacing: {padding: pad(S(60), S(50), S(50)), margin: {top: "0", bottom: "0"}},
         color: dark ? {background: c.deep, text: fg} : {background: "#ffffff", text: fg},
