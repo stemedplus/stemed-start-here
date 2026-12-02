@@ -403,7 +403,7 @@
         selfClosing("post-featured-image", {aspectRatio: "21/9", align: "wide", style: {border: {radius: ctx.radius.image}}}),
         selfClosing("post-title", Object.assign({level: 1, style: {typography: {fontWeight: "700", letterSpacing: "-0.02em"}, spacing: {margin: {top: S(40)}}}}, centered ? {textAlign: "center"} : {})),
         accentBar(c.accent, centered),
-        selfClosing("post-content", {layout: {type: "constrained"}}),
+        selfClosing("post-content", {align: "full", layout: {type: "constrained"}}),
       ], "main"),
       selfClosing("template-part", {slug: "footer"}),
     ]);
@@ -420,7 +420,7 @@
           selfClosing("post-author-name"),
         ]),
         selfClosing("post-featured-image", {aspectRatio: "16/9", align: "wide", style: {border: {radius: ctx.radius.image}, spacing: {margin: {top: S(40), bottom: S(40)}}}}),
-        selfClosing("post-content", {layout: {type: "constrained"}}),
+        selfClosing("post-content", {align: "full", layout: {type: "constrained"}}),
         separator(c.line, {style: {spacing: {margin: {top: S(50), bottom: S(30)}}}}),
         group({layout: {type: "flex", justifyContent: "space-between", flexWrap: "wrap"}}, [
           selfClosing("post-navigation-link", {type: "previous", showTitle: true, arrow: "arrow"}),
