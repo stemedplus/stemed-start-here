@@ -49,6 +49,10 @@ test WordPress site (WordPress Playground) before they touch their real site.
 | Landmark | Centered name, wide picture, three short sections, contact | hierotopoi.hcommons.org |
 | Bold | A big welcome in the site color, cards, about, contact | questhumanitiesatplay.hcommons.org |
 
+Any design can add a **photo collage**: a mosaic of 4, 6, 8, or 10 separate photos in mixed sizes
+(like the PLaCES Lab home page, but each photo can be replaced on its own). Spots without a photo show
+placeholder art. In Landmark the collage takes the place of the wide picture.
+
 - `site/build/builder.js` makes the code (all in the visitor's browser; nothing is sent anywhere).
 - `site/build/app.js` runs the form and the copy buttons.
 - `site/build/placeholders/` holds the placeholder pictures: five patterns in nine color families,
