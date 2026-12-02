@@ -136,12 +136,7 @@
     }
     const dim = st.dimensions || {};
     if (dim.minHeight) css.push("min-height:" + dim.minHeight);
-    const bg = st.background || {};
-    if (bg.backgroundImage && bg.backgroundImage.url) {
-      css.push("background-image:url('" + bg.backgroundImage.url + "')");
-      css.push("background-position:" + (bg.backgroundPosition || "50% 50%"));
-      css.push("background-size:" + (bg.backgroundSize || "cover"));
-    }
+    // A background image (style.background) is not saved in the markup: WordPress adds it when the page is shown.
     if (st.shadow) css.push("box-shadow:" + st.shadow);
     const t = st.typography || {};
     if (attrs.fontSize) cls.push("has-" + attrs.fontSize + "-font-size");
