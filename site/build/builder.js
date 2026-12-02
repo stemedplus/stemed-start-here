@@ -730,11 +730,157 @@
       "foreach(get_posts(['post_type'=>['post','page'],'numberposts'=>-1,'post_status'=>'any']) as $p) wp_delete_post($p->ID,true);\n" +
       "$text='<!-- wp:paragraph --><p>This is sample text, so you can see how your pages will look. Your own words go here.</p><!-- /wp:paragraph -->';\n" +
       "$home=wp_insert_post(['post_title'=>'Home','post_type'=>'page','post_status'=>'publish','menu_order'=>0,'post_content'=>wp_slash($o['home']),'page_template'=>'page-no-title']);\n" +
-      "foreach(['About','Research','People','Contact'] as $i=>$t) wp_insert_post(['post_title'=>$t,'post_type'=>'page','post_status'=>'publish','menu_order'=>$i+1,'post_content'=>$text]);\n" +
+      "if($o['pages']) foreach($o['pages'] as $p) wp_insert_post(['post_title'=>$p['title'],'post_name'=>$p['slug'],'post_type'=>'page','post_status'=>'publish','menu_order'=>$p['order'],'post_content'=>wp_slash($p['code'])]);\n" +
+      "else foreach(['About','Research','People','Contact'] as $i=>$t) wp_insert_post(['post_title'=>$t,'post_type'=>'page','post_status'=>'publish','menu_order'=>$i+1,'post_content'=>$text]);\n" +
       "if($d['blog']) foreach(['A sample post: field notes','A sample post: a new paper','A sample post: welcome, new members','A sample post: workshop recap','A sample post: data release','A sample post: seminar series','A sample post: looking back'] as $i=>$t) wp_insert_post(['post_title'=>$t,'post_status'=>'publish','post_content'=>$text,'post_date'=>date('Y-m-d H:i:s',time()-($i+1)*259200)]);\n" +
       "update_option('show_on_front','page'); update_option('page_on_front',$home); update_option('blogname',$d['name']); update_option('blogdescription','');";
     const blueprint = {landingPage: "/", preferredVersions: {wp: "7.0", php: "8.3"}, steps: [{step: "runPHP", code: php}]};
     return "https://playground.wordpress.net/#" + b64(asciiJson(blueprint));
+  }
+
+
+  /* ================= other pages ================= */
+  /* Each page type makes the body of one page. The page layout (template) adds the header,
+     the featured image, the title, and the footer around it. Bracketed text is for the owner
+     to replace in WordPress. */
+  function slugOf(title) {
+    return String(title || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "page";
+  }
+  const smallCaps = (color) => ({typography: {fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: "700"}, color: {text: color}});
+  const h2 = (text) => heading(text, {level: 2, style: {typography: {fontSize: "clamp(1.5rem, 2.6vw, 2rem)", fontWeight: "800", letterSpacing: "-0.01em"}}});
+  const h3 = (text, color) => heading(text, {level: 3, style: Object.assign({typography: {fontSize: "1.25rem", fontWeight: "800", lineHeight: "1.25"}}, color ? {color: {text: color}} : {})});
+  const body = (ctx, text) => paragraph(text, {style: {color: {text: ctx.c.muted}, typography: {fontSize: "1rem", lineHeight: "1.65"}}});
+  const linkLine = (text, url) => paragraph('<a href="' + escAttr(safeUrl(url) || "#") + '">' + esc(text) + " →</a>", {style: {typography: {fontWeight: "700"}}});
+  function lead(ctx, page) {
+    return paragraph(esc(page.desc || page.blurb), {style: {typography: {fontSize: "clamp(1.15rem, 1.6vw, 1.35rem)", lineHeight: "1.6"}, color: {text: ctx.c.ink}}});
+  }
+  const wideSection = (inner, extra) => group(Object.assign({align: "wide", style: {spacing: {padding: {top: S(50), bottom: S(30)}, blockGap: S(30)}}, layout: {type: "default"}}, extra || {}), inner);
+  const grid3 = (items, min) => group({style: {spacing: {blockGap: S(30)}}, layout: {type: "grid", columnCount: 3, minimumColumnWidth: min || "16rem"}}, items);
+  function tintCard(ctx, inner) {
+    return group({style: {spacing: {padding: pad(S(30), S(30)), blockGap: "12px"}, border: {radius: ctx.radius.card}, color: {background: ctx.c.tint}}, layout: {type: "default"}}, inner);
+  }
+  function ctaBand(ctx, title, text, btn) {
+    const {c} = ctx;
+    return group({align: "wide", style: {spacing: {padding: pad(S(50), S(50)), margin: {top: S(50)}, blockGap: S(20)}, border: {radius: ctx.radius.card}, color: {background: c.deep, text: "#ffffff"}, elements: {link: {color: {text: "#ffffff"}}}}, layout: {type: "constrained", contentSize: "680px"}}, [
+      heading(title, {level: 2, textAlign: "center", style: {typography: {fontSize: "clamp(1.5rem, 2.6vw, 2rem)", fontWeight: "800"}, color: {text: "#ffffff"}}}),
+      text ? paragraph(text, {align: "center", style: {typography: {fontSize: "1.1rem"}}}) : "",
+      btn ? buttons([{text: btn.text, url: btn.url, bg: "#ffffff", color: c.deep, radius: ctx.radius.button}], {layout: {type: "flex", justifyContent: "center"}}) : "",
+    ]);
+  }
+  const contactUrl = (ctx) => (ctx.a.email ? safeUrl(ctx.a.email) : (ctx.pageUrl("contact") || "/contact/"));
+
+  const PAGES = {
+    about: {title: "About", blurb: "Who we are, why we do this work, and how we work together.",
+      make(ctx, page) {
+        const {a} = ctx;
+        return join([
+          lead(ctx, page),
+          wideSection([columns([
+            column([image(ph(ctx, "contours"), "", {aspectRatio: "4/3", style: {border: {radius: ctx.radius.image}}})], {width: "45%"}),
+            column([h2("[Our story]"), body(ctx, "[How the group started, what question brought you together, and what you hope to change.]"),
+              body(ctx, "[Who you work with: communities, schools, museums, agencies, other researchers.]")], {verticalAlignment: "center"}),
+          ], {verticalAlignment: "center", style: {spacing: {blockGap: {left: S(50)}}}})]),
+          wideSection([h2("[What guides our work]"), grid3(["[Value one]", "[Value two]", "[Value three]"].map((t) => tintCard(ctx, [h3(t, ctx.c.deep), body(ctx, "[A sentence about what this means in practice.]")])))]),
+          ctaBand(ctx, "Work with us", "[Who should get in touch, and why.]", {text: "Get in touch", url: contactUrl(ctx)}),
+        ]);
+      }},
+    people: {title: "People", blurb: "The people behind our work: faculty, staff, students, and partners.", count: 6,
+      make(ctx, page) {
+        const n = Math.max(1, Math.min(24, parseInt(page.count, 10) || 6));
+        const motifs = ["cells", "contours", "network", "waves", "tiles"];
+        const cards = Array.from({length: n}, (_, i) => group({style: {spacing: {blockGap: "8px"}}, layout: {type: "flex", orientation: "vertical", justifyContent: "center"}}, [
+          image(ph(ctx, motifs[i % 5]), "", {aspectRatio: "1", width: "160px", align: "center", style: {border: {radius: "999px"}}}),
+          heading("[Name]", {level: 3, textAlign: "center", style: {typography: {fontSize: "1.2rem", fontWeight: "800"}}}),
+          paragraph(i === 0 ? "[Director]" : "[Role]", {align: "center", style: smallCaps(ctx.c.accent)}),
+          paragraph("[One or two sentences about their work and interests.]", {align: "center", style: {color: {text: ctx.c.muted}, typography: {fontSize: "0.95rem"}}}),
+          paragraph('<a href="https://stemedplus.profile.hcommons.org/members/">STEMEd+ profile</a>', {align: "center", style: {typography: {fontSize: "0.95rem", fontWeight: "700"}}}),
+        ]));
+        return join([
+          lead(ctx, page),
+          wideSection([group({style: {spacing: {blockGap: S(50)}}, layout: {type: "grid", columnCount: 3, minimumColumnWidth: "14rem"}}, cards)]),
+          ctaBand(ctx, "Join us", "[Who you are looking for: students, postdocs, collaborators.]", {text: ctx.pageUrl("join-us") ? "Opportunities" : "Get in touch", url: ctx.pageUrl("join-us") || contactUrl(ctx)}),
+        ]);
+      }},
+    research: {title: "Research", blurb: "The questions we ask, the projects we run, and what we are learning.",
+      make(ctx, page) {
+        const areas = ["[Project or theme one]", "[Project or theme two]", "[Project or theme three]"];
+        const motifs = ["network", "waves", "cells"];
+        return join([
+          lead(ctx, page),
+          ...areas.map((t, i) => wideSection([columns([
+            column([image(ph(ctx, motifs[i]), "", {aspectRatio: "4/3", style: {border: {radius: ctx.radius.image}}})], {width: "45%"}),
+            column([paragraph("[Funded by … / years]", {style: smallCaps(ctx.c.accent)}), h2(t),
+              body(ctx, "[The question, who you work with, and what you have found so far. Two to four sentences.]"),
+              linkLine("Papers and data in the STEMEd+ Library", "https://works.hcommons.org/collections/stemedplus/")], {verticalAlignment: "center"}),
+          ].map((col, k, arr) => (i % 2 ? arr[1 - k] : col)), {verticalAlignment: "center", style: {spacing: {blockGap: {left: S(50)}}}})])),
+        ]);
+      }},
+    publications: {title: "Publications", blurb: "Our papers, presentations, data, and other work, with links to read them.", count: 5,
+      make(ctx, page) {
+        const n = Math.max(1, Math.min(30, parseInt(page.count, 10) || 5));
+        const items = Array.from({length: n}, () => group({style: {spacing: {padding: {left: S(20), top: "4px", bottom: "4px"}, blockGap: "6px"}, border: {left: {color: ctx.c.accent, style: "solid", width: "3px"}}}, layout: {type: "default"}}, [
+          paragraph("[Authors] ([Year]). <strong>[Title of the work]</strong>. <em>[Journal or venue]</em>.", {style: {typography: {fontSize: "1rem", lineHeight: "1.6"}}}),
+          paragraph('<a href="https://works.hcommons.org/collections/stemedplus/">[Read it: DOI or STEMEd+ Library link]</a>', {style: {typography: {fontSize: "0.95rem"}}}),
+        ]));
+        return join([
+          lead(ctx, page),
+          wideSection([h2("[Recent work]"), group({style: {spacing: {blockGap: S(30)}}, layout: {type: "default"}}, items)], {layout: {type: "constrained", contentSize: "820px"}}),
+          ctaBand(ctx, "Everything in one place", "Deposit your work in the STEMEd+ Library to give it a lasting DOI, then link your collection here.", {text: "Open the STEMEd+ Library", url: "https://works.hcommons.org/collections/stemedplus/"}),
+        ]);
+      }},
+    teaching: {title: "Teaching", blurb: "Courses, teaching materials, and ways we support learners.",
+      make(ctx, page) { return cardsPage(ctx, page, "[Course or material]", "[Who it is for and what learners do. One or two sentences.]", "Syllabus or materials"); }},
+    resources: {title: "Resources", blurb: "Tools, guides, data, and materials others can use.",
+      make(ctx, page) { return cardsPage(ctx, page, "[Resource name]", "[What it is and how someone could use it.]", "Open the resource"); }},
+    events: {title: "Events", blurb: "Talks, workshops, and gatherings, and how to join them.", count: 3,
+      make(ctx, page) {
+        const n = Math.max(1, Math.min(20, parseInt(page.count, 10) || 3));
+        const rows = Array.from({length: n}, () => group({style: {spacing: {padding: pad(S(20), S(20)), blockGap: S(30)}, border: {radius: ctx.radius.card, color: ctx.c.line, width: "1px"}}, layout: {type: "flex", flexWrap: "nowrap", verticalAlignment: "center"}}, [
+          group({style: {layout: {selfStretch: "fixed", flexSize: "96px"}, spacing: {padding: pad("14px", "8px"), blockGap: "0"}, border: {radius: "12px"}, color: {background: ctx.c.accent, text: "#ffffff"}}, layout: {type: "flex", orientation: "vertical", justifyContent: "center"}}, [
+            paragraph("[MON]", {align: "center", style: {typography: {fontSize: "0.8rem", fontWeight: "700", letterSpacing: "0.1em"}}}),
+            paragraph("[12]", {align: "center", style: {typography: {fontSize: "2rem", fontWeight: "800", lineHeight: "1"}}}),
+          ]),
+          group({style: {spacing: {blockGap: "6px"}}, layout: {type: "default"}}, [
+            h3("[Event title]"),
+            paragraph("[Time] · [Place or online]", {style: {color: {text: ctx.c.muted}, typography: {fontSize: "0.95rem"}}}),
+            paragraph('<a href="#">[Register or learn more]</a>', {style: {typography: {fontSize: "0.95rem", fontWeight: "700"}}}),
+          ]),
+        ]));
+        return join([
+          lead(ctx, page),
+          wideSection([h2("Upcoming"), group({style: {spacing: {blockGap: S(20)}}, layout: {type: "default"}}, rows)], {layout: {type: "constrained", contentSize: "820px"}}),
+          wideSection([h2("Past events"), body(ctx, "[Links to recordings, slides, or notes. Recordings and slides can go in the STEMEd+ Library.]")], {layout: {type: "constrained", contentSize: "820px"}}),
+        ]);
+      }},
+    "join-us": {title: "Join Us", blurb: "Openings for students, postdocs, and collaborators, and how to get involved.",
+      make(ctx, page) {
+        const roles = [["Prospective students", "[What students do here, and how to apply.]"], ["Postdocs and staff", "[Current openings, or how to ask about future ones.]"], ["Collaborators and partners", "[The kinds of partnerships you welcome.]"]];
+        return join([
+          lead(ctx, page),
+          wideSection([grid3(roles.map(([t, d], i) => tintCard(ctx, [image(ph(ctx, ["tiles", "cells", "network"][i]), "", {aspectRatio: "16/10", style: {border: {radius: ctx.radius.image}}}), h3(t, ctx.c.deep), body(ctx, d)])))]),
+          ctaBand(ctx, "Interested?", "[What to send: a short note about your interests, a CV, or a question.]", {text: "Get in touch", url: contactUrl(ctx)}),
+        ]);
+      }},
+    contact: {title: "Contact", blurb: "How to reach us, and where to find us.",
+      make(ctx, page) {
+        const {a} = ctx;
+        const col = (label, html) => column([paragraph(label, {style: smallCaps(ctx.c.muted)}), paragraph(html, {style: {typography: {fontSize: "1.1rem", lineHeight: "1.6"}}})]);
+        return join([
+          lead(ctx, page),
+          wideSection([columns([
+            col("Email", a.email ? '<a href="' + escAttr(safeUrl(a.email)) + '">' + esc(a.email) + "</a>" : "[your email]"),
+            col("Where we are", a.address ? esc(a.address) : "[building, campus, city]"),
+            col("On STEMEd+", '<a href="https://stemedplus.org/stemed-groups/">[Our STEMEd+ group]</a>'),
+          ], {style: {spacing: {blockGap: {left: S(50)}}}})]),
+          wideSection([image(ph(ctx, "contours"), "", {aspectRatio: "21/9", style: {border: {radius: ctx.radius.image}}})]),
+        ]);
+      }},
+  };
+  function cardsPage(ctx, page, title, text, linkText) {
+    const motifs = ["cells", "waves", "network", "tiles", "contours", "cells"];
+    const cards = motifs.map((m) => tintCard(ctx, [image(ph(ctx, m), "", {aspectRatio: "16/10", style: {border: {radius: ctx.radius.image}}}), h3(title, ctx.c.deep), body(ctx, text), paragraph('<a href="#">' + esc(linkText) + " →</a>", {style: {typography: {fontWeight: "700"}}})]));
+    return join([lead(ctx, page), wideSection([grid3(cards)])]);
   }
 
   /* ---------- public ---------- */
@@ -748,6 +894,11 @@
       placeholderBase: (options && options.placeholderBase) || BASE + "build/placeholders/",
       radius: {image: "10px", card: "16px", button: "999px"},
     };
+    const chosen = (a.pages || []).filter((p) => p && PAGES[p.id]).map((p) => {
+      const title = String(p.title || PAGES[p.id].title).trim() || PAGES[p.id].title;
+      return Object.assign({}, p, {title, slug: slugOf(title), blurb: PAGES[p.id].blurb});
+    });
+    ctx.pageUrl = (id) => { const p = chosen.find((x) => x.id === id); return p ? "/" + p.slug + "/" : ""; };
     const out = {
       header: design.header(ctx),
       footer: design.footer(ctx),
@@ -755,12 +906,13 @@
       page: pageTemplate(ctx, a.design === "landmark"),
     };
     if (design.blog) out.single = singleTemplate(ctx);
+    out.pages = chosen.map((p, i) => ({id: p.id, title: p.title, slug: p.slug, order: i + 1, code: PAGES[p.id].make(ctx, p)}));
     return out;
   }
 
   // The STEMEd+ Commons credit line and site map: the same on every site. Edit with care.
   const COMMONS_FOOTER = "<!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}},\"color\":{\"background\":\"#f4f6f4\",\"text\":\"#4a564a\"}},\"layout\":{\"type\":\"constrained\",\"contentSize\":\"900px\"}} -->\n<div class=\"wp-block-group has-text-color has-background\" style=\"color:#4a564a;background-color:#f4f6f4;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)\"><!-- wp:paragraph {\"align\":\"center\",\"style\":{\"typography\":{\"fontSize\":\"13px\"}}} -->\n<p class=\"has-text-align-center\" style=\"font-size:13px\">This site is part of <a href=\"https://stemedplus.org/\">STEMEd+ Commons</a>, a Commons within <a href=\"https://hcommons.org/\">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. This material is based upon work supported by the National Science Foundation under grants <a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271\">OAC-2226271</a>, <a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946\">DRL-2321946</a>, <a href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819\">OAC-2531819</a> and by Michigan State University through the <a href=\"https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support\">Jenison Fund</a>.</p>\n<!-- /wp:paragraph --></div>\n<!-- /wp:group -->\n\n<!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|40\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"},\"margin\":{\"top\":\"0\",\"bottom\":\"0\"}},\"border\":{\"top\":{\"color\":\"#e3e6e3\",\"style\":\"solid\",\"width\":\"1px\"}},\"color\":{\"background\":\"#f4f6f4\",\"text\":\"#4a564a\"}},\"fontFamily\":\"manrope\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group has-text-color has-background has-manrope-font-family\" style=\"border-top-color:#e3e6e3;border-top-style:solid;border-top-width:1px;color:#4a564a;background-color:#f4f6f4;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--30)\"><!-- wp:columns {\"align\":\"wide\",\"style\":{\"spacing\":{\"blockGap\":{\"left\":\"var:preset|spacing|40\"}}}} -->\n<div class=\"wp-block-columns alignwide\"><!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:image {\"width\":\"110px\",\"sizeSlug\":\"full\",\"linkDestination\":\"custom\"} -->\n<figure class=\"wp-block-image size-full is-resized\"><a href=\"https://stemedplus.org/\"><img src=\"https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png\" alt=\"STEMEd+ Commons\" style=\"width:110px\"/></a></figure>\n<!-- /wp:image -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Why STEMEd+?\", \"url\": \"https://stemedplus.github.io/stemed-start-here/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Join STEMEd+\", \"url\": \"https://stemedplus.org/join-stemed/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n<h3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">Find</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Careers &amp; Learning</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Jobs\", \"url\": \"https://stemedplus.github.io/stemed-jobs/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Graduate Programs\", \"url\": \"https://stemedplus.github.io/stem-ed-research-programs/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Professional Development\", \"url\": \"https://stemedplus.github.io/stemed-professional-development/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Where to Publish\", \"url\": \"https://stemedplus.github.io/STEMEd-Digest/publish.html\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Research &amp; Funding</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Funding\", \"url\": \"https://stemedplus.github.io/stemed-funding/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Awards\", \"url\": \"https://stemedplus.github.io/stemed-awards/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Digest\", \"url\": \"https://stemedplus.github.io/STEMEd-Digest/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Conferences\", \"url\": \"https://stemedplus.github.io/stemed-conferences/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Deadlines\", \"url\": \"https://stemedplus.github.io/stemed-deadlines/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">People &amp; Communities</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Find Collaborators\", \"url\": \"https://stemedplus.github.io/stemed-collaborators/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"STEMEd+ Groups to Join\", \"url\": \"https://stemedplus.org/stemed-groups/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"STEMEd+ Sites to Explore\", \"url\": \"https://stemedplus.org/sites/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"STEMEd+ Members\", \"url\": \"https://stemedplus.profile.hcommons.org/members/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Library</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"STEMEd+ Library\", \"url\": \"https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n<h3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">Build</h3>\n<!-- /wp:heading -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Set Up Your STEMEd+ Profile\", \"url\": \"https://stemedplus.profile.hcommons.org/edit-profile/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Create a STEMEd+ Group\", \"url\": \"https://stemedplus.org/stemed-groups/create/step/group-details/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Create a STEMEd+ Site\", \"url\": \"https://stemedplus.org/sites/create/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Request a STEMEd+ Collection\", \"url\": \"https://stemedplus.org/contact-us/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n<h3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">Share</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Your Work</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Add a Work to the STEMEd+ Library\", \"url\": \"https://works.hcommons.org/uploads/new?community=stemedplus&page=1\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"STEMEd+ Data\", \"url\": \"https://works.hcommons.org/collections/stemedplus-data/?q=&l=list&p=1&s=10&sort=newest\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Opportunities</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Post a Job\", \"url\": \"https://stemedplus.github.io/stemed-jobs/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Share a Funding Opportunity\", \"url\": \"https://stemedplus.github.io/stemed-funding/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Add a Conference\", \"url\": \"https://stemedplus.github.io/stemed-conferences/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Add a Professional Development Program\", \"url\": \"https://stemedplus.github.io/stemed-professional-development/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Add a Graduate Program\", \"url\": \"https://stemedplus.github.io/stem-ed-research-programs/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Suggest a Journal\", \"url\": \"https://stemedplus.github.io/STEMEd-Digest/publish.html#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation --></div>\n<!-- /wp:column -->\n\n<!-- wp:column -->\n<div class=\"wp-block-column\"><!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n<h3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">About</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Who We Are</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"About STEMEd+\", \"url\": \"https://stemedplus.org/about/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Vision & Research\", \"url\": \"https://stemedplus.org/vision-research/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Governance\", \"url\": \"https://stemedplus.org/governance/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Partner with Us\", \"url\": \"https://stemedplus.org/collaborate/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Get Help</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"FAQ\", \"url\": \"https://stemedplus.org/stemed-commons-frequently-asked-questions/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Help & Support\", \"url\": \"https://support.hcommons.org/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Contact Us\", \"url\": \"https://stemedplus.org/contact-us/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n<p class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Policies</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n<!-- wp:navigation-link {\"label\": \"Terms of Service\", \"url\": \"https://about.hcommons.org/terms-of-service/\", \"kind\": \"custom\", \"opensInNewTab\": true, \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Privacy Statement\", \"url\": \"https://stemedplus.org/privacy/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n<!-- wp:navigation-link {\"label\": \"Guidelines for Use\", \"url\": \"https://about.hcommons.org/guidelines-for-use/\", \"kind\": \"custom\", \"opensInNewTab\": true, \"isTopLevelLink\": true} /-->\n<!-- /wp:navigation --></div>\n<!-- /wp:column --></div>\n<!-- /wp:columns --></div>\n<!-- /wp:group -->";
-  const api = {build, previewUrl, DESIGNS, colors, contrast, readable, family, safeUrl, esc};
+  const api = {build, previewUrl, DESIGNS, PAGES, slugOf, colors, contrast, readable, family, safeUrl, esc};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.STEMEdBuilder = api;
 })(typeof window !== "undefined" ? window : this);
