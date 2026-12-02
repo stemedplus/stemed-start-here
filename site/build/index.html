@@ -1,708 +1,217 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build Your STEMEd+ Site · STEMEd+ Commons</title>
-<meta name="description" content="Six steps to a STEMEd+ Commons site: the shared header and footer, a starter home page, and code to copy for each step.">
+<meta name="description" content="Fill in a short form, pick one of four designs, preview your site, and copy the code into your STEMEd+ Commons site.">
 <link rel="stylesheet" href="../stemedplus-theme.css">
 <style>
-/* VOICE: a calm, practical paste kit for the STEMEd+ site
-   IDEA: a numbered build sheet, one card per section of the page
-   PICTURE: the numbered sections, each with its copy button
-   COLOUR and TYPE: STEMEd+ green #014704, pale green, Manrope
-   LAYOUT: one column, steps first, then cards in page order */
-:root{--bg:#f2f7f2;--card:#fff;--ink:#0f1a0f;--body:#3a463a;--line:#d3e3d3;--g:#014704;--btn:#014704}
-
+/* VOICE: a calm, practical builder for a STEMEd+ site
+   IDEA: fill in a short form, see your design in your color, copy five pieces
+   COLOUR and TYPE: STEMEd+ green for the page; the visitor's color only in the design drawings
+   LAYOUT: one column: form, preview, paste steps, then the guide */
+:root{--bg:#f2f7f2;--card:#fff;--ink:#0f1a0f;--body:#3a463a;--line:#d3e3d3;--g:#014704;--btn:#014704;
+--acc:#014704;--deep:#012e03;--tint:#eef5ee;--soft:#d6e7d6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 header.hero{background:#014704;color:#fff;padding:clamp(28px,4vw,48px) max(5vw,16px)}
 header.hero h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.1;text-wrap:balance}
 header.hero p{margin:0;max-width:68ch;color:#d7ead7}
 main.guide{max-width:960px;margin:0 auto;padding:28px max(4vw,16px) 56px;display:flex;flex-direction:column;gap:16px}
-.how{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
-.how h2{margin:0 0 8px;font-size:19px}.how ol{margin:0;padding-left:22px;color:var(--body)}.how li{margin:4px 0}
-.how p{margin:10px 0 0;color:var(--body);font-size:15px}
-kbd{font:600 13px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--bg)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.num{flex:none;width:40px;height:40px;border-radius:999px;background:#014704;color:#fff;display:grid;place-items:center;font-weight:800}
-.t{flex:1 1 320px}.t h2{margin:0;font-size:19px}.t p{margin:2px 0 0;color:var(--body);font-size:15px}
-.copy{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--btn);background:var(--btn);color:#fff;font:800 15px Manrope,sans-serif;cursor:pointer}
-.copy.done{background:transparent;color:var(--g);border-color:var(--g)}
-.copy:focus-visible,summary:focus-visible{outline:3px solid #8fc28f;outline-offset:2px}
-details{margin-top:12px}summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14px}
-pre{overflow-x:auto;max-height:320px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.45}
-@media(prefers-reduced-motion:no-preference){.copy{transition:background .2s,color .2s}}
-
-.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px clamp(18px,3vw,32px) 24px}
-.doc h2{font-size:24px;margin:32px 0 8px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:16px}
-.doc h2:first-child{border-top:0;margin-top:16px;padding-top:0}
-.doc h3{font-size:18px;margin:24px 0 4px}
-.doc p,.doc li{color:var(--body)}.doc b,.doc strong{color:var(--ink)}
-.doc a{color:var(--g)}
-.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;display:block;overflow-x:auto}
-.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-.doc th{background:var(--bg);color:var(--ink)}
-.doc .card{margin:14px 0;background:var(--bg)}
-.card h4{margin:0;font-size:17px}
-.num{font-size:13px}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 24px}
 .toc h2{margin:0 0 6px;font-size:16px;text-transform:uppercase;letter-spacing:.08em}
-.toc ol{margin:0;padding-left:22px;columns:2 16rem}.toc a{color:var(--g)}
+.toc ol{margin:0;padding-left:22px;columns:2 16rem;list-style:none;padding:0}.toc a{color:var(--g)}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px clamp(18px,3vw,32px) 24px}
+.doc h2{font-size:24px;margin:24px 0 8px;scroll-margin-top:16px}
+.doc article h2,.doc h2+h2{border-top:1px solid var(--line)}
+.doc h3{font-size:19px;margin:28px 0 6px;display:flex;align-items:center;gap:10px}
+.doc h3 .n{flex:none;width:32px;height:32px;border-radius:999px;background:#014704;color:#fff;display:grid;place-items:center;font-size:15px}
+.doc p,.doc li{color:var(--body)}.doc b,.doc strong{color:var(--ink)}.doc a{color:var(--g)}
+.hint{font-size:14.5px;color:var(--body);margin:4px 0 10px}
+fieldset{border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:14px 18px 6px}
+legend{font-weight:800;font-size:17px;padding:0 6px}
+label{display:block;font-weight:700;font-size:14.5px;margin:10px 0}
+label.inline{display:inline-block;margin-right:18px}
+.req{font-weight:500;color:var(--body)}
+input:not([type=radio]):not([type=color]),textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #b8ccb8;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
+input[type=color]{display:block;margin-top:4px;width:72px;height:44px;border:1px solid #b8ccb8;border-radius:10px;padding:2px;background:#fff}
+label.inline input{width:auto}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.pick:focus-within,a:focus-visible{outline:3px solid #8fc28f;outline-offset:2px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 16px}
+.hl{border-top:1px dashed var(--line);padding-top:4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 16px}
+.hl label:nth-child(2){grid-column:1/-1}
+.colorrow{display:flex;flex-wrap:wrap;align-items:end}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.swatches button{width:36px;height:36px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 1px #b8ccb8;cursor:pointer}
+.note{font-size:14.5px;margin:6px 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:12px}
+.pick{position:relative;margin:0;border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;font-weight:400;font-size:14px;color:var(--body);background:#fff}
+.pick:has(input:checked){border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick svg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);margin-bottom:8px}
+.pick b{color:var(--ink);font-size:16px}.tag{font-style:normal;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.pick .ink{fill:#1d2320}.pick .mute{fill:#b9c0bd}.pick .acc{fill:var(--acc)}.pick .tint{fill:var(--tint)}.pick .ph{fill:var(--soft)}.pick .card{fill:#fff;stroke:#dfe3df}
+.pick .grad{fill:var(--acc)}
+details.more{border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:18px 0}
+details.more summary{cursor:pointer;font-weight:800;color:var(--g)}
+.formfoot{text-align:right}
+.btn,.copy{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--btn);background:var(--btn);color:#fff !important;font:800 15px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.ghost{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--body);font:700 14px Manrope,sans-serif;cursor:pointer}
+.copy.done{background:transparent;color:var(--g) !important;border-color:var(--g)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.num{flex:none;width:40px;height:40px;border-radius:999px;background:#014704;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.t{flex:1 1 220px}.t h4{margin:0;font-size:17px}.t p{margin:2px 0 0;color:var(--body);font-size:14px}
+.card details{margin-top:10px}.card summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14px}
+pre{overflow-x:auto;max-height:300px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.45;white-space:pre-wrap;word-break:break-all}
+[hidden]{display:none !important}
+@media(prefers-reduced-motion:no-preference){.copy,.pick{transition:background .2s,color .2s,border-color .2s}}
 </style><link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAGsUlEQVR4nO2bbVAV1xnHf2fvBVQwjDrYWBzUoo4lqFhlMhJjBBzhmowvqTMqpWkN6odmRhMSE9NO0qhNapzYTNJIbNr4EtGZNmpGlPCmwaixscJlAK0vECQVNRa1gCDgvezph8RU3V3u3svlLhV/H5/nvPzPs2fP666gM6YThRI0Wwj5ODAcGAqEdprHelqAOqBWIvYhXXso5LxRYqFrfYJIxW17VUqRAdi6U20AUAVilypcL5JP7d1ObQBm2OYIIbYBYYFSGCCuSyHTye/Iud1459NNCVouBJuAkECrCwAhAjGfUbYGqtVjt4z/6wHfPvldgGKVwgChSiHn3uoJ3wbAwVCh2k/dg93eiOtSdY+hiIsKgKLaVveixgP0VxTbKgDBdKKEzV5zD4z23tIhFfdwBXvQnF7YeAAbatBsRUjpsFqJVQgpZyogR1otxDIE0QqIB63WYSGRSi8b/e8m7F5f9HjkfgCsFmA19q5kHvnDaBzxqTw85mGih0QzoP8A7IqdxhuNXLp2ieNnSiguL+bwiSNIKf2n2o8IkWL3Wln86Em88fTrJI1PRAj9I4XbOVN3lt/teJ3tn+3wVWe34XUAVj31Gr9esBKb4v3icfcXn5D+5lO03WzzOm934dUYsH7pW7yS9hufGg/w5CNz2fnK33zO3x2Y7gGO+FRy1+z1S6XLspbzXk6WqbRCCJY4MjT23GN5XLh6octaTAfAuaGEuOjxuj6X20XuPz6l+uJX3Gi/wYgHhzMz3sGgBwbppq9vrCcyLQp3h9tjvYpQcOe1a+wzXk5lf9kBM9I7xdQs8OOoMYaNP/dNLckvTaf28td32MP6hvHB8o0smDZfkyciPILE8dMocu73VbffMDUGxA6LNfSt2b5G03iA5tZmFq3PoL6xXjdf3I/0AxpoTPWAHwwYbOi70nTV0Nfuamd19hrGjhin8ekFzQpMBaCxpcnQt3L+SxSXH6SlrUXXv2Hv+76rCwCmXgFntdPQlxAzmbKsUpY4MogIj/CntoBgehYo3XCcCdFxnaZRpUp5TQWHTxzh6MmjFJcfNBwD7iYpLhFFaJ+HEIKCN/I09pUfvoyzuky3rJKqUhqaG0zVazoAj8ZOYf/aQoLsQaYK5ruAOKvK2Fq0lW0HttN0w/hVaslpom9wX9Nld8a0FUkcqjxsKq3pleDhE0d4+g+LaXdp52TDwoXCpNET+eMz71K1+TRLZy42nTdQeLUU3v7ZDqZkTuXvp770uqKI8Ag2LnufrSs296ilsNfnAaVVTqZkTiVxRTJbij7i8n8ue5X/58nprFv8prfVdhs+bYfvLEAQO+whpsQ+QkJMAklxiQwZOKTTPKpUmfhMPOU1Fd/b9q7eQ0iQ9k5WCEFyXJLG7qwu49r1a7rlP/+nF6isPWFSfxcDoMe4EWNZlLKIJY4M+oX0003zXk4Wy7KWeyzL8r1Av5B+JMRM1vUdrPhcd0NTca6S5zZmkn0gm+J1Bwjrqz14fmzcVF81+xWPAQjtE0rh7/N1fbFLx/HPf50yzFta5SS/pIB5j/5U4xsysGdcR3gcBK80XTGc+tKS0jxWENpH/5Oi1vZWM/q6HY8BkFLy5eljur4X5mUyN2GOYd6F0xaQMmmGru98fZ03OrsNU5uh3Ud289hY7TsbbA9m16sfU+TcT5GziHPf1NLuamfY4ChmTZ7F9AnJhoemBSUFXVfvB0zNAqF9Qjn5QQVRg6P8UmnrzVZiFo/l63973hIrQuHsptMa+y/e+iVfnDzaZS2mp8HUSSnsee0Tr/YCRqz484us3/V2l8vxB6ZXgvklBaStTe/ykfbav67rMY3Hl4XQqMiRvPurd0iZqD+4GXH2QhXPbcwk77j+lGoVPq8ER0eOYmHiQhJiJvOTkRM0J8BtN9uoOFdJSVUpOw/t5PPKQz3yesxvS2G7zU54aDjB9mAamhtovdkz5nlPdOly9HbcHW6udnJA2lPp9dfj9wNgtQCruR8AqwVYzf0AAM1Wi7CQJgW4aLUKC7moADVWq7AMSY0iEblW67AKidinIF17gA6rxViAG5trr0Ih54WUW6xWE2iElB+SR50CoAZ3/Ba4brWoANKkio5VfL8O2McFKeX8XvIqqFLKdAq4xB3/Cn0lqxllaxCQYvhL7f8/qpTiWQrd224ZtA1Ntc0SUmQD/QOtrptpklL+jMKOfbcbtRf11fIMo9W/KKoSgmDiPbBcVgUiW+KeQ6HUfOzUeVd3MBQ1aLZAPg6M+O73+Z7+i00zUIekRioiF+HKIQ/Da6j/AqoDKglp5Ez1AAAAAElFTkSuQmCC"></head><body>
 <div class="sp-bar"><div class="sp-in"><a class="sp-logo" href="https://stemedplus.org/"><img src="../stemedplus-commons-logo-white.png" alt="STEMEd+ Commons home" width="263" height="91"></a><input type="checkbox" id="sp-menu-toggle" class="sp-toggle"><label for="sp-menu-toggle" class="sp-burger"><span class="sp-burger-icon" aria-hidden="true"></span>Menu</label><nav class="sp-nav" aria-label="STEMEd+ Commons"><ul class="sp-top"><li><a href="https://stemedplus.github.io/stemed-start-here/">Why STEMEd+?</a></li><li class="sp-has sp-has-mega"><button type="button" class="sp-label" aria-haspopup="true">Find</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega"><div class="sp-group"><p class="sp-head">Careers &amp; Learning</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/">Jobs</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/">Graduate Programs</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/">Professional Development</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html">Where to Publish</a></li></ul></div><div class="sp-group"><p class="sp-head">Research &amp; Funding</p><ul><li><a href="https://stemedplus.github.io/stemed-funding/">Funding</a></li><li><a href="https://stemedplus.github.io/stemed-awards/">Awards</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/">Digest</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/">Conferences</a></li><li><a href="https://stemedplus.github.io/stemed-deadlines/">Deadlines</a></li></ul></div><div class="sp-group"><p class="sp-head">People &amp; Communities</p><ul><li><a href="https://stemedplus.github.io/stemed-collaborators/">Find Collaborators</a></li><li><a href="https://stemedplus.org/stemed-groups/">STEMEd+ Groups to Join</a></li><li><a href="https://stemedplus.org/sites/">STEMEd+ Sites to Explore</a></li><li><a href="https://stemedplus.profile.hcommons.org/members/">STEMEd+ Members</a></li></ul></div><div class="sp-group"><p class="sp-head">Library</p><ul><li><a href="https://works.hcommons.org/collections/stemedplus/records?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Library</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Build</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-one"><div class="sp-group"><p class="sp-head">For You &amp; Your Team</p><ul><li><a href="https://stemedplus.profile.hcommons.org/edit-profile/">Set Up Your STEMEd+ Profile</a></li><li><a href="https://stemedplus.org/stemed-groups/create/step/group-details/">Create a STEMEd+ Group</a></li><li><a href="https://stemedplus.org/sites/create/">Create a STEMEd+ Site</a></li><li><a href="https://stemedplus.org/contact-us/">Request a STEMEd+ Collection</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Share</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small"><div class="sp-group"><p class="sp-head">Your Work</p><ul><li><a href="https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1">Add a Work to the STEMEd+ Library</a></li><li><a href="https://works.hcommons.org/collections/stemedplus-data/?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Data</a></li></ul></div><div class="sp-group"><p class="sp-head">Opportunities</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/#add">Post a Job</a></li><li><a href="https://stemedplus.github.io/stemed-funding/#add">Share a Funding Opportunity</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/#add">Add a Conference</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/#add">Add a Professional Development Program</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/#add">Add a Graduate Program</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html#add">Suggest a Journal</a></li></ul></div></div></li><li class="sp-has"><a href="https://stemedplus.org/about/">About</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-three"><div class="sp-group"><p class="sp-head">Who We Are</p><ul><li><a href="https://stemedplus.org/about/">About STEMEd+</a></li><li><a href="https://stemedplus.org/vision-research/">Vision &amp; Research</a></li><li><a href="https://stemedplus.org/governance/">Governance</a></li><li><a href="https://stemedplus.org/collaborate/">Partner with Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Get Help</p><ul><li><a href="https://stemedplus.org/stemed-commons-frequently-asked-questions/">FAQ</a></li><li><a href="https://support.hcommons.org/">Help &amp; Support</a></li><li><a href="https://stemedplus.org/contact-us/">Contact Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Policies</p><ul><li><a href="https://about.hcommons.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service<span class="sp-sr"> (opens in a new tab)</span></a></li><li><a href="https://stemedplus.org/privacy/">Privacy Statement</a></li><li><a href="https://about.hcommons.org/guidelines-for-use/" target="_blank" rel="noopener">Guidelines for Use<span class="sp-sr"> (opens in a new tab)</span></a></li></ul></div></div></li><li class="sp-btn"><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li></ul></nav><a class="sp-login" href="https://stemedplus.org/wp-login.php">Log in</a></div></div>
-<header class="hero"><h1>Build Your STEMEd+ Site</h1><p>Six steps, about 30 minutes, give you a clean, consistent site on
-STEMEd+ Commons: your own name and color up front, with a slim STEMEd+
-Commons bar at the top that every site shares.</p></header>
+<header class="hero"><h1>Build Your STEMEd+ Site</h1><p>Fill in the form, pick a design, and preview your site. Then copy
+five pieces of code into WordPress. About 30 minutes, and no design or coding skills needed.</p></header>
 <main class="guide" id="guide">
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what-every-site-shares-and-what-is-yours">What every site
-shares, and what is yours</a></li><li><a href="#step-1-create-your-site">Step 1: Create your site</a></li><li><a href="#step-2-choose-your-site-color">Step 2: Choose your site
-color</a></li><li><a href="#step-3-add-the-shared-header">Step 3: Add the shared header</a></li><li><a href="#step-4-add-the-shared-footer">Step 4: Add the shared footer</a></li><li><a href="#step-5-make-your-home-page">Step 5: Make your home page</a></li><li><a href="#step-6-add-your-other-pages">Step 6: Add your other pages</a></li><li><a href="#running-your-site">Running your site</a></li><li><a href="#notes-for-stemed-staff">Notes for STEMEd+ staff</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>
+<li><a href="#form">1. Tell us about your site</a></li>
+<li><a href="#preview">2. Preview it</a></li>
+<li><a href="#paste">3. Put it on your site</a></li>
+<li><a href="#pages">4. Add your other pages</a></li>
+<li><a href="#running-your-site">Running your site</a></li>
+<li><a href="#notes-for-stemed-staff">Notes for STEMEd+ staff</a></li></ol></nav>
+
+<form class="doc" id="form" autocomplete="on" novalidate>
+<h2>1. Tell us about your site</h2>
+<p>Everything stays in your browser; nothing is sent anywhere. Your answers are kept on this
+computer, so you can come back and change them. Leave anything blank that you do not need.</p>
+
+<fieldset class="designs"><legend>Pick a design</legend>
+<p class="hint">Every design has the thin STEMEd+ Commons bar on top and the STEMEd+ credit at the bottom. Everything between is yours.</p>
+<div class="picks" id="picks"></div>
+</fieldset>
+
+<fieldset><legend>Your name and a few words</legend>
+<label>Site name <span class="req">(needed)</span><input name="siteName" required maxlength="60" placeholder="PLaCES Lab"></label>
+<p class="hint">Keep it short. It appears at the top of every page.</p>
+<label>One line about what you do<input name="tagline" maxlength="120" placeholder="People, land, community and Earth systems science"></label>
+<label>A short welcome<textarea name="intro" rows="3" maxlength="600" placeholder="Two or three sentences: who you are, what you do, and who this site is for."></textarea></label>
+</fieldset>
+
+<fieldset><legend>Your color</legend>
+<div class="colorrow"><label class="inline">Color<input type="color" name="color" value="#014704"></label>
+<label class="inline">or type a code<input name="colorText" value="#014704" maxlength="7" size="9" spellcheck="false"></label></div>
+<div class="swatches" id="swatches" role="group" aria-label="Suggested colors"></div>
+<p class="note" id="contrastNote" aria-live="polite"></p>
+<p class="hint">We also make lighter and darker shades of this color for backgrounds, and placeholder pictures to match.</p>
+</fieldset>
+
+<fieldset><legend>Buttons</legend>
+<p class="hint">The main things you want visitors to do. A link can be a full web address or a page on your site, like /research/.</p>
+<div class="pair"><label>Main button text<input name="button1Text" maxlength="40" placeholder="Join us"></label>
+<label>Main button link<input name="button1Url" placeholder="https://… or /contact/"></label></div>
+<div class="pair"><label>Second button text<input name="button2Text" maxlength="40" placeholder="Our research"></label>
+<label>Second button link<input name="button2Url" placeholder="/research/"></label></div>
+</fieldset>
+
+<fieldset data-for="bulletin landmark bold"><legend>What you do (three short sections)</legend>
+<p class="hint">Three things you want visitors to know about. A few words for each title and a sentence or two for each.</p>
+<div class="hl" data-i="0"><label>Title 1<input name="h0title" maxlength="60"></label><label>Text 1<textarea name="h0text" rows="2" maxlength="300"></textarea></label><label>Link 1 (optional)<input name="h0url" placeholder="/research/"></label></div>
+<div class="hl" data-i="1"><label>Title 2<input name="h1title" maxlength="60"></label><label>Text 2<textarea name="h1text" rows="2" maxlength="300"></textarea></label><label>Link 2 (optional)<input name="h1url"></label></div>
+<div class="hl" data-i="2"><label>Title 3<input name="h2title" maxlength="60"></label><label>Text 3<textarea name="h2text" rows="2" maxlength="300"></textarea></label><label>Link 3 (optional)<input name="h2url"></label></div>
+<label data-for="landmark bulletin">Heading above these sections<input name="whatHeading" maxlength="60" placeholder="What we do"></label>
+</fieldset>
+
+<fieldset data-for="journal bulletin"><legend>Your posts</legend>
+<p class="hint">Your newest posts appear on the home page on their own. Write them in WordPress under <b>Posts → Add New Post</b>.</p>
+<label>Heading above your posts<input name="latestHeading" maxlength="40" placeholder="Latest"></label>
+</fieldset>
+
+<fieldset><legend>Contact and footer</legend>
+<div class="pair"><label>Email<input name="email" type="email" placeholder="yourlab@university.edu"></label>
+<label>Address or place<input name="address" maxlength="120" placeholder="Michigan State University, East Lansing"></label></div>
+<div class="pair"><label>Site maintained by<input name="maintainer" maxlength="80" placeholder="Your name or group"></label>
+<label>At (institution)<input name="institution" maxlength="80" placeholder="Your institution or organization"></label></div>
+<div data-for="landmark bold"><label>Contact section heading<input name="contactHeading" maxlength="60" placeholder="Get in touch"></label>
+<label>Contact section text<textarea name="contactText" rows="2" maxlength="300" placeholder="How people can reach you, join, or work with you."></textarea></label></div>
+</fieldset>
+
+<details class="more"><summary>Use your own pictures (optional)</summary>
+<p class="hint">Until you add your own, the designs use placeholder pictures in your color, so the site looks finished from day one.
+You can replace any picture later in WordPress: click it, choose <b>Replace</b>, and upload. If your pictures are already online,
+paste their web addresses here.</p>
+<div class="pair" data-for="bulletin landmark"><label>Main picture address<input name="heroImage" placeholder="https://…/photo.jpg"></label>
+<label>Describe it for people who cannot see it<input name="heroAlt" maxlength="150"></label></div>
+<div class="pair" data-for="journal bold"><label>"About" picture address<input name="aboutImage" placeholder="https://…/photo.jpg"></label>
+<label>Describe it for people who cannot see it<input name="aboutAlt" maxlength="150"></label></div>
+<label data-for="landmark">Round picture or logo above your name<input name="logoImage" placeholder="https://…/logo.png"></label>
+<div class="pair" data-for="bold"><label>Picture for section 1<input name="h0image"></label><label>Picture for section 2<input name="h1image"></label></div>
+<label data-for="bold">Picture for section 3<input name="h2image"></label>
+</details>
+<p class="formfoot"><button type="button" class="ghost" id="reset">Start over</button></p>
+</form>
+
+<section class="doc" id="preview" aria-labelledby="pv-h">
+<h2 id="pv-h">2. Preview it</h2>
+<p>See your site in a free test copy of WordPress, with sample pages and posts, before you change anything on STEMEd+.
+It opens in a new tab and takes about 30 seconds to start. Nothing you do there affects your real site.</p>
+<p><a class="btn" id="previewLink" href="#" target="_blank" rel="noopener">Preview my site<span class="sp-sr"> (opens in a new tab)</span></a></p>
+<p class="hint" id="previewNote" aria-live="polite"></p>
+</section>
+
+<section class="doc" id="paste" aria-labelledby="paste-h">
+<h2 id="paste-h">3. Put it on your site</h2>
+<p>Each step below has a <b>Copy</b> button. The code already has your name, words, and color in it.
+If you change the form later, copy again: the code updates as you type.</p>
+
+<h3 id="s-create"><span class="n">A</span> Create your site</h3>
+<ol><li>Sign in to STEMEd+ Commons, then go to <a href="https://stemedplus.org/sites/create/">Create a Site</a>.</li>
+<li>Enter your site's name and web address, choose who can see it, and create it.</li>
+<li>Open your new site's <b>Dashboard</b>. Go to <b>Appearance → Themes</b> and make sure <b>Twenty Twenty-Five</b> is active. If it is not, click <b>Activate</b>.</li></ol>
+
+<h3 id="s-header"><span class="n">B</span> Paste your header</h3>
+<ol><li>Go to <b>Appearance → Editor → Patterns</b>. Under <b>Template parts</b>, open <b>Header</b>. (Use the one named just <b>Header</b>; the others are spare designs.)</li>
+<li>Open the <b>⋮ Options</b> menu (top right) and choose <b>Code editor</b>.</li>
+<li>Select everything in the code box, delete it, and paste.</li>
+<li>Click <b>Exit code editor</b>, then <b>Save</b>.</li></ol>
+<div class="card" data-out="header"></div>
+
+<h3 id="s-footer"><span class="n">C</span> Paste your footer</h3>
+<p>The same way: <b>Appearance → Editor → Patterns → Footer</b>, <b>⋮ Options → Code editor</b>, select everything, paste, <b>Exit code editor</b>, <b>Save</b>.</p>
+<div class="card" data-out="footer"></div>
+
+<h3 id="s-home"><span class="n">D</span> Make your home page</h3>
+<ol><li>Go to <b>Pages → Add New Page</b>. Title it <b>Home</b>.</li>
+<li>Open <b>⋮ Options → Code editor</b>, paste, and click <b>Exit code editor</b>.</li>
+<li>In the settings panel on the right, set <b>Template</b> to <b>Page No Title</b>, then click <b>Publish</b>.</li>
+<li>In the Dashboard, go to <b>Settings → Reading</b>, choose <b>A static page</b>, set <b>Homepage</b> to <b>Home</b>, and click <b>Save Changes</b>.</li></ol>
+<p class="hint">To change a picture, click it and choose <b>Replace</b>. To change words, click them and type. To remove a section, click it and choose <b>Delete</b> from its <b>⋮</b> menu.</p>
+<div class="card" data-out="home"></div>
+
+<h3 id="s-page"><span class="n">E</span> Paste your page layout</h3>
+<p>This styles every other page: a wide picture (the page's <b>featured image</b>, if it has one), the title, and your text.
+Go to <b>Appearance → Editor → Templates</b>, open <b>Pages</b>, then <b>⋮ Options → Code editor</b>, select everything, paste, <b>Exit code editor</b>, and <b>Save</b>.</p>
+<div class="card" data-out="page"></div>
+
+<div data-for="journal bulletin">
+<h3 id="s-single"><span class="n">F</span> Paste your post layout</h3>
+<p>This styles each post: the date, title, author, featured image, and text. Go to <b>Appearance → Editor → Templates</b>, open <b>Single Posts</b>,
+then <b>⋮ Options → Code editor</b>, select everything, paste, <b>Exit code editor</b>, and <b>Save</b>.</p>
+<p class="hint">Give every post a <b>featured image</b> (in the post's settings panel). Posts without one show a placeholder picture in your color on the home page.</p>
+<div class="card" data-out="single"></div>
+</div>
+
+<p class="hint"><b>Optional extras.</b> Add a logo: in <b>Appearance → Editor</b>, click the logo spot beside your site name and upload a square image; it also becomes the icon in browser tabs.
+Try other fonts: <b>Appearance → Editor → Styles → Typography → Typesets</b>; every page updates at once.</p>
+</section>
+
 <article class="doc">
-
-<h2 id="what-every-site-shares-and-what-is-yours">What every site
-shares, and what is yours</h2>
-<p>Every STEMEd+ site has the same frame, so visitors always know where
-they are. Everything inside the frame is yours.</p>
-<table>
-<colgroup>
-<col style="width: 18%" />
-<col style="width: 35%" />
-<col style="width: 46%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Part of the page</th>
-<th>Same on every site</th>
-<th>Yours to set</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Thin STEMEd+ Commons bar (top)</td>
-<td>Small logo; Why STEMEd+?, Find, Build, Share; Log in</td>
-<td>Nothing; it stays quiet so your site comes first</td>
-</tr>
-<tr class="even">
-<td>Your site bar</td>
-<td>Layout</td>
-<td>Your color and your pages (they appear on their own); Group sites
-also show their name and logo</td>
-</tr>
-<tr class="odd">
-<td>Home page</td>
-<td>A starter layout: Individual or Group</td>
-<td>Your words, photos, and buttons</td>
-</tr>
-<tr class="even">
-<td>Footer</td>
-<td>The STEMEd+ Commons and NSF credit line</td>
-<td>One line: who maintains the site</td>
-</tr>
-</tbody>
-</table>
-<p>All sites use the Twenty Twenty-Five theme and the Manrope font, like
-stemedplus.org.</p>
-<p><strong>Which starter?</strong> Choose <strong>Individual</strong>
-for a person, lab, or project (like the PLaCES Lab). Choose
-<strong>Group</strong> for a community or network (like the DBER
-Alliance).</p>
-<h2 id="step-1-create-your-site">Step 1: Create your site</h2>
-<ol type="1">
-<li><p>Sign in to STEMEd+ Commons, then go to <a
-href="https://stemedplus.org/sites/create/">Create a Site</a>.</p></li>
-<li><p>Enter your site's name and web address, choose who can see it,
-and create it.</p></li>
-<li><p>Open your new site's Dashboard. Go to <strong>Appearance →
-Themes</strong> and make sure <strong>Twenty Twenty-Five</strong> is
-active. If it is not, click <strong>Activate</strong> on it.</p></li>
-</ol>
-<p>Keep your site's name short (for example, "PLaCES Lab"). It appears
-in your site bar on every page.</p>
-<h2 id="step-2-choose-your-site-color">Step 2: Choose your site
-color</h2>
-<p>One setting colors your site bar, your buttons, and the line at the
-bottom of every page.</p>
-<ol type="1">
-<li><p>In the Dashboard, go to <strong>Appearance → Editor →
-Styles</strong>.</p></li>
-<li><p>Open <strong>Colors → Palette</strong>.</p></li>
-<li><p>Click the color named <strong>Accent 3</strong> and enter your
-color (a hex code such as #4D0606, or pick one).</p></li>
-<li><p>Click <strong>Save</strong>.</p></li>
-</ol>
-<p>Pick a color dark enough for white text to read clearly on it. To
-change it later, repeat these steps; every page updates at once.</p>
-<h2 id="step-3-add-the-shared-header">Step 3: Add the shared header</h2>
-<p>The header holds the thin STEMEd+ Commons bar and your site bar. You
-paste it once; it then appears on every page.</p>
-<ol type="1">
-<li><p>Go to <strong>Appearance → Editor → Patterns</strong>. Under
-<strong>Template parts</strong>, open <strong>Header</strong>.</p></li>
-</ol>
-<p>The theme lists several headers. Use the one named just
-<strong>Header</strong>; others such as "Header with large title" and
-"Vertical header" are spare designs that pages do not use. To check,
-open <strong>Templates → Pages</strong>, click the header area, and the
-panel on the right shows its name.</p>
-<ol start="2" type="1">
-<li><p>Open the <strong>⋮ Options</strong> menu (top right) and choose
-<strong>Code editor</strong>.</p></li>
-<li><p>Select everything in the code box, delete it, and paste the code
-below.</p></li>
-<li><p>Click <strong>Exit code editor</strong>, then
-<strong>Save</strong>.</p></li>
-</ol>
-<p>Paste the Individual or the Group header below. You do not need to
-edit the code: your color and your pages fill in on their own.</p>
-<h3>Individual header (a
-person, lab, or project)</h3>
-<p>The thin STEMEd+ bar, then one bar in your color with your page links
-on the left.</p>
-<section class="card"><div class="head"><span class="num">&lt;/&gt;</span><div class="t"><h4>Individual header</h4><p>12 blocks</p></div><button class="copy" data-i="0" data-label="Copy Individual header" type="button">Copy Individual header</button></div><details><summary>Show the code</summary><pre><code>&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;6px&quot;,&quot;bottom&quot;:&quot;6px&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;},&quot;blockGap&quot;:&quot;18px&quot;,&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;0&quot;}},&quot;border&quot;:{&quot;bottom&quot;:{&quot;color&quot;:&quot;#e3e6e3&quot;,&quot;style&quot;:&quot;solid&quot;,&quot;width&quot;:&quot;1px&quot;}},&quot;typography&quot;:{&quot;fontSize&quot;:&quot;13px&quot;}},&quot;backgroundColor&quot;:&quot;base&quot;,&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;justifyContent&quot;:&quot;space-between&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-base-background-color has-background&quot; style=&quot;border-bottom-color:#e3e6e3;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:6px;padding-right:var(--wp--preset--spacing--30);padding-bottom:6px;padding-left:var(--wp--preset--spacing--30);font-size:13px&quot;&gt;&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;18px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group&quot;&gt;&lt;!-- wp:image {&quot;width&quot;:&quot;72px&quot;,&quot;sizeSlug&quot;:&quot;full&quot;,&quot;linkDestination&quot;:&quot;custom&quot;} --&gt;
-&lt;figure class=&quot;wp-block-image size-full is-resized&quot;&gt;&lt;a href=&quot;https://stemedplus.org/&quot;&gt;&lt;img src=&quot;https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png&quot; alt=&quot;STEMEd+ Commons&quot; style=&quot;width:72px&quot;/&gt;&lt;/a&gt;&lt;/figure&gt;
-&lt;!-- /wp:image --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;13px&quot;,&quot;fontWeight&quot;:&quot;500&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#4a564a&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;18px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Why STEMEd+?&quot;,&quot;url&quot;:&quot;https://stemedplus.github.io/stemed-start-here/&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Find&quot;,&quot;url&quot;:&quot;https://stemedplus.org/#find&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Build&quot;,&quot;url&quot;:&quot;https://stemedplus.org/#build&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Share&quot;,&quot;url&quot;:&quot;https://stemedplus.org/#share&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:loginout {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;13px&quot;}}} /--&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;10px&quot;,&quot;bottom&quot;:&quot;10px&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;},&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;0&quot;}},&quot;elements&quot;:{&quot;link&quot;:{&quot;color&quot;:{&quot;text&quot;:&quot;var:preset|color|base&quot;}}}},&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;,&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;justifyContent&quot;:&quot;left&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-base-color has-accent-3-background-color has-text-color has-background has-link-color&quot; style=&quot;margin-top:0;margin-bottom:0;padding-top:10px;padding-right:var(--wp--preset--spacing--30);padding-bottom:10px;padding-left:var(--wp--preset--spacing--30)&quot;&gt;&lt;!-- wp:navigation {&quot;textColor&quot;:&quot;base&quot;,&quot;overlayBackgroundColor&quot;:&quot;accent-3&quot;,&quot;overlayTextColor&quot;:&quot;base&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontWeight&quot;:&quot;400&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;48px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;justifyContent&quot;:&quot;left&quot;}} --&gt;
-&lt;!-- wp:page-list /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-</code></pre></details></section>
-<h3>Group header (a community
-or network)</h3>
-<p>The thin STEMEd+ bar, then a bar in your color with your logo and
-site name on the left and your page links on the right.</p>
-<section class="card"><div class="head"><span class="num">&lt;/&gt;</span><div class="t"><h4>Group header</h4><p>15 blocks</p></div><button class="copy" data-i="1" data-label="Copy Group header" type="button">Copy Group header</button></div><details><summary>Show the code</summary><pre><code>&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;6px&quot;,&quot;bottom&quot;:&quot;6px&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;},&quot;blockGap&quot;:&quot;18px&quot;,&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;0&quot;}},&quot;border&quot;:{&quot;bottom&quot;:{&quot;color&quot;:&quot;#e3e6e3&quot;,&quot;style&quot;:&quot;solid&quot;,&quot;width&quot;:&quot;1px&quot;}},&quot;typography&quot;:{&quot;fontSize&quot;:&quot;13px&quot;}},&quot;backgroundColor&quot;:&quot;base&quot;,&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;justifyContent&quot;:&quot;space-between&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-base-background-color has-background&quot; style=&quot;border-bottom-color:#e3e6e3;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:6px;padding-right:var(--wp--preset--spacing--30);padding-bottom:6px;padding-left:var(--wp--preset--spacing--30);font-size:13px&quot;&gt;&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;18px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group&quot;&gt;&lt;!-- wp:image {&quot;width&quot;:&quot;72px&quot;,&quot;sizeSlug&quot;:&quot;full&quot;,&quot;linkDestination&quot;:&quot;custom&quot;} --&gt;
-&lt;figure class=&quot;wp-block-image size-full is-resized&quot;&gt;&lt;a href=&quot;https://stemedplus.org/&quot;&gt;&lt;img src=&quot;https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png&quot; alt=&quot;STEMEd+ Commons&quot; style=&quot;width:72px&quot;/&gt;&lt;/a&gt;&lt;/figure&gt;
-&lt;!-- /wp:image --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;13px&quot;,&quot;fontWeight&quot;:&quot;500&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#4a564a&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;18px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Why STEMEd+?&quot;,&quot;url&quot;:&quot;https://stemedplus.github.io/stemed-start-here/&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Find&quot;,&quot;url&quot;:&quot;https://stemedplus.org/#find&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Build&quot;,&quot;url&quot;:&quot;https://stemedplus.org/#build&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;:&quot;Share&quot;,&quot;url&quot;:&quot;https://stemedplus.org/#share&quot;,&quot;kind&quot;:&quot;custom&quot;,&quot;isTopLevelLink&quot;:true} /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:loginout {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;13px&quot;}}} /--&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;var:preset|spacing|20&quot;,&quot;bottom&quot;:&quot;var:preset|spacing|20&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;},&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;0&quot;}},&quot;elements&quot;:{&quot;link&quot;:{&quot;color&quot;:{&quot;text&quot;:&quot;var:preset|color|base&quot;}}}},&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;,&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;wrap&quot;,&quot;justifyContent&quot;:&quot;space-between&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-base-color has-accent-3-background-color has-text-color has-background has-link-color&quot; style=&quot;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--30)&quot;&gt;&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;12px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;flexWrap&quot;:&quot;nowrap&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group&quot;&gt;&lt;!-- wp:site-logo {&quot;width&quot;:48,&quot;shouldSyncIcon&quot;:true} /--&gt;
-
-&lt;!-- wp:site-title {&quot;level&quot;:0,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontWeight&quot;:&quot;700&quot;,&quot;textDecoration&quot;:&quot;none&quot;}},&quot;fontSize&quot;:&quot;large&quot;} /--&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:navigation {&quot;textColor&quot;:&quot;base&quot;,&quot;overlayBackgroundColor&quot;:&quot;accent-3&quot;,&quot;overlayTextColor&quot;:&quot;base&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontWeight&quot;:&quot;600&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;justifyContent&quot;:&quot;right&quot;}} --&gt;
-&lt;!-- wp:page-list /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-</code></pre></details></section>
-<h2 id="step-4-add-the-shared-footer">Step 4: Add the shared footer</h2>
-<p>The footer has one line in your color saying who maintains the site,
-the STEMEd+ Commons credit line, and, at the very bottom, a quiet
-STEMEd+ Commons site map that matches the stemedplus.org menu.</p>
-<ol type="1">
-<li><p>Go to <strong>Appearance → Editor → Patterns</strong>. Under
-<strong>Template parts</strong>, open <strong>Footer</strong>.</p></li>
-<li><p>Open <strong>⋮ Options → Code editor</strong>, select everything,
-delete it, and paste the code below.</p></li>
-<li><p>Click <strong>Exit code editor</strong>.</p></li>
-<li><p>Click the line "This site is maintained by …" and type your name
-or group and your institution in place of the bracketed words.</p></li>
-<li><p>Click <strong>Save</strong>.</p></li>
-</ol>
-<section class="card"><div class="head"><span class="num">&lt;/&gt;</span><div class="t"><h4>Footer</h4><p>74 blocks</p></div><button class="copy" data-i="2" data-label="Copy Footer" type="button">Copy Footer</button></div><details><summary>Show the code</summary><pre><code>&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;var:preset|spacing|20&quot;,&quot;bottom&quot;:&quot;var:preset|spacing|20&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;}},&quot;elements&quot;:{&quot;link&quot;:{&quot;color&quot;:{&quot;text&quot;:&quot;var:preset|color|base&quot;}}}},&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;,&quot;layout&quot;:{&quot;type&quot;:&quot;constrained&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-base-color has-accent-3-background-color has-text-color has-background has-link-color&quot; style=&quot;padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--30)&quot;&gt;&lt;!-- wp:paragraph {&quot;align&quot;:&quot;center&quot;,&quot;fontSize&quot;:&quot;small&quot;} --&gt;
-&lt;p class=&quot;has-text-align-center has-small-font-size&quot;&gt;This site is maintained by [your name or group] at [your institution or organization].&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;var:preset|spacing|30&quot;,&quot;bottom&quot;:&quot;var:preset|spacing|30&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;}},&quot;color&quot;:{&quot;background&quot;:&quot;#f4f6f4&quot;,&quot;text&quot;:&quot;#4a564a&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;constrained&quot;,&quot;contentSize&quot;:&quot;900px&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-text-color has-background&quot; style=&quot;color:#4a564a;background-color:#f4f6f4;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)&quot;&gt;&lt;!-- wp:paragraph {&quot;align&quot;:&quot;center&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;13px&quot;}}} --&gt;
-&lt;p class=&quot;has-text-align-center&quot; style=&quot;font-size:13px&quot;&gt;This site is part of &lt;a href=&quot;https://stemedplus.org/&quot;&gt;STEMEd+ Commons&lt;/a&gt;, a Commons within &lt;a href=&quot;https://hcommons.org/&quot;&gt;Knowledge Commons&lt;/a&gt;. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. This material is based upon work supported by the National Science Foundation under grants &lt;a href=&quot;https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271&quot;&gt;OAC-2226271&lt;/a&gt;, &lt;a href=&quot;https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946&quot;&gt;DRL-2321946&lt;/a&gt;, &lt;a href=&quot;https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819&quot;&gt;OAC-2531819&lt;/a&gt; and by Michigan State University through the &lt;a href=&quot;https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support&quot;&gt;Jenison Fund&lt;/a&gt;.&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;var:preset|spacing|30&quot;,&quot;bottom&quot;:&quot;var:preset|spacing|40&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;},&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;0&quot;}},&quot;border&quot;:{&quot;top&quot;:{&quot;color&quot;:&quot;#e3e6e3&quot;,&quot;style&quot;:&quot;solid&quot;,&quot;width&quot;:&quot;1px&quot;}},&quot;color&quot;:{&quot;background&quot;:&quot;#f4f6f4&quot;,&quot;text&quot;:&quot;#4a564a&quot;}},&quot;fontFamily&quot;:&quot;manrope&quot;,&quot;layout&quot;:{&quot;type&quot;:&quot;constrained&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-text-color has-background has-manrope-font-family&quot; style=&quot;border-top-color:#e3e6e3;border-top-style:solid;border-top-width:1px;color:#4a564a;background-color:#f4f6f4;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--30)&quot;&gt;&lt;!-- wp:columns {&quot;align&quot;:&quot;wide&quot;,&quot;style&quot;:{&quot;spacing&quot;:{&quot;blockGap&quot;:{&quot;left&quot;:&quot;var:preset|spacing|40&quot;}}}} --&gt;
-&lt;div class=&quot;wp-block-columns alignwide&quot;&gt;&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:image {&quot;width&quot;:&quot;110px&quot;,&quot;sizeSlug&quot;:&quot;full&quot;,&quot;linkDestination&quot;:&quot;custom&quot;} --&gt;
-&lt;figure class=&quot;wp-block-image size-full is-resized&quot;&gt;&lt;a href=&quot;https://stemedplus.org/&quot;&gt;&lt;img src=&quot;https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png&quot; alt=&quot;STEMEd+ Commons&quot; style=&quot;width:110px&quot;/&gt;&lt;/a&gt;&lt;/figure&gt;
-&lt;!-- /wp:image --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Why STEMEd+?&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-start-here/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Join STEMEd+&quot;, &quot;url&quot;: &quot;https://stemedplus.org/join-stemed/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;16px&quot;,&quot;fontWeight&quot;:&quot;800&quot;,&quot;textTransform&quot;:&quot;uppercase&quot;,&quot;letterSpacing&quot;:&quot;0.08em&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#0f1a0f&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;4px&quot;}}}} --&gt;
-&lt;h3 class=&quot;wp-block-heading has-text-color&quot; style=&quot;color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase&quot;&gt;Find&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Careers &amp;amp; Learning&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Jobs&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-jobs/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Graduate Programs&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stem-ed-research-programs/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Professional Development&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-professional-development/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Where to Publish&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/STEMEd-Digest/publish.html&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Research &amp;amp; Funding&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Funding&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-funding/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Awards&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-awards/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Digest&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/STEMEd-Digest/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Conferences&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-conferences/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Deadlines&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-deadlines/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;People &amp;amp; Communities&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Find Collaborators&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-collaborators/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;STEMEd+ Groups to Join&quot;, &quot;url&quot;: &quot;https://stemedplus.org/stemed-groups/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;STEMEd+ Sites to Explore&quot;, &quot;url&quot;: &quot;https://stemedplus.org/sites/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;STEMEd+ Members&quot;, &quot;url&quot;: &quot;https://stemedplus.profile.hcommons.org/members/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Library&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;STEMEd+ Library&quot;, &quot;url&quot;: &quot;https://works.hcommons.org/collections/stemedplus/records?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;16px&quot;,&quot;fontWeight&quot;:&quot;800&quot;,&quot;textTransform&quot;:&quot;uppercase&quot;,&quot;letterSpacing&quot;:&quot;0.08em&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#0f1a0f&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;4px&quot;}}}} --&gt;
-&lt;h3 class=&quot;wp-block-heading has-text-color&quot; style=&quot;color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase&quot;&gt;Build&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Set Up Your STEMEd+ Profile&quot;, &quot;url&quot;: &quot;https://stemedplus.profile.hcommons.org/edit-profile/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Create a STEMEd+ Group&quot;, &quot;url&quot;: &quot;https://stemedplus.org/stemed-groups/create/step/group-details/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Create a STEMEd+ Site&quot;, &quot;url&quot;: &quot;https://stemedplus.org/sites/create/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Request a STEMEd+ Collection&quot;, &quot;url&quot;: &quot;https://stemedplus.org/contact-us/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;16px&quot;,&quot;fontWeight&quot;:&quot;800&quot;,&quot;textTransform&quot;:&quot;uppercase&quot;,&quot;letterSpacing&quot;:&quot;0.08em&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#0f1a0f&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;4px&quot;}}}} --&gt;
-&lt;h3 class=&quot;wp-block-heading has-text-color&quot; style=&quot;color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase&quot;&gt;Share&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Your Work&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Add a Work to the STEMEd+ Library&quot;, &quot;url&quot;: &quot;https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;STEMEd+ Data&quot;, &quot;url&quot;: &quot;https://works.hcommons.org/collections/stemedplus-data/?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Opportunities&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Post a Job&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-jobs/#add&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Share a Funding Opportunity&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-funding/#add&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Add a Conference&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-conferences/#add&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Add a Professional Development Program&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stemed-professional-development/#add&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Add a Graduate Program&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/stem-ed-research-programs/#add&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Suggest a Journal&quot;, &quot;url&quot;: &quot;https://stemedplus.github.io/STEMEd-Digest/publish.html#add&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;16px&quot;,&quot;fontWeight&quot;:&quot;800&quot;,&quot;textTransform&quot;:&quot;uppercase&quot;,&quot;letterSpacing&quot;:&quot;0.08em&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#0f1a0f&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;,&quot;bottom&quot;:&quot;4px&quot;}}}} --&gt;
-&lt;h3 class=&quot;wp-block-heading has-text-color&quot; style=&quot;color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase&quot;&gt;About&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Who We Are&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;About STEMEd+&quot;, &quot;url&quot;: &quot;https://stemedplus.org/about/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Vision &amp; Research&quot;, &quot;url&quot;: &quot;https://stemedplus.org/vision-research/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Governance&quot;, &quot;url&quot;: &quot;https://stemedplus.org/governance/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Partner with Us&quot;, &quot;url&quot;: &quot;https://stemedplus.org/collaborate/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Get Help&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;FAQ&quot;, &quot;url&quot;: &quot;https://stemedplus.org/stemed-commons-frequently-asked-questions/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Help &amp; Support&quot;, &quot;url&quot;: &quot;https://support.hcommons.org/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Contact Us&quot;, &quot;url&quot;: &quot;https://stemedplus.org/contact-us/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;
-
-&lt;!-- wp:paragraph {&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;700&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#014704&quot;},&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;14px&quot;,&quot;bottom&quot;:&quot;6px&quot;}}}} --&gt;
-&lt;p class=&quot;has-text-color&quot; style=&quot;color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700&quot;&gt;Policies&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:navigation {&quot;overlayMenu&quot;:&quot;never&quot;,&quot;style&quot;:{&quot;typography&quot;:{&quot;fontSize&quot;:&quot;14px&quot;,&quot;fontWeight&quot;:&quot;500&quot;,&quot;lineHeight&quot;:&quot;1.4&quot;},&quot;color&quot;:{&quot;text&quot;:&quot;#33402f&quot;},&quot;spacing&quot;:{&quot;blockGap&quot;:&quot;6px&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;flex&quot;,&quot;orientation&quot;:&quot;vertical&quot;}} --&gt;
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Terms of Service&quot;, &quot;url&quot;: &quot;https://about.hcommons.org/terms-of-service/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;opensInNewTab&quot;: true, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Privacy Statement&quot;, &quot;url&quot;: &quot;https://stemedplus.org/privacy/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;isTopLevelLink&quot;: true} /--&gt;
-
-&lt;!-- wp:navigation-link {&quot;label&quot;: &quot;Guidelines for Use&quot;, &quot;url&quot;: &quot;https://about.hcommons.org/guidelines-for-use/&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;opensInNewTab&quot;: true, &quot;isTopLevelLink&quot;: true} /--&gt;
-&lt;!-- /wp:navigation --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;&lt;/div&gt;
-&lt;!-- /wp:columns --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-</code></pre></details></section>
-<h2 id="step-5-make-your-home-page">Step 5: Make your home page</h2>
-<ol type="1">
-<li><p>Go to <strong>Pages → Add New Page</strong>. Title it
-<strong>with your site's short name, such as The PLaCES Lab. That title
-becomes the first link in your menu</strong>.</p></li>
-<li><p>Open <strong>⋮ Options → Code editor</strong> and paste the
-<strong>Individual</strong> or <strong>Group</strong> starter
-below.</p></li>
-<li><p>Click <strong>Exit code editor</strong>. Replace each [bracketed]
-phrase with your own words.</p></li>
-<li><p>Click each gray image box to add a photo, and click each button
-to type its link.</p></li>
-<li><p>In the page settings panel on the right, set
-<strong>Template</strong> to <strong>Page No Title</strong>, so the
-title does not appear twice.</p></li>
-<li><p>Click <strong>Publish</strong>.</p></li>
-<li><p>In the Dashboard, go to <strong>Settings → Reading</strong>,
-choose <strong>A static page</strong>, set <strong>Homepage</strong> to
-<strong>that page</strong>, and click <strong>Save
-Changes</strong>.</p></li>
-</ol>
-<p>Delete any section you do not need: click it, then choose
-<strong>Delete</strong> from its ⋮ menu.</p>
-<h3>Individual starter
-(a person, lab, or project)</h3>
-<p>Your name as a heading, a short introduction, two buttons, three
-photos, three short "What we do" sections, and how to get in touch.</p>
-<section class="card"><div class="head"><span class="num">&lt;/&gt;</span><div class="t"><h4>Individual home page starter</h4><p>26 blocks</p></div><button class="copy" data-i="3" data-label="Copy Individual home page starter" type="button">Copy Individual home page starter</button></div><details><summary>Show the code</summary><pre><code>&lt;!-- wp:spacer {&quot;height&quot;:&quot;40px&quot;} --&gt;
-&lt;div style=&quot;height:40px&quot; aria-hidden=&quot;true&quot; class=&quot;wp-block-spacer&quot;&gt;&lt;/div&gt;
-&lt;!-- /wp:spacer --&gt;
-
-&lt;!-- wp:heading {&quot;level&quot;:1} --&gt;
-&lt;h1 class=&quot;wp-block-heading&quot;&gt;[Your lab or project name]&lt;/h1&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[One or two sentences: who you are and what you work on. For example: &quot;The PLaCES Lab studies how people learn about land, community, and Earth systems.&quot;]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:buttons --&gt;
-&lt;div class=&quot;wp-block-buttons&quot;&gt;&lt;!-- wp:button {&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;} --&gt;
-&lt;div class=&quot;wp-block-button&quot;&gt;&lt;a class=&quot;wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button&quot;&gt;[Prospective students]&lt;/a&gt;&lt;/div&gt;
-&lt;!-- /wp:button --&gt;
-
-&lt;!-- wp:button {&quot;className&quot;:&quot;is-style-outline&quot;,&quot;textColor&quot;:&quot;accent-3&quot;,&quot;style&quot;:{&quot;border&quot;:{&quot;color&quot;:&quot;var:preset|color|accent-3&quot;}}} --&gt;
-&lt;div class=&quot;wp-block-button is-style-outline&quot;&gt;&lt;a class=&quot;wp-block-button__link has-accent-3-color has-text-color has-border-color wp-element-button&quot; style=&quot;border-color:var(--wp--preset--color--accent-3)&quot;&gt;[Our work]&lt;/a&gt;&lt;/div&gt;
-&lt;!-- /wp:button --&gt;&lt;/div&gt;
-&lt;!-- /wp:buttons --&gt;
-
-&lt;!-- wp:columns {&quot;align&quot;:&quot;wide&quot;} --&gt;
-&lt;div class=&quot;wp-block-columns alignwide&quot;&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:image {&quot;aspectRatio&quot;:&quot;4/3&quot;,&quot;scale&quot;:&quot;cover&quot;} --&gt;
-&lt;figure class=&quot;wp-block-image&quot;&gt;&lt;img alt=&quot;&quot; style=&quot;aspect-ratio:4/3;object-fit:cover&quot;/&gt;&lt;/figure&gt;
-&lt;!-- /wp:image --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:image {&quot;aspectRatio&quot;:&quot;4/3&quot;,&quot;scale&quot;:&quot;cover&quot;} --&gt;
-&lt;figure class=&quot;wp-block-image&quot;&gt;&lt;img alt=&quot;&quot; style=&quot;aspect-ratio:4/3;object-fit:cover&quot;/&gt;&lt;/figure&gt;
-&lt;!-- /wp:image --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:image {&quot;aspectRatio&quot;:&quot;4/3&quot;,&quot;scale&quot;:&quot;cover&quot;} --&gt;
-&lt;figure class=&quot;wp-block-image&quot;&gt;&lt;img alt=&quot;&quot; style=&quot;aspect-ratio:4/3;object-fit:cover&quot;/&gt;&lt;/figure&gt;
-&lt;!-- /wp:image --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;/div&gt;
-&lt;!-- /wp:columns --&gt;
-
-&lt;!-- wp:heading --&gt;
-&lt;h2 class=&quot;wp-block-heading&quot;&gt;What we do&lt;/h2&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:columns {&quot;align&quot;:&quot;wide&quot;} --&gt;
-&lt;div class=&quot;wp-block-columns alignwide&quot;&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3} --&gt;
-&lt;h3 class=&quot;wp-block-heading&quot;&gt;[Research]&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[A sentence or two about this part of your work.]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3} --&gt;
-&lt;h3 class=&quot;wp-block-heading&quot;&gt;[Teaching]&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[A sentence or two about this part of your work.]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3} --&gt;
-&lt;h3 class=&quot;wp-block-heading&quot;&gt;[Community]&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[A sentence or two about this part of your work.]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;/div&gt;
-&lt;!-- /wp:columns --&gt;
-
-&lt;!-- wp:heading --&gt;
-&lt;h2 class=&quot;wp-block-heading&quot;&gt;Get in touch&lt;/h2&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[How to reach you: an email address, or a link to your Contact page.] Our papers, data, and materials are in the &lt;a href=&quot;https://works.hcommons.org/collections/stemedplus/&quot;&gt;STEMEd+ Library&lt;/a&gt;.&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-</code></pre></details></section>
-<h3>Group starter (a community
-or network)</h3>
-<p>A picture beside a welcome and a Join button, a Quick links box with
-three buttons, three "What we do" sections, and how to get involved.</p>
-<section class="card"><div class="head"><span class="num">&lt;/&gt;</span><div class="t"><h4>Group home page starter</h4><p>28 blocks</p></div><button class="copy" data-i="4" data-label="Copy Group home page starter" type="button">Copy Group home page starter</button></div><details><summary>Show the code</summary><pre><code>&lt;!-- wp:spacer {&quot;height&quot;:&quot;40px&quot;} --&gt;
-&lt;div style=&quot;height:40px&quot; aria-hidden=&quot;true&quot; class=&quot;wp-block-spacer&quot;&gt;&lt;/div&gt;
-&lt;!-- /wp:spacer --&gt;
-
-&lt;!-- wp:columns {&quot;align&quot;:&quot;wide&quot;} --&gt;
-&lt;div class=&quot;wp-block-columns alignwide&quot;&gt;
-
-&lt;!-- wp:column {&quot;width&quot;:&quot;40%&quot;} --&gt;
-&lt;div class=&quot;wp-block-column&quot; style=&quot;flex-basis:40%&quot;&gt;&lt;!-- wp:image {&quot;aspectRatio&quot;:&quot;4/3&quot;,&quot;scale&quot;:&quot;cover&quot;} --&gt;
-&lt;figure class=&quot;wp-block-image&quot;&gt;&lt;img alt=&quot;&quot; style=&quot;aspect-ratio:4/3;object-fit:cover&quot;/&gt;&lt;/figure&gt;
-&lt;!-- /wp:image --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column {&quot;width&quot;:&quot;60%&quot;} --&gt;
-&lt;div class=&quot;wp-block-column&quot; style=&quot;flex-basis:60%&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:1} --&gt;
-&lt;h1 class=&quot;wp-block-heading&quot;&gt;Welcome to [your group]&lt;/h1&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[Two or three sentences: who your group brings together and what it does. For example: &quot;The DBER Alliance connects scholars across STEM disciplines to improve undergraduate teaching and learning.&quot;]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-
-&lt;!-- wp:buttons --&gt;
-&lt;div class=&quot;wp-block-buttons&quot;&gt;&lt;!-- wp:button {&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;} --&gt;
-&lt;div class=&quot;wp-block-button&quot;&gt;&lt;a class=&quot;wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button&quot;&gt;[Join our group]&lt;/a&gt;&lt;/div&gt;
-&lt;!-- /wp:button --&gt;&lt;/div&gt;
-&lt;!-- /wp:buttons --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;/div&gt;
-&lt;!-- /wp:columns --&gt;
-
-&lt;!-- wp:group {&quot;style&quot;:{&quot;spacing&quot;:{&quot;padding&quot;:{&quot;top&quot;:&quot;var:preset|spacing|30&quot;,&quot;bottom&quot;:&quot;var:preset|spacing|30&quot;,&quot;left&quot;:&quot;var:preset|spacing|30&quot;,&quot;right&quot;:&quot;var:preset|spacing|30&quot;}},&quot;border&quot;:{&quot;radius&quot;:&quot;16px&quot;,&quot;width&quot;:&quot;1px&quot;,&quot;color&quot;:&quot;#d3e3d3&quot;}},&quot;layout&quot;:{&quot;type&quot;:&quot;constrained&quot;}} --&gt;
-&lt;div class=&quot;wp-block-group has-border-color&quot; style=&quot;border-color:#d3e3d3;border-width:1px;border-radius:16px;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3} --&gt;
-&lt;h3 class=&quot;wp-block-heading&quot;&gt;Quick links&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:buttons --&gt;
-&lt;div class=&quot;wp-block-buttons&quot;&gt;&lt;!-- wp:button {&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;} --&gt;
-&lt;div class=&quot;wp-block-button&quot;&gt;&lt;a class=&quot;wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button&quot;&gt;[Discussion group]&lt;/a&gt;&lt;/div&gt;
-&lt;!-- /wp:button --&gt;
-
-&lt;!-- wp:button {&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;} --&gt;
-&lt;div class=&quot;wp-block-button&quot;&gt;&lt;a class=&quot;wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button&quot;&gt;[Upcoming events]&lt;/a&gt;&lt;/div&gt;
-&lt;!-- /wp:button --&gt;
-
-&lt;!-- wp:button {&quot;backgroundColor&quot;:&quot;accent-3&quot;,&quot;textColor&quot;:&quot;base&quot;} --&gt;
-&lt;div class=&quot;wp-block-button&quot;&gt;&lt;a class=&quot;wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button&quot;&gt;[Shared resources]&lt;/a&gt;&lt;/div&gt;
-&lt;!-- /wp:button --&gt;&lt;/div&gt;
-&lt;!-- /wp:buttons --&gt;&lt;/div&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:heading --&gt;
-&lt;h2 class=&quot;wp-block-heading&quot;&gt;What we do&lt;/h2&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:columns {&quot;align&quot;:&quot;wide&quot;} --&gt;
-&lt;div class=&quot;wp-block-columns alignwide&quot;&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3} --&gt;
-&lt;h3 class=&quot;wp-block-heading&quot;&gt;[Connect]&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[A sentence or two about this activity.]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3} --&gt;
-&lt;h3 class=&quot;wp-block-heading&quot;&gt;[Share]&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[A sentence or two about this activity.]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;!-- wp:column --&gt;
-&lt;div class=&quot;wp-block-column&quot;&gt;&lt;!-- wp:heading {&quot;level&quot;:3} --&gt;
-&lt;h3 class=&quot;wp-block-heading&quot;&gt;[Learn]&lt;/h3&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[A sentence or two about this activity.]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
-&lt;!-- /wp:column --&gt;
-
-&lt;/div&gt;
-&lt;!-- /wp:columns --&gt;
-
-&lt;!-- wp:heading --&gt;
-&lt;h2 class=&quot;wp-block-heading&quot;&gt;Get involved&lt;/h2&gt;
-&lt;!-- /wp:heading --&gt;
-
-&lt;!-- wp:paragraph --&gt;
-&lt;p&gt;[How people can take part: join the group, come to an event, or add their work to your collection in the &lt;a href=&quot;https://works.hcommons.org/collections/stemedplus/&quot;&gt;STEMEd+ Library&lt;/a&gt;.]&lt;/p&gt;
-&lt;!-- /wp:paragraph --&gt;
-</code></pre></details></section>
-<h2 id="step-6-add-your-other-pages">Step 6: Add your other pages</h2>
-<p>Create each page with <strong>Pages → Add New Page</strong> and
-<strong>Publish</strong> it. New pages appear in your site bar
-automatically, so there is no menu to set up.</p>
-<table>
-<colgroup>
-<col style="width: 22%" />
-<col style="width: 77%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Site type</th>
-<th>Suggested pages</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Individual</td>
-<td>People, Research, Publications, Contact</td>
-</tr>
-<tr class="even">
-<td>Group</td>
-<td>About, Events, Resources, Contact</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Set the menu order.</strong> The menu lists pages by their
-<strong>Order</strong> number, then alphabetically. In the Dashboard, go
-to <strong>Pages</strong>, hover over a page name, and click
-<strong>Quick Edit</strong>. Set <strong>Order</strong> (your home page
-<strong>0</strong>, then <strong>1</strong>, <strong>2</strong>,
-<strong>3</strong> in the order you want), and click
-<strong>Update</strong>. Quick Edit is also the easy place to shorten a
-page title.</p>
-<p><strong>Give each page a featured image.</strong> Every page except
-the home page shows its featured image as a wide banner under your site
-bar, above the page title. Set it in the page settings panel on the
-right: <strong>Featured image → Set featured image</strong>, then choose
-or upload a photo. A landscape photo at least 1600 pixels wide looks
-best. A page without one simply starts with its title.</p>
-<p>To turn the banner on, paste this layout once, the same way as the
-header: go to <strong>Appearance → Editor → Templates</strong>, open
-<strong>Pages</strong>, then <strong>⋮ Options → Code editor</strong>,
-select everything, paste, <strong>Exit code editor</strong>, and
-<strong>Save</strong>.</p>
-<section class="card"><div class="head"><span class="num">&lt;/&gt;</span><div class="t"><h4>Pages template (featured-image banner)</h4><p>6 blocks</p></div><button class="copy" data-i="5" data-label="Copy Pages template" type="button">Copy Pages template</button></div><details><summary>Show the code</summary><pre><code>&lt;!-- wp:template-part {&quot;slug&quot;:&quot;header&quot;} /--&gt;
-
-&lt;!-- wp:group {&quot;tagName&quot;:&quot;main&quot;,&quot;style&quot;:{&quot;spacing&quot;:{&quot;margin&quot;:{&quot;top&quot;:&quot;0&quot;},&quot;padding&quot;:{&quot;top&quot;:&quot;var:preset|spacing|40&quot;,&quot;bottom&quot;:&quot;var:preset|spacing|50&quot;}}},&quot;layout&quot;:{&quot;type&quot;:&quot;constrained&quot;}} --&gt;
-&lt;main class=&quot;wp-block-group&quot; style=&quot;margin-top:0;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50)&quot;&gt;&lt;!-- wp:post-featured-image {&quot;aspectRatio&quot;:&quot;21/9&quot;,&quot;align&quot;:&quot;wide&quot;} /--&gt;
-
-&lt;!-- wp:post-title {&quot;level&quot;:1} /--&gt;
-
-&lt;!-- wp:post-content {&quot;layout&quot;:{&quot;type&quot;:&quot;constrained&quot;}} /--&gt;&lt;/main&gt;
-&lt;!-- /wp:group --&gt;
-
-&lt;!-- wp:template-part {&quot;slug&quot;:&quot;footer&quot;} /--&gt;
-</code></pre></details></section>
-<p>To link your papers and data, point a page or button to your
-sub-collection in the <a
-href="https://works.hcommons.org/collections/stemedplus/">STEMEd+
-Library</a>.</p>
-<p><strong>Optional: add a logo.</strong> Open <strong>Appearance →
-Editor</strong>, click the logo spot at the left of your site bar, and
-upload a square image. It also becomes the small icon in browser
-tabs.</p>
+<h2 id="pages">4. Add your other pages</h2>
+<p>Create each page with <b>Pages → Add New Page</b> and <b>Publish</b> it. New pages appear in your menu on their own, so there is no menu to set up.
+For a person, lab, or project, try <b>People, Research, Publications, Contact</b>. For a community or network, try <b>About, Events, Resources, Contact</b>.</p>
+<p><b>Set the menu order.</b> The menu lists pages by their <b>Order</b> number, then alphabetically. In the Dashboard, go to <b>Pages</b>, hover over a page name,
+and click <b>Quick Edit</b>. Set <b>Order</b> (your home page <b>0</b>, then <b>1</b>, <b>2</b>, <b>3</b> in the order you want), and click <b>Update</b>.</p>
+<p><b>Give each page a featured image.</b> In the page settings panel: <b>Featured image → Set featured image</b>. A landscape photo at least 1600 pixels wide looks best. A page without one simply starts with its title.</p>
+<p>To link your papers and data, point a page or button to your sub-collection in the <a href="https://works.hcommons.org/collections/stemedplus/">STEMEd+ Library</a>.</p>
+</article>
+
+<article class="doc">
 <h2 id="running-your-site">Running your site</h2>
 <p>Once your site is live, it is yours to run. These are the things
 every STEMEd+ site owner should know.</p>
@@ -753,39 +262,17 @@ anything serious to STEMEd+. If your site has a KC Works collection,
 deposits follow the Collection and Deposit Policy; collections review
 deposits by default.</p>
 <h2 id="notes-for-stemed-staff">Notes for STEMEd+ staff</h2>
-<p>The header, footer, and both starters were tested on a fresh
-WordPress Playground site with Twenty Twenty-Five: every block loads in
-the editor without errors, the site bar takes the Accent 3 color, new
-pages appear in the menu, and the Page No Title template hides
-"Home".</p>
-<p>Before sharing widely, check on one real STEMEd+ site:</p>
-<ul class="task-list">
-<li><p><label><input type="checkbox" />New sites start with Twenty
-Twenty-Five (Step 1 covers it if not)</label></p></li>
-<li><p><label><input type="checkbox" />The Code editor option appears
-for site admins in Appearance → Editor</label></p></li>
-<li><p><label><input type="checkbox" />The thin bar's Find, Build, and
-Share links land on the matching sections of
-stemedplus.org</label></p></li>
-<li><p><label><input type="checkbox" />Existing sites (PLaCES Lab, DBER
-Alliance) move to the shared header and footer, keeping their own
-colors</label></p></li>
-</ul>
-<p>The STEMEd+ logo in the thin bar is served from the Why STEMEd+? site
-on GitHub, so it stays the same on every site and can be updated in one
-place.</p>
+<p>The builder (<code>builder.js</code>) writes all the code in the visitor's browser. Each design's header, footer, home page, and templates were loaded into
+WordPress 7.0 with Twenty Twenty-Five (the version Knowledge Commons runs) and checked: every block opens in the editor without errors, pages appear in the menu on their own,
+the menu folds into a button on phones, and placeholder pictures show behind posts without a featured image. The repository's RUNBOOK says how to re-check after a change.</p>
+<p>Placeholder pictures live in <code>build/placeholders/</code>: five patterns in nine color families, made by <code>scripts/make_placeholders.py</code>.
+The STEMEd+ logo in the thin bar is served from this site, so it stays the same on every site and can be updated in one place.</p>
+<p>Before sharing widely, check on one real STEMEd+ site that the <b>Code editor</b> option appears for site admins in <b>Appearance → Editor</b>,
+and move PLaCES Lab and DBER Alliance to a design of their choice.</p>
 </article>
 </main>
-<script>
-{
-const S=["\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"6px\",\"bottom\":\"6px\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"},\"blockGap\":\"18px\",\"margin\":{\"top\":\"0\",\"bottom\":\"0\"}},\"border\":{\"bottom\":{\"color\":\"#e3e6e3\",\"style\":\"solid\",\"width\":\"1px\"}},\"typography\":{\"fontSize\":\"13px\"}},\"backgroundColor\":\"base\",\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\",\"justifyContent\":\"space-between\"}} -->\n\u003cdiv class=\"wp-block-group has-base-background-color has-background\" style=\"border-bottom-color:#e3e6e3;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:6px;padding-right:var(--wp--preset--spacing--30);padding-bottom:6px;padding-left:var(--wp--preset--spacing--30);font-size:13px\">\u003c!-- wp:group {\"style\":{\"spacing\":{\"blockGap\":\"18px\"}},\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\"}} -->\n\u003cdiv class=\"wp-block-group\">\u003c!-- wp:image {\"width\":\"72px\",\"sizeSlug\":\"full\",\"linkDestination\":\"custom\"} -->\n\u003cfigure class=\"wp-block-image size-full is-resized\">\u003ca href=\"https://stemedplus.org/\">\u003cimg src=\"https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png\" alt=\"STEMEd+ Commons\" style=\"width:72px\"/>\u003c/a>\u003c/figure>\n\u003c!-- /wp:image -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"13px\",\"fontWeight\":\"500\"},\"color\":{\"text\":\"#4a564a\"},\"spacing\":{\"blockGap\":\"18px\"}},\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\"}} -->\n\u003c!-- wp:navigation-link {\"label\":\"Why STEMEd+?\",\"url\":\"https://stemedplus.github.io/stemed-start-here/\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\n\u003c!-- wp:navigation-link {\"label\":\"Find\",\"url\":\"https://stemedplus.org/#find\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\n\u003c!-- wp:navigation-link {\"label\":\"Build\",\"url\":\"https://stemedplus.org/#build\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\n\u003c!-- wp:navigation-link {\"label\":\"Share\",\"url\":\"https://stemedplus.org/#share\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:loginout {\"style\":{\"typography\":{\"fontSize\":\"13px\"}}} /-->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"10px\",\"bottom\":\"10px\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"},\"margin\":{\"top\":\"0\",\"bottom\":\"0\"}},\"elements\":{\"link\":{\"color\":{\"text\":\"var:preset|color|base\"}}}},\"backgroundColor\":\"accent-3\",\"textColor\":\"base\",\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\",\"justifyContent\":\"left\"}} -->\n\u003cdiv class=\"wp-block-group has-base-color has-accent-3-background-color has-text-color has-background has-link-color\" style=\"margin-top:0;margin-bottom:0;padding-top:10px;padding-right:var(--wp--preset--spacing--30);padding-bottom:10px;padding-left:var(--wp--preset--spacing--30)\">\u003c!-- wp:navigation {\"textColor\":\"base\",\"overlayBackgroundColor\":\"accent-3\",\"overlayTextColor\":\"base\",\"style\":{\"typography\":{\"fontWeight\":\"400\"},\"spacing\":{\"blockGap\":\"48px\"}},\"layout\":{\"type\":\"flex\",\"justifyContent\":\"left\"}} -->\n\u003c!-- wp:page-list /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:group -->\n", "\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"6px\",\"bottom\":\"6px\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"},\"blockGap\":\"18px\",\"margin\":{\"top\":\"0\",\"bottom\":\"0\"}},\"border\":{\"bottom\":{\"color\":\"#e3e6e3\",\"style\":\"solid\",\"width\":\"1px\"}},\"typography\":{\"fontSize\":\"13px\"}},\"backgroundColor\":\"base\",\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\",\"justifyContent\":\"space-between\"}} -->\n\u003cdiv class=\"wp-block-group has-base-background-color has-background\" style=\"border-bottom-color:#e3e6e3;border-bottom-style:solid;border-bottom-width:1px;margin-top:0;margin-bottom:0;padding-top:6px;padding-right:var(--wp--preset--spacing--30);padding-bottom:6px;padding-left:var(--wp--preset--spacing--30);font-size:13px\">\u003c!-- wp:group {\"style\":{\"spacing\":{\"blockGap\":\"18px\"}},\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\"}} -->\n\u003cdiv class=\"wp-block-group\">\u003c!-- wp:image {\"width\":\"72px\",\"sizeSlug\":\"full\",\"linkDestination\":\"custom\"} -->\n\u003cfigure class=\"wp-block-image size-full is-resized\">\u003ca href=\"https://stemedplus.org/\">\u003cimg src=\"https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png\" alt=\"STEMEd+ Commons\" style=\"width:72px\"/>\u003c/a>\u003c/figure>\n\u003c!-- /wp:image -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"13px\",\"fontWeight\":\"500\"},\"color\":{\"text\":\"#4a564a\"},\"spacing\":{\"blockGap\":\"18px\"}},\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\"}} -->\n\u003c!-- wp:navigation-link {\"label\":\"Why STEMEd+?\",\"url\":\"https://stemedplus.github.io/stemed-start-here/\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\n\u003c!-- wp:navigation-link {\"label\":\"Find\",\"url\":\"https://stemedplus.org/#find\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\n\u003c!-- wp:navigation-link {\"label\":\"Build\",\"url\":\"https://stemedplus.org/#build\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\n\u003c!-- wp:navigation-link {\"label\":\"Share\",\"url\":\"https://stemedplus.org/#share\",\"kind\":\"custom\",\"isTopLevelLink\":true} /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:loginout {\"style\":{\"typography\":{\"fontSize\":\"13px\"}}} /-->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|20\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"},\"margin\":{\"top\":\"0\",\"bottom\":\"0\"}},\"elements\":{\"link\":{\"color\":{\"text\":\"var:preset|color|base\"}}}},\"backgroundColor\":\"accent-3\",\"textColor\":\"base\",\"layout\":{\"type\":\"flex\",\"flexWrap\":\"wrap\",\"justifyContent\":\"space-between\"}} -->\n\u003cdiv class=\"wp-block-group has-base-color has-accent-3-background-color has-text-color has-background has-link-color\" style=\"margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--30)\">\u003c!-- wp:group {\"style\":{\"spacing\":{\"blockGap\":\"12px\"}},\"layout\":{\"type\":\"flex\",\"flexWrap\":\"nowrap\"}} -->\n\u003cdiv class=\"wp-block-group\">\u003c!-- wp:site-logo {\"width\":48,\"shouldSyncIcon\":true} /-->\n\n\u003c!-- wp:site-title {\"level\":0,\"style\":{\"typography\":{\"fontWeight\":\"700\",\"textDecoration\":\"none\"}},\"fontSize\":\"large\"} /-->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:navigation {\"textColor\":\"base\",\"overlayBackgroundColor\":\"accent-3\",\"overlayTextColor\":\"base\",\"style\":{\"typography\":{\"fontWeight\":\"600\"}},\"layout\":{\"type\":\"flex\",\"justifyContent\":\"right\"}} -->\n\u003c!-- wp:page-list /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:group -->\n", "\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|20\",\"bottom\":\"var:preset|spacing|20\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}},\"elements\":{\"link\":{\"color\":{\"text\":\"var:preset|color|base\"}}}},\"backgroundColor\":\"accent-3\",\"textColor\":\"base\",\"layout\":{\"type\":\"constrained\"}} -->\n\u003cdiv class=\"wp-block-group has-base-color has-accent-3-background-color has-text-color has-background has-link-color\" style=\"padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--20);padding-left:var(--wp--preset--spacing--30)\">\u003c!-- wp:paragraph {\"align\":\"center\",\"fontSize\":\"small\"} -->\n\u003cp class=\"has-text-align-center has-small-font-size\">This site is maintained by [your name or group] at [your institution or organization].\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}},\"color\":{\"background\":\"#f4f6f4\",\"text\":\"#4a564a\"}},\"layout\":{\"type\":\"constrained\",\"contentSize\":\"900px\"}} -->\n\u003cdiv class=\"wp-block-group has-text-color has-background\" style=\"color:#4a564a;background-color:#f4f6f4;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)\">\u003c!-- wp:paragraph {\"align\":\"center\",\"style\":{\"typography\":{\"fontSize\":\"13px\"}}} -->\n\u003cp class=\"has-text-align-center\" style=\"font-size:13px\">This site is part of \u003ca href=\"https://stemedplus.org/\">STEMEd+ Commons\u003c/a>, a Commons within \u003ca href=\"https://hcommons.org/\">Knowledge Commons\u003c/a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. This material is based upon work supported by the National Science Foundation under grants \u003ca href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271\">OAC-2226271\u003c/a>, \u003ca href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946\">DRL-2321946\u003c/a>, \u003ca href=\"https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819\">OAC-2531819\u003c/a> and by Michigan State University through the \u003ca href=\"https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support\">Jenison Fund\u003c/a>.\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|40\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"},\"margin\":{\"top\":\"0\",\"bottom\":\"0\"}},\"border\":{\"top\":{\"color\":\"#e3e6e3\",\"style\":\"solid\",\"width\":\"1px\"}},\"color\":{\"background\":\"#f4f6f4\",\"text\":\"#4a564a\"}},\"fontFamily\":\"manrope\",\"layout\":{\"type\":\"constrained\"}} -->\n\u003cdiv class=\"wp-block-group has-text-color has-background has-manrope-font-family\" style=\"border-top-color:#e3e6e3;border-top-style:solid;border-top-width:1px;color:#4a564a;background-color:#f4f6f4;margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--30)\">\u003c!-- wp:columns {\"align\":\"wide\",\"style\":{\"spacing\":{\"blockGap\":{\"left\":\"var:preset|spacing|40\"}}}} -->\n\u003cdiv class=\"wp-block-columns alignwide\">\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:image {\"width\":\"110px\",\"sizeSlug\":\"full\",\"linkDestination\":\"custom\"} -->\n\u003cfigure class=\"wp-block-image size-full is-resized\">\u003ca href=\"https://stemedplus.org/\">\u003cimg src=\"https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png\" alt=\"STEMEd+ Commons\" style=\"width:110px\"/>\u003c/a>\u003c/figure>\n\u003c!-- /wp:image -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Why STEMEd+?\", \"url\": \"https://stemedplus.github.io/stemed-start-here/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Join STEMEd+\", \"url\": \"https://stemedplus.org/join-stemed/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n\u003ch3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">Find\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Careers &amp; Learning\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Jobs\", \"url\": \"https://stemedplus.github.io/stemed-jobs/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Graduate Programs\", \"url\": \"https://stemedplus.github.io/stem-ed-research-programs/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Professional Development\", \"url\": \"https://stemedplus.github.io/stemed-professional-development/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Where to Publish\", \"url\": \"https://stemedplus.github.io/STEMEd-Digest/publish.html\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Research &amp; Funding\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Funding\", \"url\": \"https://stemedplus.github.io/stemed-funding/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Awards\", \"url\": \"https://stemedplus.github.io/stemed-awards/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Digest\", \"url\": \"https://stemedplus.github.io/STEMEd-Digest/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Conferences\", \"url\": \"https://stemedplus.github.io/stemed-conferences/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Deadlines\", \"url\": \"https://stemedplus.github.io/stemed-deadlines/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">People &amp; Communities\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Find Collaborators\", \"url\": \"https://stemedplus.github.io/stemed-collaborators/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"STEMEd+ Groups to Join\", \"url\": \"https://stemedplus.org/stemed-groups/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"STEMEd+ Sites to Explore\", \"url\": \"https://stemedplus.org/sites/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"STEMEd+ Members\", \"url\": \"https://stemedplus.profile.hcommons.org/members/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Library\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"STEMEd+ Library\", \"url\": \"https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n\u003ch3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">Build\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Set Up Your STEMEd+ Profile\", \"url\": \"https://stemedplus.profile.hcommons.org/edit-profile/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Create a STEMEd+ Group\", \"url\": \"https://stemedplus.org/stemed-groups/create/step/group-details/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Create a STEMEd+ Site\", \"url\": \"https://stemedplus.org/sites/create/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Request a STEMEd+ Collection\", \"url\": \"https://stemedplus.org/contact-us/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n\u003ch3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">Share\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Your Work\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Add a Work to the STEMEd+ Library\", \"url\": \"https://works.hcommons.org/uploads/new?community=stemedplus&page=1\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"STEMEd+ Data\", \"url\": \"https://works.hcommons.org/collections/stemedplus-data/?q=&l=list&p=1&s=10&sort=newest\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Opportunities\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Post a Job\", \"url\": \"https://stemedplus.github.io/stemed-jobs/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Share a Funding Opportunity\", \"url\": \"https://stemedplus.github.io/stemed-funding/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Add a Conference\", \"url\": \"https://stemedplus.github.io/stemed-conferences/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Add a Professional Development Program\", \"url\": \"https://stemedplus.github.io/stemed-professional-development/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Add a Graduate Program\", \"url\": \"https://stemedplus.github.io/stem-ed-research-programs/#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Suggest a Journal\", \"url\": \"https://stemedplus.github.io/STEMEd-Digest/publish.html#add\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3,\"style\":{\"typography\":{\"fontSize\":\"16px\",\"fontWeight\":\"800\",\"textTransform\":\"uppercase\",\"letterSpacing\":\"0.08em\"},\"color\":{\"text\":\"#0f1a0f\"},\"spacing\":{\"margin\":{\"top\":\"0\",\"bottom\":\"4px\"}}}} -->\n\u003ch3 class=\"wp-block-heading has-text-color\" style=\"color:#0f1a0f;margin-top:0;margin-bottom:4px;font-size:16px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase\">About\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Who We Are\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"About STEMEd+\", \"url\": \"https://stemedplus.org/about/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Vision & Research\", \"url\": \"https://stemedplus.org/vision-research/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Governance\", \"url\": \"https://stemedplus.org/governance/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Partner with Us\", \"url\": \"https://stemedplus.org/collaborate/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Get Help\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"FAQ\", \"url\": \"https://stemedplus.org/stemed-commons-frequently-asked-questions/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Help & Support\", \"url\": \"https://support.hcommons.org/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Contact Us\", \"url\": \"https://stemedplus.org/contact-us/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\n\n\u003c!-- wp:paragraph {\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"700\"},\"color\":{\"text\":\"#014704\"},\"spacing\":{\"margin\":{\"top\":\"14px\",\"bottom\":\"6px\"}}}} -->\n\u003cp class=\"has-text-color\" style=\"color:#014704;margin-top:14px;margin-bottom:6px;font-size:14px;font-weight:700\">Policies\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:navigation {\"overlayMenu\":\"never\",\"style\":{\"typography\":{\"fontSize\":\"14px\",\"fontWeight\":\"500\",\"lineHeight\":\"1.4\"},\"color\":{\"text\":\"#33402f\"},\"spacing\":{\"blockGap\":\"6px\"}},\"layout\":{\"type\":\"flex\",\"orientation\":\"vertical\"}} -->\n\u003c!-- wp:navigation-link {\"label\": \"Terms of Service\", \"url\": \"https://about.hcommons.org/terms-of-service/\", \"kind\": \"custom\", \"opensInNewTab\": true, \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Privacy Statement\", \"url\": \"https://stemedplus.org/privacy/\", \"kind\": \"custom\", \"isTopLevelLink\": true} /-->\n\n\u003c!-- wp:navigation-link {\"label\": \"Guidelines for Use\", \"url\": \"https://about.hcommons.org/guidelines-for-use/\", \"kind\": \"custom\", \"opensInNewTab\": true, \"isTopLevelLink\": true} /-->\n\u003c!-- /wp:navigation -->\u003c/div>\n\u003c!-- /wp:column -->\u003c/div>\n\u003c!-- /wp:columns -->\u003c/div>\n\u003c!-- /wp:group -->\n", "\u003c!-- wp:spacer {\"height\":\"40px\"} -->\n\u003cdiv style=\"height:40px\" aria-hidden=\"true\" class=\"wp-block-spacer\">\u003c/div>\n\u003c!-- /wp:spacer -->\n\n\u003c!-- wp:heading {\"level\":1} -->\n\u003ch1 class=\"wp-block-heading\">[Your lab or project name]\u003c/h1>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[One or two sentences: who you are and what you work on. For example: \"The PLaCES Lab studies how people learn about land, community, and Earth systems.\"]\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:buttons -->\n\u003cdiv class=\"wp-block-buttons\">\u003c!-- wp:button {\"backgroundColor\":\"accent-3\",\"textColor\":\"base\"} -->\n\u003cdiv class=\"wp-block-button\">\u003ca class=\"wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button\">[Prospective students]\u003c/a>\u003c/div>\n\u003c!-- /wp:button -->\n\n\u003c!-- wp:button {\"className\":\"is-style-outline\",\"textColor\":\"accent-3\",\"style\":{\"border\":{\"color\":\"var:preset|color|accent-3\"}}} -->\n\u003cdiv class=\"wp-block-button is-style-outline\">\u003ca class=\"wp-block-button__link has-accent-3-color has-text-color has-border-color wp-element-button\" style=\"border-color:var(--wp--preset--color--accent-3)\">[Our work]\u003c/a>\u003c/div>\n\u003c!-- /wp:button -->\u003c/div>\n\u003c!-- /wp:buttons -->\n\n\u003c!-- wp:columns {\"align\":\"wide\"} -->\n\u003cdiv class=\"wp-block-columns alignwide\">\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:image {\"aspectRatio\":\"4/3\",\"scale\":\"cover\"} -->\n\u003cfigure class=\"wp-block-image\">\u003cimg alt=\"\" style=\"aspect-ratio:4/3;object-fit:cover\"/>\u003c/figure>\n\u003c!-- /wp:image -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:image {\"aspectRatio\":\"4/3\",\"scale\":\"cover\"} -->\n\u003cfigure class=\"wp-block-image\">\u003cimg alt=\"\" style=\"aspect-ratio:4/3;object-fit:cover\"/>\u003c/figure>\n\u003c!-- /wp:image -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:image {\"aspectRatio\":\"4/3\",\"scale\":\"cover\"} -->\n\u003cfigure class=\"wp-block-image\">\u003cimg alt=\"\" style=\"aspect-ratio:4/3;object-fit:cover\"/>\u003c/figure>\n\u003c!-- /wp:image -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c/div>\n\u003c!-- /wp:columns -->\n\n\u003c!-- wp:heading -->\n\u003ch2 class=\"wp-block-heading\">What we do\u003c/h2>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:columns {\"align\":\"wide\"} -->\n\u003cdiv class=\"wp-block-columns alignwide\">\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3} -->\n\u003ch3 class=\"wp-block-heading\">[Research]\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[A sentence or two about this part of your work.]\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3} -->\n\u003ch3 class=\"wp-block-heading\">[Teaching]\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[A sentence or two about this part of your work.]\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3} -->\n\u003ch3 class=\"wp-block-heading\">[Community]\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[A sentence or two about this part of your work.]\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c/div>\n\u003c!-- /wp:columns -->\n\n\u003c!-- wp:heading -->\n\u003ch2 class=\"wp-block-heading\">Get in touch\u003c/h2>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[How to reach you: an email address, or a link to your Contact page.] Our papers, data, and materials are in the \u003ca href=\"https://works.hcommons.org/collections/stemedplus/\">STEMEd+ Library\u003c/a>.\u003c/p>\n\u003c!-- /wp:paragraph -->\n", "\u003c!-- wp:spacer {\"height\":\"40px\"} -->\n\u003cdiv style=\"height:40px\" aria-hidden=\"true\" class=\"wp-block-spacer\">\u003c/div>\n\u003c!-- /wp:spacer -->\n\n\u003c!-- wp:columns {\"align\":\"wide\"} -->\n\u003cdiv class=\"wp-block-columns alignwide\">\n\n\u003c!-- wp:column {\"width\":\"40%\"} -->\n\u003cdiv class=\"wp-block-column\" style=\"flex-basis:40%\">\u003c!-- wp:image {\"aspectRatio\":\"4/3\",\"scale\":\"cover\"} -->\n\u003cfigure class=\"wp-block-image\">\u003cimg alt=\"\" style=\"aspect-ratio:4/3;object-fit:cover\"/>\u003c/figure>\n\u003c!-- /wp:image -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column {\"width\":\"60%\"} -->\n\u003cdiv class=\"wp-block-column\" style=\"flex-basis:60%\">\u003c!-- wp:heading {\"level\":1} -->\n\u003ch1 class=\"wp-block-heading\">Welcome to [your group]\u003c/h1>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[Two or three sentences: who your group brings together and what it does. For example: \"The DBER Alliance connects scholars across STEM disciplines to improve undergraduate teaching and learning.\"]\u003c/p>\n\u003c!-- /wp:paragraph -->\n\n\u003c!-- wp:buttons -->\n\u003cdiv class=\"wp-block-buttons\">\u003c!-- wp:button {\"backgroundColor\":\"accent-3\",\"textColor\":\"base\"} -->\n\u003cdiv class=\"wp-block-button\">\u003ca class=\"wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button\">[Join our group]\u003c/a>\u003c/div>\n\u003c!-- /wp:button -->\u003c/div>\n\u003c!-- /wp:buttons -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c/div>\n\u003c!-- /wp:columns -->\n\n\u003c!-- wp:group {\"style\":{\"spacing\":{\"padding\":{\"top\":\"var:preset|spacing|30\",\"bottom\":\"var:preset|spacing|30\",\"left\":\"var:preset|spacing|30\",\"right\":\"var:preset|spacing|30\"}},\"border\":{\"radius\":\"16px\",\"width\":\"1px\",\"color\":\"#d3e3d3\"}},\"layout\":{\"type\":\"constrained\"}} -->\n\u003cdiv class=\"wp-block-group has-border-color\" style=\"border-color:#d3e3d3;border-width:1px;border-radius:16px;padding-top:var(--wp--preset--spacing--30);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)\">\u003c!-- wp:heading {\"level\":3} -->\n\u003ch3 class=\"wp-block-heading\">Quick links\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:buttons -->\n\u003cdiv class=\"wp-block-buttons\">\u003c!-- wp:button {\"backgroundColor\":\"accent-3\",\"textColor\":\"base\"} -->\n\u003cdiv class=\"wp-block-button\">\u003ca class=\"wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button\">[Discussion group]\u003c/a>\u003c/div>\n\u003c!-- /wp:button -->\n\n\u003c!-- wp:button {\"backgroundColor\":\"accent-3\",\"textColor\":\"base\"} -->\n\u003cdiv class=\"wp-block-button\">\u003ca class=\"wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button\">[Upcoming events]\u003c/a>\u003c/div>\n\u003c!-- /wp:button -->\n\n\u003c!-- wp:button {\"backgroundColor\":\"accent-3\",\"textColor\":\"base\"} -->\n\u003cdiv class=\"wp-block-button\">\u003ca class=\"wp-block-button__link has-base-color has-accent-3-background-color has-text-color has-background wp-element-button\">[Shared resources]\u003c/a>\u003c/div>\n\u003c!-- /wp:button -->\u003c/div>\n\u003c!-- /wp:buttons -->\u003c/div>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:heading -->\n\u003ch2 class=\"wp-block-heading\">What we do\u003c/h2>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:columns {\"align\":\"wide\"} -->\n\u003cdiv class=\"wp-block-columns alignwide\">\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3} -->\n\u003ch3 class=\"wp-block-heading\">[Connect]\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[A sentence or two about this activity.]\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3} -->\n\u003ch3 class=\"wp-block-heading\">[Share]\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[A sentence or two about this activity.]\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c!-- wp:column -->\n\u003cdiv class=\"wp-block-column\">\u003c!-- wp:heading {\"level\":3} -->\n\u003ch3 class=\"wp-block-heading\">[Learn]\u003c/h3>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[A sentence or two about this activity.]\u003c/p>\n\u003c!-- /wp:paragraph -->\u003c/div>\n\u003c!-- /wp:column -->\n\n\u003c/div>\n\u003c!-- /wp:columns -->\n\n\u003c!-- wp:heading -->\n\u003ch2 class=\"wp-block-heading\">Get involved\u003c/h2>\n\u003c!-- /wp:heading -->\n\n\u003c!-- wp:paragraph -->\n\u003cp>[How people can take part: join the group, come to an event, or add their work to your collection in the \u003ca href=\"https://works.hcommons.org/collections/stemedplus/\">STEMEd+ Library\u003c/a>.]\u003c/p>\n\u003c!-- /wp:paragraph -->\n", "\u003c!-- wp:template-part {\"slug\":\"header\"} /-->\n\n\u003c!-- wp:group {\"tagName\":\"main\",\"style\":{\"spacing\":{\"margin\":{\"top\":\"0\"},\"padding\":{\"top\":\"var:preset|spacing|40\",\"bottom\":\"var:preset|spacing|50\"}}},\"layout\":{\"type\":\"constrained\"}} -->\n\u003cmain class=\"wp-block-group\" style=\"margin-top:0;padding-top:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50)\">\u003c!-- wp:post-featured-image {\"aspectRatio\":\"21/9\",\"align\":\"wide\"} /-->\n\n\u003c!-- wp:post-title {\"level\":1} /-->\n\n\u003c!-- wp:post-content {\"layout\":{\"type\":\"constrained\"}} /-->\u003c/main>\n\u003c!-- /wp:group -->\n\n\u003c!-- wp:template-part {\"slug\":\"footer\"} /-->\n"];
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
-  const i=+b.dataset.i,label=b.dataset.label;
-  try{await navigator.clipboard.writeText(S[i]);b.textContent='Copied ✓';b.classList.add('done')}
-  catch(e){const d=b.closest('.card').querySelector('details');d.open=true;const r=document.createRange();r.selectNodeContents(d.querySelector('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected: press Ctrl/⌘+C'}
-  setTimeout(()=>{b.textContent=label;b.classList.remove('done')},2500);
-}));
-}
-</script>
+
+<script src="builder.js"></script>
+<script src="app.js"></script>
 <footer class="sp-footer"><div class="sp-fin"><p><strong>This site is part of <a href="https://stemedplus.org/">STEMEd+ Commons</a>, a Commons within <a href="https://hcommons.org/">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271">OAC-2226271</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946">DRL-2321946</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819">OAC-2531819</a> and by Michigan State University through the <a href="https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support">Jenison Fund</a>.</p></div><script data-goatcounter="https://stemedplus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></footer>
 </body></html>
