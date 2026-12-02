@@ -31,7 +31,7 @@ legend{font-weight:800;font-size:17px;padding:0 6px}
 label{display:block;font-weight:700;font-size:14.5px;margin:10px 0}
 label.inline{display:inline-block;margin-right:18px}
 .req{font-weight:500;color:var(--body)}
-input:not([type=radio]):not([type=color]),textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #b8ccb8;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
+input:not([type=radio]):not([type=color]):not([type=checkbox]),textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #b8ccb8;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
 label.inline input[type=color],input[type=color]{display:block;margin-top:4px;width:72px;height:44px;border:1px solid #b8ccb8;border-radius:10px;padding:2px;background:#fff}
 select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #b8ccb8;border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
 label.inline input{width:auto}
@@ -72,7 +72,7 @@ pre{overflow-x:auto;max-height:300px;background:#fff;border:1px solid var(--line
 .pagepicks{display:grid;gap:8px}
 .pp{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
 .pp>label{display:flex;gap:10px;align-items:center;margin:4px 0;font-size:16px}
-.pp>label input{width:20px;height:20px;accent-color:#014704}
+.pp>label input{flex:none;width:20px;height:20px;margin:0;accent-color:#014704}
 .pp .blurb{font-weight:400;color:var(--body);font-size:14px}
 .pp .more{display:grid;grid-template-columns:1fr 2fr;gap:0 14px}
 .pp .more label:has(textarea){grid-column:2;grid-row:1/3}
