@@ -11,4 +11,19 @@ This site uses the shared STEMEd+ look. For how every board works and the common
 
 Edit the page in `site/` and push. The STEMEd+ logo used by the menu bar on every site is served from here, so keep `site/stemedplus-commons-logo.png` and `-white.png` in place.
 
+## Site Builder (`site/build/`)
+
+The builder writes WordPress block code for Twenty Twenty-Five, the theme every STEMEd+ site uses. Block code has to match, character for character, what WordPress itself would save; if it does not, the site owner sees "This block contains unexpected or invalid content" in the editor. So check any change to `builder.js` in WordPress, not just in the tests:
+
+1. Run the tests: `python -m unittest discover -s tests -v`.
+2. Fill in the form on the page and click **Preview my site**. Look at the home page, an inside page, and (for Journal and Bulletin) a post.
+3. In the preview, open **Edit Page** on the home page, and **Appearance → Editor → Patterns → Header** and **Footer**. No block should show a warning. If one does, its "Attempt recovery" message shows what WordPress expected; change `builder.js` to match.
+4. Check the version: Knowledge Commons ran WordPress 7.0 when this was built, and the preview link asks Playground for 7.0. When Knowledge Commons upgrades, change `wp: "7.0"` in `previewUrl()` and check each design again.
+
+**If someone reports a broken block:** ask which design and which piece (header, footer, home, page, post), preview the same design, and follow step 3.
+
+**Placeholder pictures** are served from this site, so a change here changes every site still using them. To change a pattern or color, edit `scripts/make_placeholders.py`, run it, and commit the new files. Keep the file names; sites link to them.
+
+**The shared STEMEd+ part of the footer** (credit line and site map) is the `COMMONS_FOOTER` text near the bottom of `builder.js`. When the stemedplus.org menu changes, update it there too.
+
 _Written November 2026. Review with the yearly December review._
