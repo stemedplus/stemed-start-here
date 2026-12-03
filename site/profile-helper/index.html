@@ -59,6 +59,7 @@ details.other{background:var(--card);border:1px solid var(--line);border-radius:
 details.other summary{cursor:pointer;color:var(--g);font-weight:700}
 details.other h4{margin:14px 0 4px;color:var(--ink)}
 .again{margin-top:22px}
+.works-note{background:var(--pale);border-left:4px solid var(--g);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.5}
 .up{font-size:18px;color:var(--ink);margin:0 0 10px}
 .uploads{display:grid;grid-template-columns:3fr 2fr;gap:14px}
 @media(max-width:640px){.uploads{grid-template-columns:1fr}}
@@ -470,19 +471,26 @@ async function show(r, fileName) {
   $("results").scrollIntoView({behavior: "smooth", block: "start"});
 }
 
-// Their deposits that no CV line matched: worth adding to Publications.
+// Their deposits that no CV line matched: worth adding to Publications. The profile's own Works section
+// can also show every Library deposit by itself, so a note says how to turn that on.
+const WORKS_NOTE = `<p class="works-note"><strong>Your profile can show these by itself.</strong> Your STEMEd+ profile has a
+  <strong>Works</strong> section that reads straight from the STEMEd+ Library. On your profile's Edit page, check the box
+  to show Works, and everything you add to the Library appears there, kept up to date, with nothing to copy.</p>`;
 function libraryField(mine, unmatched) {
   if (!mine.length) {
     const sec = document.createElement("section"); sec.className = "field";
     sec.innerHTML = `<div class="top"><h3>Your work in the STEMEd+ Library</h3></div>
-      <p class="note">We didn't find anything of yours in the STEMEd+ Library yet. <a href="https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1">Add a paper, poster, dataset or teaching material</a> to give it a lasting DOI, and it will be linked here next time.</p>`;
+      <p class="note">We didn't find anything of yours in the STEMEd+ Library yet. <a href="https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1">Add a paper, poster, dataset or teaching material</a> to give it a lasting DOI, and it will be linked here next time.</p>` + WORKS_NOTE;
     return sec;
   }
   const items = unmatched.map((w) => ({text: `${w.t}${w.y ? " (" + w.y + ")" : ""}${w.k ? ". " + w.k : ""}.`, links: [libLink(w)]}));
-  return field("library", "Your work in the STEMEd+ Library", unmatched.length
-      ? "These are in the STEMEd+ Library under your name but weren't in your CV's publications. Paste them into Publications if you like."
+  const sec = field("library", "Your work in the STEMEd+ Library", unmatched.length
+      ? "These are in the STEMEd+ Library under your name but weren't in your CV's publications. Paste them into Publications, or let your profile's Works section show them for you."
       : `All ${mine.length} of your STEMEd+ Library works are already linked above.`, items,
     {empty: "Nothing more to add."});
+  const top = sec.querySelector(".top");
+  (top ? top.nextElementSibling || top : sec.firstElementChild).insertAdjacentHTML("afterend", WORKS_NOTE);
+  return sec;
 }
 
 // ---------- the photo: a square crop, sized for the profile ----------
