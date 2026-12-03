@@ -15,7 +15,7 @@ Most sites leave the description there blank, so each site is also read on its o
     <site>/                               a picture: the home page's cover image, or its first large image
 
 Fields and topics come from the same shared lists and rules as the STEMEd+ Groups board (scripts/shared/). A
-site's STEMEd+ group, if any, comes from the Groups board's groups.json (the group that names the site).
+site's STEMEd+ group, if any, comes from the Lists board's groups.json (the group that names the site).
 
 The hub (stemedplus.org), the old duplicate STEMEd+ Commons site, templates and showcases are left out. If the
 site list can't be read, or comes back with less than half the sites, the last good list stays.
@@ -38,7 +38,8 @@ import stemed_tagging as tagging  # noqa: E402
 OUT = ROOT / "site" / "sites" / "sites.json"
 OVERRIDES = ROOT / "site" / "sites" / "overrides.json"   # hand corrections: hide a site, or set its picture, about or name
 BLOGS = "https://stemedplus.org/wp-json/buddypress/v1/blogs?per_page=100&page={page}"
-GROUPS = "https://stemedplus.github.io/stemed-groups/groups.json"
+GROUPS = "https://stemedplus.github.io/stemed-lists/groups.json"
+OLD_GROUPS = "https://stemedplus.github.io/stemed-groups/groups.json"   # the Lists board's address before it moved
 UA = "stemed-sites (https://github.com/stemedplus/stemed-start-here)"
 
 SKIP_HOSTS = {"stemedplus.org", "stemeducationplus.stemedplus.org"}   # the hub, and its old duplicate
@@ -213,7 +214,7 @@ def build(get: Callable = http_get, old: Optional[dict] = None, now: Optional[dt
         if old.get("sites"):
             return dict(old, status={"ok": False, "error": str(e)}), f"Kept the last good list: {e}."
         raise
-    groups = (get_json(get, GROUPS) or {}).get("groups") or []
+    groups = (get_json(get, GROUPS) or get_json(get, OLD_GROUPS) or {}).get("groups") or []
     sites = apply_overrides([s for s in (tidy(r, get, groups) for r in raws) if s],
                             load_overrides() if overrides is None else overrides)
     if old.get("sites") and len(sites) < MIN_KEPT * len(old["sites"]):

@@ -166,7 +166,9 @@
     });
     update();
     // The Groups board lists the current fields and topics; use them when it answers.
-    fetch("https://stemedplus.github.io/stemed-groups/groups.json", {cache: "no-cache"}).then(function (r) { return r.json(); }).then(function (d) {
+    // The Lists board moved from /stemed-groups/ to /stemed-lists/; the old address is tried if the new one isn't up.
+    var getList = function (u) { return fetch(u, {cache: "no-cache"}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    getList("https://stemedplus.github.io/stemed-lists/groups.json").catch(function () { return getList("https://stemedplus.github.io/stemed-groups/groups.json"); }).then(function (d) {
       if (Array.isArray(d.disciplines) && d.disciplines.length) FIELDS = d.disciplines;
       if (Array.isArray(d.topics)) TOPICS = d.topics.map(function (t) { return t.label; }).filter(Boolean);
       chips("fields", FIELDS, "fields"); chips("topics", TOPICS, "topics");
