@@ -3,7 +3,8 @@ name: Publish
 # Publishes the Start Here page to GitHub Pages on every change to main and every day, after
 # refreshing the shared STEMEd+ look (green band, menu, footer), the STEMEd+ member count
 # (site/members.json, which the stemedplus.org homepage shows), and the STEMEd+ Library list the
-# Profile Helper matches CVs against (site/profile-helper/library.json).
+# Profile Helper matches CVs against (site/profile-helper/library.json), and the STEMEd+ Sites board
+# list (site/sites/sites.json).
 # Turn on once: Settings -> Pages -> Source: GitHub Actions.
 
 on:
@@ -44,6 +45,8 @@ jobs:
         run: python scripts/member_count.py
       - name: Refresh the STEMEd+ Library list for the Profile Helper
         run: python scripts/library_index.py
+      - name: Refresh the STEMEd+ Sites list
+        run: python scripts/sites_index.py
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

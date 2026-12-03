@@ -1,0 +1,182 @@
+{
+ "generated": "2026-12-03T04:00:00Z",
+ "status": {
+  "ok": true
+ },
+ "sites": [
+  {
+   "name": "Geocognition Research Lab",
+   "url": "https://geocognitionresearchlab.stemedplus.org/",
+   "about": "The Geocognition Research Lab at Michigan State University studies how people perceive, understand, and make decisions about the planet, with a focus on access, inclusion, equity, and justice in STEM and academia.",
+   "icon": "https://hcommons.org/app/uploads/sites/1005535/2026/12/grl-logo-512.png",
+   "picture": "https://stemedplus.github.io/stemed-start-here/build/placeholders/teal-tiles.svg",
+   "active": "2026-12-03",
+   "post": {
+    "title": "Hoping for Federal Agency Change on Sexual Harassment",
+    "url": "https://geocognitionresearchlab.stemedplus.org/2022/09/19/hoping-for-federal-agency-change-on-sexual-harassment/",
+    "date": "2022-09-19"
+   },
+   "group": null,
+   "d": [],
+   "p": [
+    "identity_equity_belonging"
+   ]
+  },
+  {
+   "name": "Earth in Common",
+   "url": "https://earthincommon.stemedplus.org/",
+   "about": "Earth in Common brings people together to create field-based geoscience curriculum, as part of the Geological Society of America’s collaboration with the 38th International Geological Congress (IGC 2028).",
+   "icon": "https://hcommons.org/app/uploads/sites/1005701/2026/11/globe-512.png",
+   "picture": "https://stemedplus.github.io/stemed-start-here/build/placeholders/teal-cells.svg",
+   "active": "2026-12-03",
+   "post": {
+    "title": "A Sample Post",
+    "url": "https://earthincommon.stemedplus.org/2026/12/03/a-sample-post/",
+    "date": "2026-12-03"
+   },
+   "group": {
+    "name": "Earth in Common",
+    "url": "https://stemedplus.org/stemed-groups/earth-in-common/"
+   },
+   "d": [
+    "Earth Science"
+   ],
+   "p": [
+    "formal_education"
+   ]
+  },
+  {
+   "name": "DBER Alliance",
+   "url": "https://dberalliance.stemedplus.org/",
+   "about": "The STEM Discipline-Based Education Research (DBER) Alliance is a cross-disciplinary network designed to connect scholars, improve undergraduate teaching, and advance learning practices across science, technology, engineering, and mathematics fields.",
+   "icon": "",
+   "picture": "https://hcommons.org/app/uploads/sites/1005386/2026/07/STEMEd-Dreams-2026-71-1024x1018.png",
+   "active": "2026-11-30",
+   "post": {
+    "title": "Introducing the DBER-All Website",
+    "url": "https://dberalliance.stemedplus.org/2026/08/04/introducing-the-dber-all-website/",
+    "date": "2026-08-04"
+   },
+   "group": {
+    "name": "STEM DBER Alliance",
+    "url": "https://stemedplus.org/stemed-groups/dber-alliance-primary-discussion-listserv/"
+   },
+   "d": [
+    "Engineering",
+    "Mathematics",
+    "Science Education"
+   ],
+   "p": [
+    "formal_education",
+    "assessment_evaluation_research"
+   ]
+  },
+  {
+   "name": "PLaCES Lab: People, Land, Community and Earth Systems Science",
+   "url": "https://placeslab.stemedplus.org/",
+   "about": "In the PLaCES lab, we think about the interactions between humans and the environment, placing emphasis on multiple ways of knowing (epistemology). Current projects are interconnected.",
+   "icon": "https://hcommons.org/app/uploads/sites/1005560/2026/11/cropped-IMG_1715.jpg",
+   "picture": "https://hcommons.org/app/uploads/sites/1005560/2026/09/Carolina-1024x464.png",
+   "active": "2026-11-26",
+   "post": {
+    "title": "Funded PhD Position at the University of Rhode Island–Join the PLaCES Lab",
+    "url": "https://placeslab.stemedplus.org/2026/09/18/phdposition/",
+    "date": "2026-09-18"
+   },
+   "group": null,
+   "d": [
+    "Earth Science"
+   ],
+   "p": []
+  },
+  {
+   "name": "Indigenous Geoscience Community",
+   "url": "https://indigenous.stemedplus.org/",
+   "about": "IGC is an informal group of Indigenous Geoscientists that meet periodically to align efforts to support Indigenous scholars. We are a group of Indigenous Geoscientists that are working to create a community of scholars who use Indigenous frameworks in geoscience contexts.",
+   "icon": "https://hcommons.org/app/uploads/sites/1005657/2026/10/IGC_logo_screenshot_112425-1.png",
+   "picture": "https://hcommons.org/app/uploads/sites/1005657/2026/10/IGC_group_photo_GSA_2026-1-1024x786.jpeg",
+   "active": "2026-10-31",
+   "post": null,
+   "group": null,
+   "d": [
+    "Earth Science"
+   ],
+   "p": [
+    "identity_equity_belonging"
+   ]
+  },
+  {
+   "name": "Drawing-To-Assess",
+   "url": "https://drawingtoassess.stemedplus.org/",
+   "about": "Using drawings to evaluate student learning",
+   "icon": "https://hcommons.org/app/uploads/sites/1005520/2026/08/cropped-drawings-soc-cap_19.jpg",
+   "picture": "https://hcommons.org/app/uploads/sites/1005520/2026/08/74987ECE-e1787925469800-1024x1008.jpg",
+   "active": "2026-09-28",
+   "post": null,
+   "group": {
+    "name": "The Drawing-to-Assess Project",
+    "url": "https://stemedplus.org/stemed-groups/the-drawing-to-assess-project/"
+   },
+   "d": [],
+   "p": [
+    "formal_education",
+    "assessment_evaluation_research"
+   ]
+  },
+  {
+   "name": "S1071 STEM in Agricultural Education",
+   "url": "https://s1071-stem-in-agricultural-education.stemedplus.org/",
+   "about": "The S1071: STEM in Agricultural Education project is an active multi-state research project across U.S. land-grant universities focused on building a framework for high school agriscience education that emphasizes science, technology, engineering, and math (STEM).",
+   "icon": "",
+   "picture": "",
+   "active": "2026-08-13",
+   "post": null,
+   "group": null,
+   "d": [
+    "Agriculture",
+    "Engineering",
+    "Mathematics"
+   ],
+   "p": [
+    "formal_education"
+   ]
+  }
+ ],
+ "disciplines": [
+  "Agriculture",
+  "Astronomy & Space Science",
+  "Bioscience",
+  "Chemistry",
+  "Computing",
+  "Earth Science",
+  "Engineering",
+  "Environmental Science",
+  "Health Education",
+  "History & Philosophy of Science",
+  "Human Dimensions",
+  "Learning Science",
+  "Mathematics",
+  "Physics",
+  "Science & Health Communication",
+  "Science Education",
+  "STEAM: Arts+STEM"
+ ],
+ "topics": [
+  {
+   "id": "formal_education",
+   "label": "Formal education"
+  },
+  {
+   "id": "informal_education",
+   "label": "Informal education"
+  },
+  {
+   "id": "identity_equity_belonging",
+   "label": "Identity, equity, and belonging"
+  },
+  {
+   "id": "assessment_evaluation_research",
+   "label": "Assessment, evaluation, and education research"
+  }
+ ]
+}

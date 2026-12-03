@@ -1,0 +1,7 @@
+{
+  "_help": "Hand corrections for the STEMEd+ Sites board, by the site's address (host). 'hide': sites to leave out. In 'sites', set 'picture' (an image address, or \"\" for placeholder art), 'about' (a description), or 'name'. Applied by scripts/sites_index.py on the next daily run.",
+  "hide": [],
+  "sites": {
+    "s1071-stem-in-agricultural-education.stemedplus.org": {"picture": "", "_why": "its home page image is the template's LOGO placeholder"}
+  }
+}
