@@ -89,7 +89,7 @@
   });
 
   /* ---------- output ---------- */
-  const LABEL = {header: "Header", footer: "Footer", home: "Home page", page: "Page layout", single: "Post layout"};
+  const LABEL = {header: "Header", footer: "Footer", home: "Home page", page: "Page layout", single: "Post layout", commons: "STEMEd+ footer"};
   const cards = {};
   document.querySelectorAll(".card[data-out]").forEach((el) => {
     const k = el.dataset.out;
@@ -132,6 +132,7 @@
     const name = a.siteName || "";
     form.elements.siteName.setAttribute("aria-invalid", name ? "false" : "true");
     current = B.build(a);
+    current.commons = B.commonsFooter();
     for (const [k, el] of Object.entries(cards)) {
       const code = current[k] || "";
       el.querySelector("code").textContent = code;

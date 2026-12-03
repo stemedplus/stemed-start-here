@@ -39,6 +39,9 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/stemedplus/stemedplus-theme.git "$RUNNER_TEMP/stemedplus-theme"
           python "$RUNNER_TEMP/stemedplus-theme/apply.py" .
+      - name: Match the Site Builder footer to the shared menu
+        continue-on-error: true
+        run: python scripts/sync_footer.py "$RUNNER_TEMP/stemedplus-theme/menu.json"
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Refresh the member count
