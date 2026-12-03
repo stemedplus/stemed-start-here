@@ -49,6 +49,15 @@ Publish workflow saves the list every day to `site/profile-helper/library.json` 
 `scripts/library_index.py` (titles, years, types, links, DOIs and author names only). If KC Works
 can't be read, or the list shrinks to less than half, the last good list stays.
 
+## Group Builder
+
+`site/group-builder/` helps a member start a STEMEd+ group. They answer a few questions: name, kind of group, who
+it's for, what happens, fields and topics, who can join, and an organizer contact. The page writes the name tips,
+a description to paste, the settings to choose, and a welcome post (`grouptext.js`). It also makes a group
+picture from the initials, or crops their own image. The fields and topics come from the Groups board's
+`groups.json`, so the board can tag the group from its description. Answers are kept in the browser
+(localStorage); nothing is uploaded. Check: `tests/group_builder_check.cjs`.
+
 ## Site Builder
 
 `site/build/` is the **Build Your STEMEd+ Site** page (stemedplus.github.io/stemed-start-here/build/).
