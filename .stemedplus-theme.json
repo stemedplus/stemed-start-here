@@ -17,6 +17,10 @@
     {
       "file": "site/profile-helper/index.html",
       "logo": "../stemedplus-commons-logo-white.png"
+    },
+    {
+      "file": "site/group-builder/index.html",
+      "logo": "../stemedplus-commons-logo-white.png"
     }
   ]
 }
