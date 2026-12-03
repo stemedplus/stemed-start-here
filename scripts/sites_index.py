@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "shared"))
 import stemed_tagging as tagging  # noqa: E402
 
 OUT = ROOT / "site" / "sites" / "sites.json"
+OVERRIDES = ROOT / "site" / "sites" / "overrides.json"   # hand corrections: hide a site, or set its picture, about or name
 BLOGS = "https://stemedplus.org/wp-json/buddypress/v1/blogs?per_page=100&page={page}"
 GROUPS = "https://stemedplus.github.io/stemed-groups/groups.json"
 UA = "stemed-sites (https://github.com/stemedplus/stemed-start-here)"
@@ -168,6 +169,28 @@ def tidy(raw: dict, get: Callable, groups: list) -> Optional[dict]:
     }
 
 
+def load_overrides(path: Path = OVERRIDES) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def apply_overrides(sites: list, overrides: dict) -> list:
+    hide = {h.lower() for h in overrides.get("hide") or []}
+    fixes = {k.lower(): v for k, v in (overrides.get("sites") or {}).items() if isinstance(v, dict)}
+    out = []
+    for site in sites:
+        h = host(site["url"])
+        if h in hide:
+            continue
+        for key in ("picture", "about", "name"):
+            if key in fixes.get(h, {}):
+                site[key] = fixes[h][key]
+        out.append(site)
+    return out
+
+
 def read_blogs(get: Callable) -> list:
     out, page = [], 1
     while True:
@@ -180,7 +203,8 @@ def read_blogs(get: Callable) -> list:
         page += 1
 
 
-def build(get: Callable = http_get, old: Optional[dict] = None, now: Optional[dt.datetime] = None) -> Tuple[dict, str]:
+def build(get: Callable = http_get, old: Optional[dict] = None, now: Optional[dt.datetime] = None,
+          overrides: Optional[dict] = None) -> Tuple[dict, str]:
     now = now or dt.datetime.now(dt.timezone.utc)
     old = old or {}
     try:
@@ -190,7 +214,8 @@ def build(get: Callable = http_get, old: Optional[dict] = None, now: Optional[dt
             return dict(old, status={"ok": False, "error": str(e)}), f"Kept the last good list: {e}."
         raise
     groups = (get_json(get, GROUPS) or {}).get("groups") or []
-    sites = [s for s in (tidy(r, get, groups) for r in raws) if s]
+    sites = apply_overrides([s for s in (tidy(r, get, groups) for r in raws) if s],
+                            load_overrides() if overrides is None else overrides)
     if old.get("sites") and len(sites) < MIN_KEPT * len(old["sites"]):
         return dict(old, status={"ok": False, "error": f"only {len(sites)} sites read"}), \
             f"Kept the last good list: only {len(sites)} sites read, under half of {len(old['sites'])}."

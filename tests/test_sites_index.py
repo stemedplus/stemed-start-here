@@ -44,7 +44,7 @@ def get(url, accept="application/json"):
 
 class SitesIndexTest(unittest.TestCase):
     def test_build(self):
-        data, msg = si.build(get)
+        data, msg = si.build(get, overrides={})
         names = [s["name"] for s in data["sites"]]
         self.assertEqual(names, ["Chem Teaching Circle", "Lake Physics Lab"])     # hub and template left out; most active first
         chem, lake = data["sites"]
@@ -63,6 +63,12 @@ class SitesIndexTest(unittest.TestCase):
         data, msg = si.build(lambda url, accept="": (503, ""), old)
         self.assertEqual(data["sites"], old["sites"])
         self.assertFalse(data["status"]["ok"])
+
+    def test_overrides(self):
+        data, _ = si.build(get, overrides={"hide": ["lakephysics.stemedplus.org"],
+                                           "sites": {"chemcircle.stemedplus.org": {"picture": "", "about": "Hand-written."}}})
+        self.assertEqual([s["name"] for s in data["sites"]], ["Chem Teaching Circle"])
+        self.assertEqual((data["sites"][0]["picture"], data["sites"][0]["about"]), ("", "Hand-written."))
 
     def test_short(self):
         self.assertEqual(si.short("One. " * 80, 30), "One. One. One. One. One. One.")

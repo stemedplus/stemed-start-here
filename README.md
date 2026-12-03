@@ -60,6 +60,7 @@ The list (`site/sites/sites.json`) is refreshed daily by `scripts/sites_index.py
 - **Groups:** from the Groups board's `groups.json`.
 - **Fields and topics:** tagged with the shared rules copied into `scripts/shared/`.
 - **Left out:** the hub, the old duplicate STEMEd+ Commons site, templates and showcases.
+- **Hand corrections:** `site/sites/overrides.json` can hide a site, or set its picture, description or name.
 
 If stemedplus.org can't be read, the last good list stays.
 
