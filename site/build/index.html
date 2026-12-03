@@ -89,7 +89,7 @@ Then copy the code into WordPress. About an hour, and no design or coding skills
 <li><a href="#preview">2. Preview it</a></li>
 <li><a href="#paste">3. Put it on your site</a></li>
 <li><a href="#make-it-yours">4. Make it yours</a></li>
-<li><a href="#update">Already have a site? Update its STEMEd+ footer</a></li>
+<li><a href="#update">Already have a site? Update its STEMEd+ header and footer</a></li>
 <li><a href="#running-your-site">Running your site</a></li>
 <li><a href="#notes-for-stemed-staff">Notes for STEMEd+ staff</a></li></ol></nav>
 
@@ -272,11 +272,24 @@ and click <b>Quick Edit</b>. Set <b>Order</b> (your home page <b>0</b>, then <b>
 </article>
 
 <article class="doc">
-<h2 id="update">Already have a site? Update its STEMEd+ footer</h2>
-<p>The bottom of every STEMEd+ site has the same STEMEd+ part: the light gray "This site is part of STEMEd+ Commons" line,
-and the site map below it with links to People to Meet, Groups, Sites, the builders, and more. When STEMEd+ adds or moves a
-page, the site map changes. If your site was made before the latest change, swap in the current STEMEd+ part.
-Your own footer (contact details, links) stays as it is, and you don't need to fill in the form above.</p>
+<h2 id="update">Already have a site? Update its STEMEd+ header and footer</h2>
+<p>Every STEMEd+ site shares two STEMEd+ parts: the thin <b>STEMEd+ bar</b> across the top of the header (the STEMEd+ logo,
+Why STEMEd+?, Find, Build, Share, and Log in), and the bottom of the footer (the light gray "This site is part of STEMEd+
+Commons" line and the site map with links to People to Meet, Groups, Sites, the builders, and more). When STEMEd+ adds or moves
+a page, these change. If your site was made before the latest change, swap in the current STEMEd+ parts. Your own title,
+menu, colors, and contact details stay as they are, and you don't need to fill in the form above.</p>
+
+<h3 id="update-header">Update the STEMEd+ bar in your header</h3>
+<ol><li>Go to <b>Appearance → Editor → Patterns</b>. Under <b>Template parts</b>, open <b>Header</b>.</li>
+<li>Open the <b>⋮ Options</b> menu (top right) and choose <b>Code editor</b>.</li>
+<li>The STEMEd+ bar is at the very top: its first line has <code>#e3e6e3</code> in it. Select from the top down to the first
+<code>&lt;!-- /wp:group --&gt;</code> that comes after the line with <code>wp:loginout</code>, and delete it.
+(No <code>#e3e6e3</code> at the top? Your header has no STEMEd+ bar yet: skip this step.)</li>
+<li>Click <b>Copy STEMEd+ header</b> below and paste at the very top, before everything else.</li>
+<li>Click <b>Exit code editor</b>, check that the bar is above your site's title, then <b>Save</b>.</li></ol>
+<div class="card" data-out="bar"></div>
+
+<h3 id="update-footer">Update the STEMEd+ part of your footer</h3>
 <ol><li>Go to <b>Appearance → Editor → Patterns</b>. Under <b>Template parts</b>, open <b>Footer</b>.</li>
 <li>Open the <b>⋮ Options</b> menu (top right) and choose <b>Code editor</b>.</li>
 <li>Find the line that has <code>#f4f6f4</code> in it: the start of the light gray band. Select from that line

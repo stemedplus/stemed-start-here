@@ -89,7 +89,7 @@
   });
 
   /* ---------- output ---------- */
-  const LABEL = {header: "Header", footer: "Footer", home: "Home page", page: "Page layout", single: "Post layout", commons: "STEMEd+ footer"};
+  const LABEL = {header: "Header", footer: "Footer", home: "Home page", page: "Page layout", single: "Post layout", commons: "STEMEd+ footer", bar: "STEMEd+ header"};
   // "Copy footer", but keep the capitals in "STEMEd+".
   const copyLabel = (k) => "Copy " + (/^STEMEd\+/.test(LABEL[k]) ? LABEL[k] : LABEL[k].toLowerCase());
   const cards = {};
@@ -135,6 +135,7 @@
     form.elements.siteName.setAttribute("aria-invalid", name ? "false" : "true");
     current = B.build(a);
     current.commons = B.commonsFooter();
+    current.bar = B.commonsBar();
     for (const [k, el] of Object.entries(cards)) {
       const code = current[k] || "";
       el.querySelector("code").textContent = code;
