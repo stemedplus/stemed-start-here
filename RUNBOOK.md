@@ -33,6 +33,6 @@ The builder writes WordPress block code for Twenty Twenty-Five, the theme every 
 
 **Placeholder pictures** are served from this site, so a change here changes every site still using them. To change a pattern or color, edit `scripts/make_placeholders.py`, run it, and commit the new files. Keep the file names; sites link to them.
 
-**The shared STEMEd+ part of the footer** (credit line and site map) is the `COMMONS_FOOTER` text near the bottom of `builder.js`. When the stemedplus.org menu changes, update it there too.
+**The shared STEMEd+ part of the footer** (credit line and site map) is the `COMMONS_FOOTER` text near the bottom of `builder.js`. The site map follows the shared menu (stemedplus-theme's `menu.json`) by itself: the Publish workflow runs `scripts/sync_footer.py` after fetching the theme, so a menu change reaches the footer people paste on the next publish. To update the copy in the repository too, run `python scripts/sync_footer.py ../stemedplus-theme/menu.json`. The credit line is edited by hand in `builder.js`.
 
 _Written November 2026. Review with the yearly December review._

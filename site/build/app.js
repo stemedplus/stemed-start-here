@@ -89,18 +89,20 @@
   });
 
   /* ---------- output ---------- */
-  const LABEL = {header: "Header", footer: "Footer", home: "Home page", page: "Page layout", single: "Post layout"};
+  const LABEL = {header: "Header", footer: "Footer", home: "Home page", page: "Page layout", single: "Post layout", commons: "STEMEd+ footer", bar: "STEMEd+ header"};
+  // "Copy footer", but keep the capitals in "STEMEd+".
+  const copyLabel = (k) => "Copy " + (/^STEMEd\+/.test(LABEL[k]) ? LABEL[k] : LABEL[k].toLowerCase());
   const cards = {};
   document.querySelectorAll(".card[data-out]").forEach((el) => {
     const k = el.dataset.out;
     el.innerHTML = '<div class="head"><span class="num" aria-hidden="true">&lt;/&gt;</span><div class="t"><h4>' + LABEL[k] +
-      '</h4><p class="count"></p></div><button class="copy" type="button">Copy ' + LABEL[k].toLowerCase() + "</button></div>" +
+      '</h4><p class="count"></p></div><button class="copy" type="button">' + copyLabel(k) + "</button></div>" +
       "<details><summary>Show the code</summary><pre><code></code></pre></details>";
     cards[k] = el;
     el.querySelector(".copy").addEventListener("click", () => copy(k, el));
   });
   let current = {};
-  function copy(k, el) { return copyText(current[k] || "", el, "Copy " + LABEL[k].toLowerCase()); }
+  function copy(k, el) { return copyText(current[k] || "", el, copyLabel(k)); }
   async function copyText(text, el, label) {
     const b = el.querySelector(".copy");
     try { await navigator.clipboard.writeText(text); b.textContent = "Copied ✓"; b.classList.add("done"); }
@@ -132,6 +134,8 @@
     const name = a.siteName || "";
     form.elements.siteName.setAttribute("aria-invalid", name ? "false" : "true");
     current = B.build(a);
+    current.commons = B.commonsFooter();
+    current.bar = B.commonsBar();
     for (const [k, el] of Object.entries(cards)) {
       const code = current[k] || "";
       el.querySelector("code").textContent = code;
