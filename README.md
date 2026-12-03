@@ -49,6 +49,20 @@ Publish workflow saves the list every day to `site/profile-helper/library.json` 
 `scripts/library_index.py` (titles, years, types, links, DOIs and author names only). If KC Works
 can't be read, or the list shrinks to less than half, the last good list stays.
 
+## STEMEd+ Sites board
+
+`site/sites/` lists the websites built on STEMEd+ Commons, as cards with a picture, a short description, fields
+and topics, the latest post, and the site's STEMEd+ group. People can search the cards and filter them by field.
+The list (`site/sites/sites.json`) is refreshed daily by `scripts/sites_index.py`:
+- **Sites:** read from the stemedplus.org BuddyPress API.
+- **Descriptions:** each site's tagline, or the first real paragraph of its About or home page.
+- **Pictures:** the home page's cover or first large image, falling back to a site builder placeholder.
+- **Groups:** from the Groups board's `groups.json`.
+- **Fields and topics:** tagged with the shared rules copied into `scripts/shared/`.
+- **Left out:** the hub, the old duplicate STEMEd+ Commons site, templates and showcases.
+
+If stemedplus.org can't be read, the last good list stays.
+
 ## Group Builder
 
 `site/group-builder/` helps a member start a STEMEd+ group. They answer a few questions: name, kind of group, who
