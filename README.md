@@ -66,7 +66,7 @@ If stemedplus.org can't be read, the last good list stays.
 
 ## Group Builder
 
-`site/group-builder/` helps a member start a STEMEd+ group. They answer a few questions: name, kind of group, who
+`site/group-builder/` (the List Builder) helps an organization, project, or community set up a STEMEd+ email list: a Knowledge Commons group used only for email (default All Email, forum on). It isn't in the main menu; it's linked from STEMEd+ Lists. They answer a few questions: name, kind of group, who
 it's for, what happens, fields and topics, who can join, and an organizer contact. The page writes the name tips,
 a description to paste, the settings to choose, and a welcome post (`grouptext.js`). It also makes a group
 picture from the initials, or crops their own image. The fields and topics come from the Groups board's

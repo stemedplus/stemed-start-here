@@ -30,7 +30,7 @@
   var PRIVACY = {
     public: {label: "Public", invite: "All group members",
       about: "Any STEMEd+ member can join and read. Good for open communities.",
-      join: "Any STEMEd+ member can join: click Join Group."},
+      join: "Any STEMEd+ member can join: click Join Group, and posts come to you by email."},
     private: {label: "Private", invite: "Organizers and moderators",
       about: "People ask to join, and a moderator approves them. Only members can read posts. The group is still listed.",
       join: "To join, click Request Membership, and a moderator will approve you."},
@@ -91,7 +91,8 @@
     var welcomeTitle = "Welcome to " + name + "!";
     var welcome = ["Welcome, everyone! " + kind.welcome,
       "Please reply to introduce yourself: your name, where you work, and what you hope to get from this group.",
-      "To get posts by email, open the group's Email Options and choose how often.",
+      "This is an email list: every post comes to your inbox, and you can reply straight from the email. To change how often you get posts, open the group's Email Options.",
+      "When you post, start the subject with a tag so people can sort their mail: [Job], [CFP], [Funding], [Event], [Question], or [Resource].",
       "A few ways to start:\n" + kind.starters.map(function (s) { return "- " + s; }).join("\n")];
     if (lead) welcome.push("Thanks for being here,\n" + lead);
 
