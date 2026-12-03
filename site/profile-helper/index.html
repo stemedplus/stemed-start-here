@@ -18,7 +18,7 @@ main.helper{max-width:860px;margin:0 auto;padding:24px 20px 56px}
 .drop strong{color:var(--ink);font-size:19px;display:block;margin-bottom:4px}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .drop .alt{display:block;font-size:14px;color:var(--muted);margin-top:4px}
-.drop .pick{display:inline-block;margin-top:12px;background:var(--g);color:#fff;font-weight:700;border-radius:8px;padding:9px 18px}
+.drop .pick{display:table;margin:12px auto 0;background:var(--g);color:#fff;font-weight:700;border-radius:8px;padding:9px 18px}
 .drop:focus-within{outline:3px solid var(--ink);outline-offset:3px}
 .status{margin:14px 2px 0;min-height:1.6em;color:var(--ink)}
 .status.err{color:var(--rust);font-weight:600}
@@ -59,33 +59,70 @@ details.other{background:var(--card);border:1px solid var(--line);border-radius:
 details.other summary{cursor:pointer;color:var(--g);font-weight:700}
 details.other h4{margin:14px 0 4px;color:var(--ink)}
 .again{margin-top:22px}
+.up{font-size:18px;color:var(--ink);margin:0 0 10px}
+.uploads{display:grid;grid-template-columns:3fr 2fr;gap:14px}
+@media(max-width:640px){.uploads{grid-template-columns:1fr}}
+.stepno{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:999px;background:var(--g);color:#fff;font-weight:800;font-size:15px;margin-right:8px}
+.kc{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff8e6;border:1px solid #f0d9a0;border-radius:12px;padding:12px 16px;margin:10px 0}
+.kc img{height:20px;width:auto;flex:none;max-width:100%}
+.kc p{margin:0;color:#4a3b12;font-size:15px;flex:1 1 280px}
+.photo{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.photo canvas{width:160px;height:160px;border-radius:50%;border:1px solid var(--line);background:#fbfdfb;touch-action:none;cursor:grab;flex:none}
+.photo .ctl{flex:1 1 200px;display:flex;flex-direction:column;gap:8px}
+.photo input[type=range]{width:100%}
+.more{margin-top:10px}.more summary{cursor:pointer;color:var(--g);font-weight:700;font-size:15px}
+.box a{color:var(--g)}
+.lib{font-size:13px;font-weight:700;white-space:nowrap}
 .fine{font-size:14px;color:var(--muted);margin-top:28px}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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"></head><body>
 <div class="sp-bar"><div class="sp-in"><a class="sp-logo" href="https://stemedplus.org/"><img src="../stemedplus-commons-logo-white.png" alt="STEMEd+ Commons home" width="263" height="91"></a><input type="checkbox" id="sp-menu-toggle" class="sp-toggle"><label for="sp-menu-toggle" class="sp-burger"><span class="sp-burger-icon" aria-hidden="true"></span>Menu</label><nav class="sp-nav" aria-label="STEMEd+ Commons"><ul class="sp-top"><li><a href="https://stemedplus.github.io/stemed-start-here/">Why STEMEd+?</a></li><li class="sp-has sp-has-mega"><button type="button" class="sp-label" aria-haspopup="true">Find</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega"><div class="sp-group"><p class="sp-head">Careers &amp; Learning</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/">Jobs</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/">Graduate Programs</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/">Professional Development</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html">Where to Publish</a></li></ul></div><div class="sp-group"><p class="sp-head">Research &amp; Funding</p><ul><li><a href="https://stemedplus.github.io/stemed-funding/">Funding</a></li><li><a href="https://stemedplus.github.io/stemed-awards/">Awards</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/">Digest</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/">Conferences</a></li><li><a href="https://stemedplus.github.io/stemed-deadlines/">Deadlines</a></li></ul></div><div class="sp-group"><p class="sp-head">People &amp; Communities</p><ul><li><a href="https://stemedplus.github.io/stemed-collaborators/">Find Collaborators</a></li><li><a href="https://stemedplus.org/stemed-groups/">STEMEd+ Groups to Join</a></li><li><a href="https://stemedplus.org/sites/">STEMEd+ Sites to Explore</a></li><li><a href="https://stemedplus.profile.hcommons.org/members/">STEMEd+ Members</a></li></ul></div><div class="sp-group"><p class="sp-head">Library</p><ul><li><a href="https://works.hcommons.org/collections/stemedplus/records?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Library</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Build</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-one"><div class="sp-group"><p class="sp-head">For You &amp; Your Team</p><ul><li><a href="https://stemedplus.profile.hcommons.org/edit-profile/">Set Up Your STEMEd+ Profile</a></li><li><a href="https://stemedplus.org/stemed-groups/create/step/group-details/">Create a STEMEd+ Group</a></li><li><a href="https://stemedplus.org/sites/create/">Create a STEMEd+ Site</a></li><li><a href="https://stemedplus.org/contact-us/">Request a STEMEd+ Collection</a></li></ul></div></div></li><li class="sp-has"><button type="button" class="sp-label" aria-haspopup="true">Share</button><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small"><div class="sp-group"><p class="sp-head">Your Work</p><ul><li><a href="https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1">Add a Work to the STEMEd+ Library</a></li><li><a href="https://works.hcommons.org/collections/stemedplus-data/?q=&amp;l=list&amp;p=1&amp;s=10&amp;sort=newest">STEMEd+ Data</a></li></ul></div><div class="sp-group"><p class="sp-head">Opportunities</p><ul><li><a href="https://stemedplus.github.io/stemed-jobs/#add">Post a Job</a></li><li><a href="https://stemedplus.github.io/stemed-funding/#add">Share a Funding Opportunity</a></li><li><a href="https://stemedplus.github.io/stemed-conferences/#add">Add a Conference</a></li><li><a href="https://stemedplus.github.io/stemed-professional-development/#add">Add a Professional Development Program</a></li><li><a href="https://stemedplus.github.io/stem-ed-research-programs/#add">Add a Graduate Program</a></li><li><a href="https://stemedplus.github.io/STEMEd-Digest/publish.html#add">Suggest a Journal</a></li></ul></div></div></li><li class="sp-has"><a href="https://stemedplus.org/about/">About</a><svg class="sp-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4L6 8L10.5 4" stroke="currentColor" stroke-width="1.5"/></svg><div class="sp-sub sp-mega sp-mega-small sp-mega-three"><div class="sp-group"><p class="sp-head">Who We Are</p><ul><li><a href="https://stemedplus.org/about/">About STEMEd+</a></li><li><a href="https://stemedplus.org/vision-research/">Vision &amp; Research</a></li><li><a href="https://stemedplus.org/governance/">Governance</a></li><li><a href="https://stemedplus.org/collaborate/">Partner with Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Get Help</p><ul><li><a href="https://stemedplus.org/stemed-commons-frequently-asked-questions/">FAQ</a></li><li><a href="https://support.hcommons.org/">Help &amp; Support</a></li><li><a href="https://stemedplus.org/contact-us/">Contact Us</a></li></ul></div><div class="sp-group"><p class="sp-head">Policies</p><ul><li><a href="https://about.hcommons.org/terms-of-service/" target="_blank" rel="noopener">Terms of Service<span class="sp-sr"> (opens in a new tab)</span></a></li><li><a href="https://stemedplus.org/privacy/">Privacy Statement</a></li><li><a href="https://about.hcommons.org/guidelines-for-use/" target="_blank" rel="noopener">Guidelines for Use<span class="sp-sr"> (opens in a new tab)</span></a></li></ul></div></div></li><li class="sp-btn"><a href="https://stemedplus.org/join-stemed/">Join STEMEd+</a></li></ul></nav><a class="sp-login" href="https://stemedplus.org/wp-login.php">Log in</a></div></div>
 <header class="hero"><div class="in">
 <h1>Fill in your STEMEd+ profile from your CV</h1>
-<p>Drop in your CV and get each profile section ready to paste: About, Education, Upcoming Talks, Projects, Publications, Memberships and more.</p>
-<span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#014704" d="M12 1a5 5 0 0 0-5 5v4H5v13h14V10h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Your CV stays on your computer. It is read by your browser and never uploaded.</span>
+<p>Drop in your CV and a photo, and get your profile ready to paste: name and links, About, Education, Projects, Publications and Memberships, with links to your work in the STEMEd+ Library.</p>
+<span class="lock"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#014704" d="M12 1a5 5 0 0 0-5 5v4H5v13h14V10h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Your CV and photo stay on your computer. They are read by your browser and never uploaded.</span>
 </div></header>
 <main class="helper" id="main">
+<h2 class="up" id="up">Start here</h2>
+<div class="uploads" role="group" aria-labelledby="up">
 <label class="drop" id="drop">
-  <strong>Choose your CV, or drag it here</strong>
-  Use a Word file (.docx) or plain text (.txt) for the best results. For an older .doc file, save it as .docx first.
+  <strong>1. Choose your CV, or drag it here</strong>
+  A Word file (.docx) or plain text (.txt) works best. For an older .doc file, save it as .docx first.
   <span class="alt">A PDF works too, but tables and some headings may come out jumbled.</span>
   <input type="file" id="file" accept=".docx,.txt,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-  <span class="pick" aria-hidden="true">Choose a file</span>
+  <span class="pick" aria-hidden="true">Choose a CV</span>
 </label>
+<label class="drop" id="pdrop">
+  <strong>2. Add a photo (optional)</strong>
+  A clear, friendly head-and-shoulders photo. We make a square copy sized for your profile.
+  <input type="file" id="pfile" accept="image/jpeg,image/png,image/webp,image/heic,image/*">
+  <span class="pick" aria-hidden="true">Choose a photo</span>
+</label>
+</div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 
 <section class="steps" aria-labelledby="how">
 <h2 id="how">How to use it</h2>
 <ol>
-<li>Choose your CV above. Check each box below and fix anything that came out wrong; you can type in every box.</li>
-<li>Open your <a href="https://stemedplus.profile.hcommons.org/">STEMEd+ profile</a> and click the green <b>Edit</b> button.</li>
-<li>Copy each section here and paste it into the matching section of your profile. Lists paste as lists.</li>
-<li>Upload the CV itself in the profile's CV field, then click the green <b>Save</b> button at the top.</li>
+<li>Choose your CV (and a photo) above. Check each box below and fix anything that came out wrong; you can type in every box.</li>
+<li>Open your <a href="https://stemedplus.profile.hcommons.org/edit-profile/">STEMEd+ profile's Edit page</a> in another tab.</li>
+<li>Copy each piece here and paste it into the matching place on your profile. Lists paste as lists. Upload your photo and your CV there too, then click the green <b>Save</b> button.</li>
+<li>That's it: people can now find you in <a href="https://stemedplus.github.io/stemed-collaborators/">Find Collaborators</a>.</li>
 </ol>
+<div class="kc"><img src="kc-logo.png" alt="Knowledge Commons" width="289" height="20">
+<p><b>Don't be surprised:</b> your profile page shows the Knowledge Commons name and logo, not STEMEd+. STEMEd+ Commons is part of Knowledge Commons, and profiles are kept there for every commons. You're in the right place: what you add shows up across STEMEd+, including Find Collaborators.</p></div>
+</section>
+
+<section class="field" id="photocard" aria-labelledby="h-photo" hidden>
+  <div class="top"><h3 id="h-photo">Your profile photo</h3></div>
+  <p class="note">Drag the photo to position it, and use the slider to zoom. Then download it and upload it on your profile's Edit page.</p>
+  <div class="photo">
+    <canvas id="pcanvas" width="640" height="640" role="img" aria-label="Preview of your profile photo, cropped to a circle"></canvas>
+    <div class="ctl">
+      <label for="pzoom">Zoom</label><input type="range" id="pzoom" min="1" max="3" step="0.01" value="1">
+      <p><button class="copy" type="button" id="pdl">Download photo</button></p>
+    </div>
+  </div>
 </section>
 
 <div id="results" hidden>
@@ -93,6 +130,10 @@ details.other h4{margin:14px 0 4px;color:var(--ink)}
     <div class="top"><h3 id="h-basic">Name, title, affiliation and links</h3></div>
     <p class="note">These go in the boxes at the top of the Edit page.</p>
     <div class="grid" id="basics"></div>
+    <details class="more" id="morelinks"><summary>More links: ORCID, Bluesky, Mastodon, GitHub, X, Facebook</summary>
+      <p class="note">Only if you use them.</p>
+      <div class="grid" id="basics-more"></div>
+    </details>
   </section>
   <div id="sections"></div>
   <details class="other" id="otherwrap"><summary>Other parts of your CV</summary>
@@ -102,12 +143,13 @@ details.other h4{margin:14px 0 4px;color:var(--ink)}
   <p class="again"><button class="copy" type="button" id="again">Start over with another CV</button></p>
 </div>
 
-<p class="fine">This helper finds sections by their headings, such as Education or Publications, so unusual layouts may need more fixing. To make a plain text file, open your CV in Word and choose File → Save As → Plain Text (.txt). It works offline once loaded, and nothing you choose or type here is stored or sent anywhere. Questions or ideas: <a href="https://stemedplus.org/contact-us/">contact us</a>.</p>
+<p class="fine">Links to your work come from the STEMEd+ Library, matched by your name and each title; the list is refreshed daily. This helper finds sections by their headings, such as Education or Publications, so unusual layouts may need more fixing. To make a plain text file, open your CV in Word and choose File → Save As → Plain Text (.txt). It works offline once loaded, and nothing you choose or type here is stored or sent anywhere. Questions or ideas: <a href="https://stemedplus.org/contact-us/">contact us</a>.</p>
 </main>
 <footer class="sp-footer"><div class="sp-fin"><p><strong>This site is part of <a href="https://stemedplus.org/">STEMEd+ Commons</a>, a Commons within <a href="https://hcommons.org/">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271">OAC-2226271</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946">DRL-2321946</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819">OAC-2531819</a> and by Michigan State University through the <a href="https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support">Jenison Fund</a>.</p></div><script data-goatcounter="https://stemedplus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></footer>
 
 <script src="vendor/jszip.min.js"></script>
 <script src="cvparse.js"></script>
+<script src="libmatch.js"></script>
 <script type="module">
 import * as pdfjs from "./vendor/pdf.min.mjs";
 pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.mjs", import.meta.url).href;
@@ -308,7 +350,10 @@ function kv(label, value) {
   d.querySelector(".row").appendChild(copyBtn(() => ({text: input.value}), label));
   return d;
 }
-function listHtml(items) { return items.length ? "<ul>" + items.map((i) => "<li>" + esc(i) + "</li>").join("") + "</ul>" : ""; }
+// An item is plain text, or {text, links: [{t, u}]} when it has work in the STEMEd+ Library.
+const itemHtml = (i) => typeof i === "string" ? esc(i)
+  : esc(i.text) + (i.links || []).map((l) => ` <a class="lib" href="${esc(l.u)}">${esc(l.t || "In the STEMEd+ Library")}</a>`).join("");
+function listHtml(items) { return items.length ? "<ul>" + items.map((i) => "<li>" + itemHtml(i) + "</li>").join("") + "</ul>" : ""; }
 function field(id, title, note, items, opts = {}) {
   const sec = document.createElement("section"); sec.className = "field"; sec.setAttribute("aria-labelledby", "h-" + id);
   sec.innerHTML = `<div class="top"><h3 id="h-${id}">${esc(title)}</h3></div><p class="note">${note}</p>`;
@@ -368,12 +413,36 @@ function interestsField(found) {
   return sec;
 }
 
-function show(r, fileName) {
+// The STEMEd+ Library list (library.json) is saved from KC Works every day by the Publish workflow.
+let libraryList = null;
+async function library() {
+  if (!libraryList) {
+    try { libraryList = (await (await fetch("library.json", {cache: "no-cache"})).json()).works || []; }
+    catch (e) { libraryList = []; }
+  }
+  return libraryList;
+}
+const libLink = (w) => ({t: "STEMEd+ Library" + (w.d ? " (DOI)" : ""), u: w.d ? "https://doi.org/" + w.d : w.u});
+
+async function show(r, fileName) {
   const basics = $("basics"); basics.innerHTML = "";
-  [["Name", r.name], ["Title", r.title], ["Institutional affiliation", r.institution], ["Website", r.website],
-   ["ORCID", r.social.orcid], ["Mastodon", r.social.mastodon], ["Bluesky", r.social.bluesky], ["GitHub", r.social.github],
-   ["LinkedIn", r.social.linkedin], ["Twitter/X", r.social.twitter], ["Facebook", r.social.facebook]]
+  [["Name", r.name], ["Title", r.title], ["Institutional affiliation", r.institution], ["Website", r.website], ["LinkedIn", r.social.linkedin]]
     .forEach(([k, v]) => basics.appendChild(kv(k, v)));
+  const more = $("basics-more"); more.innerHTML = "";
+  [["ORCID", r.social.orcid], ["Bluesky", r.social.bluesky], ["Mastodon", r.social.mastodon], ["GitHub", r.social.github],
+   ["Twitter/X", r.social.twitter], ["Facebook", r.social.facebook]].forEach(([k, v]) => more.appendChild(kv(k, v)));
+  $("morelinks").open = false;
+
+  // Work of theirs in the STEMEd+ Library, matched to their publications and projects.
+  const mine = LibMatch.worksBy(r.name, await library());
+  const pubs = LibMatch.annotate(r.publications, mine);
+  const publications = pubs.linked.map((x) => x.work ? {text: x.text, links: [libLink(x.work)]} : x.text);
+  const projects = r.projects.map((p) => {
+    const ws = LibMatch.projectWorks(p, mine);
+    return ws.length ? {text: p, links: ws.slice(0, 3).map((w) => ({t: w.t, u: libLink(w).u}))} : p;
+  });
+  const linkedPubs = pubs.linked.filter((x) => x.work).length;
+
   const s = $("sections"); s.innerHTML = "";
   s.appendChild(interestsField(r.interests));
   s.appendChild(field("about", "About", r.aboutIsDraft
@@ -382,22 +451,81 @@ function show(r, fileName) {
     [r.about], {paragraph: true, empty: "Nothing to build a draft from. Write two or three sentences about your work here.",
       nudge: "Add a sentence in your own words: what you're working on now, or what you'd like to connect with others about."}));
   s.appendChild(field("education", "Education", "One degree per line.", r.education));
-  s.appendChild(field("talks", "Upcoming Talks", "Only talks dated from today on. Past talks have no section in Profiles.", r.talks,
-    {empty: "No upcoming talks found. Leave this blank, or add talks you have scheduled."}));
-  s.appendChild(field("projects", "Projects", r.projectsUnreadable ? "Your projects are in a table, which can't be read reliably from a PDF. Try the Word (.docx) version of your CV, or type your current projects here."
-      : r.projectsAreCurrent ? "Current grants and projects (end date today or later)." : "No current projects found, so these are the most recent ones. Keep the ones you want.", r.projects));
-  s.appendChild(field("publications", "Publications", "Listed as in your CV. Works under review or in preparation are left out.", r.publications, {limit: 10}));
+  s.appendChild(field("projects", "Projects", (r.projectsUnreadable ? "Your projects are in a table, which can't be read reliably from a PDF. Try the Word (.docx) version of your CV, or type your current projects here."
+      : r.projectsAreCurrent ? "Current grants and projects (end date today or later)." : "No current projects found, so these are the most recent ones. Keep the ones you want.")
+      + (projects.some((p) => typeof p !== "string") ? " Related work in the STEMEd+ Library is linked." : ""), projects));
+  s.appendChild(field("publications", "Publications", "Listed as in your CV. Works under review or in preparation are left out."
+      + (linkedPubs ? ` ${linkedPubs} ${linkedPubs === 1 ? "is" : "are"} in the STEMEd+ Library, with a link.` : ""), publications, {limit: 10}));
+  s.appendChild(libraryField(mine, pubs.unmatched));
   s.appendChild(field("memberships", "Memberships", "Professional societies and organizations.", r.memberships,
     {empty: "No Memberships section found in your CV. Leave this blank, or list societies you belong to."}));
   const other = $("other"); other.innerHTML = "";
   r.other.forEach((o) => { other.insertAdjacentHTML("beforeend", `<h4>${esc(o.heading)}</h4>` + listHtml(o.items.slice(0, 30))); });
   $("otherwrap").hidden = !r.other.length;
   $("results").hidden = false;
-  const found = ["about", "education", "talks", "projects", "publications", "memberships", "interests"].filter((k) => {
+  const found = ["about", "education", "projects", "publications", "memberships", "interests"].filter((k) => {
     const v = k === "about" ? r.about : r[k]; return v && v.length; }).length;
-  $("status").textContent = `Read ${fileName}: ${found} of 7 sections have something to paste. Check each one before copying.`;
+  $("status").textContent = `Read ${fileName}: ${found} of 6 sections have something to paste`
+    + (mine.length ? `, and ${mine.length} of your works are in the STEMEd+ Library` : "") + ". Check each one before copying.";
   $("results").scrollIntoView({behavior: "smooth", block: "start"});
 }
+
+// Their deposits that no CV line matched: worth adding to Publications.
+function libraryField(mine, unmatched) {
+  if (!mine.length) {
+    const sec = document.createElement("section"); sec.className = "field";
+    sec.innerHTML = `<div class="top"><h3>Your work in the STEMEd+ Library</h3></div>
+      <p class="note">We didn't find anything of yours in the STEMEd+ Library yet. <a href="https://works.hcommons.org/uploads/new?community=stemedplus&amp;page=1">Add a paper, poster, dataset or teaching material</a> to give it a lasting DOI, and it will be linked here next time.</p>`;
+    return sec;
+  }
+  const items = unmatched.map((w) => ({text: `${w.t}${w.y ? " (" + w.y + ")" : ""}${w.k ? ". " + w.k : ""}.`, links: [libLink(w)]}));
+  return field("library", "Your work in the STEMEd+ Library", unmatched.length
+      ? "These are in the STEMEd+ Library under your name but weren't in your CV's publications. Paste them into Publications if you like."
+      : `All ${mine.length} of your STEMEd+ Library works are already linked above.`, items,
+    {empty: "Nothing more to add."});
+}
+
+// ---------- the photo: a square crop, sized for the profile ----------
+const pc = $("pcanvas"), pctx = pc.getContext("2d");
+const photo = {img: null, zoom: 1, x: 0.5, y: 0.5};
+function drawPhoto() {
+  const {img, zoom} = photo; if (!img) return;
+  const side = Math.min(img.width, img.height) / zoom;
+  const sx = Math.max(0, Math.min(img.width - side, photo.x * img.width - side / 2));
+  const sy = Math.max(0, Math.min(img.height - side, photo.y * img.height - side / 2));
+  pctx.clearRect(0, 0, pc.width, pc.height);
+  pctx.drawImage(img, sx, sy, side, side, 0, 0, pc.width, pc.height);
+}
+async function handlePhoto(file) {
+  try {
+    photo.img = await createImageBitmap(file, {imageOrientation: "from-image"});
+  } catch (e) {
+    $("status").className = "status err"; $("status").textContent = "That photo couldn't be read. Try a JPEG or PNG."; return;
+  }
+  photo.zoom = 1; photo.x = 0.5; photo.y = 0.42; $("pzoom").value = 1;
+  $("photocard").hidden = false; drawPhoto();
+  $("photocard").scrollIntoView({behavior: "smooth", block: "center"});
+}
+$("pfile").addEventListener("change", (e) => { if (e.target.files[0]) handlePhoto(e.target.files[0]); });
+$("pzoom").addEventListener("input", (e) => { photo.zoom = +e.target.value; drawPhoto(); });
+let drag = null;
+pc.addEventListener("pointerdown", (e) => { drag = {x: e.clientX, y: e.clientY, px: photo.x, py: photo.y}; pc.setPointerCapture(e.pointerId); });
+pc.addEventListener("pointermove", (e) => {
+  if (!drag || !photo.img) return;
+  const scale = Math.min(photo.img.width, photo.img.height) / photo.zoom / pc.clientWidth;
+  photo.x = Math.max(0, Math.min(1, drag.px - (e.clientX - drag.x) * scale / photo.img.width));
+  photo.y = Math.max(0, Math.min(1, drag.py - (e.clientY - drag.y) * scale / photo.img.height));
+  drawPhoto();
+});
+pc.addEventListener("pointerup", () => { drag = null; });
+$("pdl").addEventListener("click", () => pc.toBlob((b) => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "profile-photo.jpg"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}, "image/jpeg", 0.9));
+const pdrop = $("pdrop");
+["dragenter", "dragover"].forEach((ev) => pdrop.addEventListener(ev, (e) => { e.preventDefault(); pdrop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => pdrop.addEventListener(ev, (e) => { e.preventDefault(); pdrop.classList.remove("over"); }));
+pdrop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) handlePhoto(f); });
 
 async function handle(file) {
   const st = $("status"); st.className = "status"; st.textContent = "Reading " + file.name + "…";
@@ -410,7 +538,7 @@ async function handle(file) {
     else throw new Error("Please choose a Word (.docx) or plain text (.txt) file. For an older .doc file, save it as .docx first.");
     if (!doc.blocks.some((b) => (b.text || "").trim() || b.rows)) throw new Error("No text found. If your CV is a scanned image, save it from your word processor as a PDF instead.");
     window.__cv = CVParse.parse(doc, new Date());
-    show(window.__cv, file.name);
+    await show(window.__cv, file.name);
   } catch (e) {
     st.className = "status err"; st.textContent = e.message || "Something went wrong reading that file.";
   }

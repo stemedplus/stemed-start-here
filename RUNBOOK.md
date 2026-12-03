@@ -11,6 +11,15 @@ This site uses the shared STEMEd+ look. For how every board works and the common
 
 Edit the page in `site/` and push. The STEMEd+ logo used by the menu bar on every site is served from here, so keep `site/stemedplus-commons-logo.png` and `-white.png` in place.
 
+## Profile Helper (`site/profile-helper/`)
+
+- **Library links missing or stale:** check the "Refresh the STEMEd+ Library list" step in the
+  latest Publish run. Run `python scripts/library_index.py` locally to rebuild `library.json`.
+- **A wrong Library link:** matching needs the same family name and first initial, plus most of the
+  title's key words. Tighten `matches` or `projectWorks` in `libmatch.js` and add the case to
+  `tests/libmatch_check.cjs`.
+- **Checks:** `python -m unittest discover -s tests -v` (the Node checks are skipped without Node).
+
 ## Site Builder (`site/build/`)
 
 The builder writes WordPress block code for Twenty Twenty-Five, the theme every STEMEd+ site uses. Block code has to match, character for character, what WordPress itself would save; if it does not, the site owner sees "This block contains unexpected or invalid content" in the editor. So check any change to `builder.js` in WordPress, not just in the tests:
