@@ -254,6 +254,28 @@
   const S = (n) => "var:preset|spacing|" + n;
 
   /** The thin STEMEd+ Commons bar at the very top. Same on every site. */
+  // The shared STEMEd+ menu (stemedplus-theme's menu.json), kept in step by scripts/sync_footer.py, like the footer.
+  const COMMONS_MENU = {"items": [{"label": "Why STEMEd+?", "url": "https://stemedplus.github.io/stemed-start-here/"}, {"label": "Find", "groups": [{"heading": "Careers & Learning", "links": [{"label": "Jobs", "url": "https://stemedplus.github.io/stemed-jobs/"}, {"label": "Graduate Programs", "url": "https://stemedplus.github.io/stem-ed-research-programs/"}, {"label": "Professional Development", "url": "https://stemedplus.github.io/stemed-professional-development/"}, {"label": "Where to Publish", "url": "https://stemedplus.github.io/STEMEd-Digest/publish.html"}]}, {"heading": "Research & Funding", "links": [{"label": "Funding", "url": "https://stemedplus.github.io/stemed-funding/"}, {"label": "Awards", "url": "https://stemedplus.github.io/stemed-awards/"}, {"label": "Digest", "url": "https://stemedplus.github.io/STEMEd-Digest/"}, {"label": "Conferences", "url": "https://stemedplus.github.io/stemed-conferences/"}, {"label": "Deadlines", "url": "https://stemedplus.github.io/stemed-deadlines/"}]}, {"heading": "People & Communities", "links": [{"label": "STEMEd+ People to Meet", "url": "https://stemedplus.github.io/stemed-collaborators/"}, {"label": "STEMEd+ Lists to Join", "url": "https://stemedplus.github.io/stemed-lists/"}, {"label": "STEMEd+ Sites to Explore", "url": "https://stemedplus.github.io/stemed-start-here/sites/"}]}, {"heading": "Library", "links": [{"label": "STEMEd+ Library", "url": "https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest"}]}]}, {"label": "Build", "groups": [{"heading": "For You & Your Team", "links": [{"label": "Set Up Your STEMEd+ Profile", "url": "https://stemedplus.github.io/stemed-start-here/profile-helper/"}, {"label": "Create a STEMEd+ Site", "url": "https://stemedplus.github.io/stemed-start-here/build/"}, {"label": "Request a STEMEd+ Collection", "url": "https://stemedplus.org/contact-us/"}]}]}, {"label": "Share", "groups": [{"heading": "Your Work", "links": [{"label": "Add a Work to the STEMEd+ Library", "url": "https://works.hcommons.org/uploads/new?community=stemedplus&page=1"}, {"label": "STEMEd+ Data", "url": "https://works.hcommons.org/collections/stemedplus-data/?q=&l=list&p=1&s=10&sort=newest"}]}, {"heading": "Opportunities", "links": [{"label": "Post a Job", "url": "https://stemedplus.github.io/stemed-jobs/#add"}, {"label": "Share a Funding Opportunity", "url": "https://stemedplus.github.io/stemed-funding/#add"}, {"label": "Add a Conference", "url": "https://stemedplus.github.io/stemed-conferences/#add"}, {"label": "Add a Professional Development Program", "url": "https://stemedplus.github.io/stemed-professional-development/#add"}, {"label": "Add a Graduate Program", "url": "https://stemedplus.github.io/stem-ed-research-programs/#add"}, {"label": "Suggest a Journal", "url": "https://stemedplus.github.io/STEMEd-Digest/publish.html#add"}]}]}, {"label": "About", "url": "https://stemedplus.org/about/", "groups": [{"heading": "Who We Are", "links": [{"label": "About STEMEd+", "url": "https://stemedplus.org/about/"}, {"label": "Vision & Research", "url": "https://stemedplus.org/vision-research/"}, {"label": "Governance", "url": "https://stemedplus.org/governance/"}, {"label": "Partner with Us", "url": "https://stemedplus.org/collaborate/"}]}, {"heading": "Get Help", "links": [{"label": "FAQ", "url": "https://stemedplus.org/stemed-commons-frequently-asked-questions/"}, {"label": "Help & Support", "url": "https://support.hcommons.org/"}, {"label": "Contact Us", "url": "https://stemedplus.org/contact-us/"}]}, {"heading": "Policies", "links": [{"label": "Terms of Service", "url": "https://about.hcommons.org/terms-of-service/", "new_tab": true}, {"label": "Privacy Statement", "url": "https://stemedplus.org/privacy/"}, {"label": "Guidelines for Use", "url": "https://about.hcommons.org/guidelines-for-use/", "new_tab": true}]}]}, {"label": "Join STEMEd+", "url": "https://stemedplus.org/join-stemed/", "button": true}]};
+
+  /** One menu link, or a dropdown of links. */
+  function menuLink(l) { return selfClosing("navigation-link", {label: l.label, url: l.url, kind: "custom", isTopLevelLink: true}); }
+  function submenu(label, url, inner) {
+    const attrs = {label, kind: "custom"};
+    if (url) attrs.url = url;
+    return open("navigation-submenu", attrs) + "\n" + inner.join("\n\n") + "\n" + close("navigation-submenu");
+  }
+  /** The menu the way stemedplus.org shows it: top-level links, and dropdowns with a level per group (a group
+   *  with one link, or a menu with one group, shows its links directly). */
+  function commonsMenu() {
+    return COMMONS_MENU.items.map((item) => {
+      const groups = (item.groups || []).filter((g) => g.links && g.links.length);
+      if (!groups.length) return menuLink(item);
+      const inner = groups.length === 1 ? groups[0].links.map(menuLink)
+        : groups.map((g) => g.links.length === 1 || !g.heading ? g.links.map(menuLink).join("\n\n") : submenu(g.heading, "", g.links.map(menuLink)));
+      return submenu(item.label, item.url || "", inner);
+    });
+  }
+
   function commonsBar() {
     return group({
       style: {spacing: {padding: pad("6px", S(30)), blockGap: "18px", margin: {top: "0", bottom: "0"}},
@@ -263,9 +285,8 @@
       group({style: {spacing: {blockGap: "18px"}}, layout: {type: "flex", flexWrap: "wrap"}}, [
         open("image", {width: "72px", sizeSlug: "full", linkDestination: "custom"}) +
           '\n<figure class="wp-block-image size-full is-resized"><a href="https://stemedplus.org/"><img src="' + LOGO + '" alt="STEMEd+ Commons" style="width:72px"/></a></figure>\n' + close("image"),
-        open("navigation", {overlayMenu: "never", style: {typography: {fontSize: "13px", fontWeight: "500"}, color: {text: "#4a564a"}, spacing: {blockGap: "18px"}}, layout: {type: "flex", flexWrap: "wrap"}}) + "\n" +
-          [["Why STEMEd+?", BASE], ["Find", "https://stemedplus.org/#find"], ["Build", "https://stemedplus.org/#build"], ["Share", "https://stemedplus.org/#share"]]
-            .map(([label, url]) => selfClosing("navigation-link", {label, url, kind: "custom", isTopLevelLink: true})).join("\n\n") + "\n" + close("navigation"),
+        open("navigation", {overlayMenu: "mobile", openSubmenusOnClick: true, style: {typography: {fontSize: "13px", fontWeight: "500"}, color: {text: "#4a564a"}, spacing: {blockGap: "18px"}}, layout: {type: "flex", flexWrap: "wrap"}}) + "\n" +
+          commonsMenu().join("\n\n") + "\n" + close("navigation"),
       ]),
       selfClosing("loginout", {style: {typography: {fontSize: "13px"}}}),
     ]);

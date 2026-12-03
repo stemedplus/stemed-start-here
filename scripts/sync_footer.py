@@ -1,4 +1,4 @@
-"""Write the site map in the Site Builder's shared STEMEd+ footer from the shared STEMEd+ menu.
+"""Keep the Site Builder's shared STEMEd+ header menu and footer site map in step with the shared STEMEd+ menu.
 
     python scripts/sync_footer.py MENU.json        update COMMONS_FOOTER in site/build/builder.js
     python scripts/sync_footer.py MENU.json --check  exit 1 if builder.js is out of step (changes nothing)
@@ -12,6 +12,9 @@ look; only the site map is rebuilt:
                    when the menu has more than one group
 
 The credit line above the site map (STEMEd+ Commons, NSF grants) is left as it is.
+
+The header's STEMEd+ bar builds its dropdown menu from COMMONS_MENU in builder.js, a copy of the menu's items,
+which this script also rewrites.
 """
 import argparse
 import html
@@ -23,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILDER = ROOT / "site" / "build" / "builder.js"
 CONST = re.compile(r'(  const COMMONS_FOOTER = )("(?:[^"\\]|\\.)*")(;)')
+MENU_CONST = re.compile(r'(  const COMMONS_MENU = )(\{.*?\});\n')
 
 NAV_OPEN = ('<!-- wp:navigation {"overlayMenu":"never","style":{"typography":{"fontSize":"14px","fontWeight":"500",'
             '"lineHeight":"1.4"},"color":{"text":"#33402f"},"spacing":{"blockGap":"6px"}},"layout":{"type":"flex",'
@@ -98,14 +102,18 @@ def main(argv=None) -> int:
         return 2
     old = json.loads(m.group(2))
     new = updated_footer(old, menu)
-    if new == old:
-        print("The footer's site map already matches the menu.")
+    out = src[:m.start(2)] + json.dumps(new, ensure_ascii=False) + src[m.end(2):]
+    mm = MENU_CONST.search(out)
+    if mm:
+        out = out[:mm.start(2)] + json.dumps({"items": menu.get("items") or []}, ensure_ascii=False) + out[mm.end(2):]
+    if out == src:
+        print("The header menu and footer site map already match the menu.")
         return 0
     if a.check:
-        print("The footer's site map doesn't match the menu. Run scripts/sync_footer.py to update it.")
+        print("The header menu or footer site map doesn't match the menu. Run scripts/sync_footer.py to update them.")
         return 1
-    path.write_text(src[:m.start(2)] + json.dumps(new, ensure_ascii=False) + src[m.end(2):], encoding="utf-8")
-    print("Updated the footer's site map from the menu.")
+    path.write_text(out, encoding="utf-8")
+    print("Updated the header menu and footer site map from the menu.")
     return 0
 
 
