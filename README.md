@@ -34,6 +34,21 @@ API can't be read, stops part way, or the total looks wrong (less than half the 
 good number stays. The homepage block shows the number typed into it until the file loads.
 Tests: `python -m unittest discover -s tests -v`.
 
+## Profile Helper
+
+`site/profile-helper/` turns a CV (and, if they like, a photo) into pieces to paste into a STEMEd+
+profile. Everything is read in the browser; nothing is uploaded. Up top are Name, Title,
+Institutional affiliation, Website and LinkedIn, with the other links in a box that opens. A note
+with the Knowledge Commons logo (`kc-logo.png`) warns that the profile page carries the Knowledge
+Commons name. The photo is cropped square and saved as a 640px JPEG to upload on the Edit page.
+
+Publications and Projects are matched against the STEMEd+ Library (`libmatch.js`): a CV line that
+matches a deposit by the same person (same family name and first initial) gets a link to it, and
+their other deposits are listed to add. KC Works doesn't allow the helper to ask it directly, so the
+Publish workflow saves the list every day to `site/profile-helper/library.json` with
+`scripts/library_index.py` (titles, years, types, links, DOIs and author names only). If KC Works
+can't be read, or the list shrinks to less than half, the last good list stays.
+
 ## Site Builder
 
 `site/build/` is the **Build Your STEMEd+ Site** page (stemedplus.github.io/stemed-start-here/build/).
