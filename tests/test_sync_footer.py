@@ -41,6 +41,8 @@ class SyncFooterTest(unittest.TestCase):
         self.assertIn('"opensInNewTab": true', footer)
         self.assertEqual(footer.count("<!-- wp:column -->"), 4)              # logo column, Find, Build, About
         self.assertEqual(footer.count("<!-- wp:navigation-link"), 7)
+        menu_copy = json.loads(sf.MENU_CONST.search(builder.read_text()).group(2))
+        self.assertEqual(menu_copy, {"items": MENU["items"]})                    # the header menu follows too
 
     def test_matches_the_theme_menu_when_it_is_next_door(self):
         theme = ROOT.parent / "stemedplus-theme" / "menu.json"
