@@ -51,6 +51,11 @@ jobs:
       - name: Refresh the STEMEd+ Sites list
         run: python scripts/sites_index.py
       - uses: actions/configure-pages@v6
+      - name: Write the sitemap for search engines
+        run: |
+          if [ -f "$RUNNER_TEMP/stemedplus-theme/sitemap.py" ]; then
+            python "$RUNNER_TEMP/stemedplus-theme/sitemap.py" site https://stemedplus.github.io/stemed-start-here/
+          fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
