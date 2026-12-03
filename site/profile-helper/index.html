@@ -485,7 +485,7 @@ function libraryField(mine, unmatched) {
   }
   const items = unmatched.map((w) => ({text: `${w.t}${w.y ? " (" + w.y + ")" : ""}${w.k ? ". " + w.k : ""}.`, links: [libLink(w)]}));
   const sec = field("library", "Your work in the STEMEd+ Library", unmatched.length
-      ? "These are in the STEMEd+ Library under your name but weren't in your CV's publications. You can paste them into Publications, or let the Works section show them (below)."
+      ? "These are in the STEMEd+ Library under your name but weren't in your CV's publications. Paste them into Publications, or let your profile's Works section show them for you."
       : `All ${mine.length} of your STEMEd+ Library works are already linked above.`, items,
     {empty: "Nothing more to add."});
   const top = sec.querySelector(".top");
