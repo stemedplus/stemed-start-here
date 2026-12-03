@@ -49,6 +49,13 @@ test WordPress site (WordPress Playground) before they touch their real site.
 | Landmark | Centered name, wide picture, three short sections, contact | hierotopoi.hcommons.org |
 | Bold | A big welcome in the site color, cards, about, contact | questhumanitiesatplay.hcommons.org |
 
+Site owners also **choose their pages** (About, People, Research, Publications, Teaching, Resources,
+Events, Join Us, Contact), rename them, and write an opening sentence for each. Every chosen page gets
+its own layout in the site's design, with placeholder photos and [bracketed] text to replace, and its
+own copy card with the title to type and its menu order. Button and "what we do" links offer the
+chosen pages, and "Fill these from my pages" fills the three sections from them. Page layouts are the
+`PAGES` list in `builder.js`.
+
 Any design can add a **photo collage**: a mosaic of 4, 6, 8, or 10 separate photos in mixed sizes
 (like the PLaCES Lab home page, but each photo can be replaced on its own). Spots without a photo show
 placeholder art. In Landmark the collage takes the place of the wide picture.

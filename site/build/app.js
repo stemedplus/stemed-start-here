@@ -26,6 +26,17 @@
     '<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false"><rect width="200" height="140" fill="#fff"/>' + THUMB[id] + "</svg>" +
     "<span><b>" + d.label + "</b>" + (d.blog ? ' <em class="tag">blog home</em>' : "") + "<br>" + PICK_TEXT[id] + "</span></label>").join("");
 
+  /* Page choices: a checkbox for each kind of page, with its name, an opening sentence, and a count where it makes sense. */
+  const DEFAULT_PAGES = ["about", "people", "research", "contact"];
+  const COUNT_LABEL = {people: "How many people", publications: "How many entries", events: "How many events"};
+  document.getElementById("pagePicks").innerHTML = Object.entries(B.PAGES).map(([id, pg]) =>
+    '<div class="pp" data-page="' + id + '"><label><input type="checkbox" name="pg_' + id + '"' + (DEFAULT_PAGES.includes(id) ? " checked" : "") + ">" +
+    "<span>" + pg.title + ' <span class="blurb">· ' + pg.blurb + "</span></span></label>" +
+    '<div class="more"><label>Page name<input name="pt_' + id + '" value="' + pg.title + '" maxlength="40"></label>' +
+    '<label>Opening sentence or two<textarea name="pd_' + id + '" rows="3" maxlength="400" placeholder="' + pg.blurb + '"></textarea></label>' +
+    (COUNT_LABEL[id] ? "<label>" + COUNT_LABEL[id] + '<input name="pc_' + id + '" type="number" min="1" max="24" value="' + (pg.count || 3) + '"></label>' : "") +
+    "</div></div>").join("");
+
   const sw = document.getElementById("swatches");
   sw.innerHTML = SWATCHES.map((c) => '<button type="button" data-c="' + c + '" style="background:' + c + '"><span class="sr">Use ' + c + "</span></button>").join("");
 
@@ -36,20 +47,25 @@
     for (const [k, v] of f.entries()) a[k] = String(v).trim();
     a.highlights = [0, 1, 2].map((i) => ({title: a["h" + i + "title"], text: a["h" + i + "text"], url: a["h" + i + "url"], image: a["h" + i + "image"]}))
       .filter((h) => h.title || h.text);
+    a.pages = Object.keys(B.PAGES).filter((id) => f.get("pg_" + id)).map((id) => ({id, title: a["pt_" + id], desc: a["pd_" + id], count: a["pc_" + id]}));
     a.photos = [];
     for (let i = 0; i < 10; i++) a.photos.push({url: a["p" + i + "url"] || "", alt: a["p" + i + "alt"] || ""});
     return a;
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch (e) { /* storage may be off */ }
+    const a = answers();
+    a.savedPages = a.pages.map((p) => p.id);
+    try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { /* storage may be off */ }
   }
   function restore() {
     let a = null;
     try { a = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { a = null; }
     if (!a) return;
     for (const el of form.elements) {
+      if (el.type === "checkbox" && el.name.startsWith("pg_") && a.savedPages) { el.checked = a.savedPages.includes(el.name.slice(3)); continue; }
       if (!el.name || !(el.name in a)) continue;
       if (el.type === "radio") el.checked = el.value === a[el.name];
+      else if (el.type === "checkbox") el.checked = a[el.name] === "on";
       else el.value = a[el.name];
     }
   }
@@ -84,10 +100,10 @@
     el.querySelector(".copy").addEventListener("click", () => copy(k, el));
   });
   let current = {};
-  async function copy(k, el) {
+  function copy(k, el) { return copyText(current[k] || "", el, "Copy " + LABEL[k].toLowerCase()); }
+  async function copyText(text, el, label) {
     const b = el.querySelector(".copy");
-    const label = "Copy " + LABEL[k].toLowerCase();
-    try { await navigator.clipboard.writeText(current[k] || ""); b.textContent = "Copied ✓"; b.classList.add("done"); }
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied ✓"; b.classList.add("done"); }
     catch (e) {
       const d = el.querySelector("details"); d.open = true;
       const r = document.createRange(); r.selectNodeContents(d.querySelector("code"));
@@ -122,11 +138,45 @@
       const n = (code.match(/<!-- wp:/g) || []).length;
       el.querySelector(".count").textContent = n + " blocks";
     }
+    document.querySelectorAll(".pp").forEach((el) => { el.querySelector(".more").hidden = !el.querySelector("input[type=checkbox]").checked; });
+    document.getElementById("pageLinks").innerHTML = current.pages.map((p) => '<option value="/' + p.slug + '/">' + B.esc(p.title) + "</option>").join("") +
+      (a.email ? '<option value="mailto:' + B.esc(a.email) + '">Email ' + B.esc(a.email) + "</option>" : "");
+    renderPages(current.pages);
     const link = document.getElementById("previewLink");
-    link.href = B.previewUrl(current, a);
+    const stamp = ++previewStamp;
+    B.previewUrl(current, a).then((u) => { if (stamp === previewStamp) link.href = u; });
     document.getElementById("previewNote").textContent = name ? "" : "Tip: add your site name first, so the preview shows it.";
     save();
   }
+
+  let previewStamp = 0;
+  /* One copy card per chosen page, with the title to type and its menu order. */
+  function renderPages(pages) {
+    const box = document.getElementById("pageCards");
+    document.getElementById("pagesStep").hidden = !pages.length;
+    box.innerHTML = pages.map((p, i) => '<div class="card pagecard" data-i="' + i + '"><div class="head"><span class="num" aria-hidden="true">' + p.order +
+      '</span><div class="t"><h4>' + B.esc(p.title) + " <span>· title: <b>" + B.esc(p.title) + "</b> · order: <b>" + p.order + "</b> · address: /" + p.slug + '/</span></h4><p class="count">' +
+      (p.code.match(/<!-- wp:/g) || []).length + ' blocks</p></div><button class="copy" type="button">Copy ' + B.esc(p.title) + " page</button></div>" +
+      "<details><summary>Show the code</summary><pre><code></code></pre></details></div>").join("");
+    box.querySelectorAll(".pagecard").forEach((el) => {
+      const p = pages[+el.dataset.i];
+      el.querySelector("code").textContent = p.code;
+      el.querySelector(".copy").addEventListener("click", () => copyText(p.code, el, "Copy " + p.title + " page"));
+    });
+  }
+
+  /* Fill the three "what we do" sections from the chosen pages. */
+  document.getElementById("fillFromPages").addEventListener("click", () => {
+    const pages = answers().pages.filter((p) => p.id !== "about" && p.id !== "contact");
+    const use = pages.length >= 3 ? pages : answers().pages;
+    use.slice(0, 3).forEach((p, i) => {
+      const pg = B.PAGES[p.id];
+      form.elements["h" + i + "title"].value = p.title || pg.title;
+      form.elements["h" + i + "text"].value = p.desc || pg.blurb;
+      form.elements["h" + i + "url"].value = "/" + B.slugOf(p.title || pg.title) + "/";
+    });
+    refresh();
+  });
 
   let t;
   form.addEventListener("input", () => { clearTimeout(t); t = setTimeout(refresh, 150); });
