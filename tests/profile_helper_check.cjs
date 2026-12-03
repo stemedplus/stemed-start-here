@@ -5,7 +5,7 @@ const P = (text, level = 0) => ({kind: "p", text, level});
 const doc = {
   header: "Alex Rivera",
   blocks: [
-    P("Department of Science Education, Lakeside University · alexrivera.org · https://orcid.org/0000-0002-1234-567X"),
+    P("Department of Science Education, Lakeside University · arivera (at) lakeside.edu · alexrivera.org · https://orcid.org/0000-0002-1234-567X"),
     P("Current Position: Associate Professor, Lakeside University."),
     P("Research interests: teacher learning; informal STEM learning; assessment"),
     P("EDUCATION", 1),
@@ -36,6 +36,8 @@ assert.strictEqual(r.name, "Alex Rivera");
 assert.strictEqual(r.title, "Associate Professor");
 assert.strictEqual(r.institution, "Lakeside University");
 assert.strictEqual(r.social.orcid, "https://orcid.org/0000-0002-1234-567X");
+assert.strictEqual(r.email, "arivera@lakeside.edu");
+assert.strictEqual(r.website, "https://alexrivera.org");
 assert.deepStrictEqual(r.education, ["Ph.D., 2014, University of Michigan, Science Education", "B.S., 2007, Oberlin College, Biology"]);
 assert.strictEqual(r.publications.length, 2, JSON.stringify(r.publications));
 assert.ok(r.publications[0].startsWith("Rivera, A.t, Chen") || r.publications[0].startsWith("Rivera, A., Chen") || r.publications[0].startsWith("Rivera"));
