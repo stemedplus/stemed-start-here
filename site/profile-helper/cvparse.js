@@ -228,7 +228,13 @@
     SOCIAL.forEach(function (s) { var m = text.match(s[1]); if (m) out[s[0]] = s[2](m); });
     return out;
   }
+  function emailFrom(text) {
+    var m = text.replace(/\s*(?:\(at\)|\[at\])\s*/gi, "@").match(/[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}/i);
+    return m ? m[0].replace(/\.$/, "") : "";
+  }
   function websiteFrom(text) {
+    // Leave email addresses out first, so their domains aren't taken for a website.
+    text = text.replace(/\s*(?:\(at\)|\[at\])\s*/gi, "@").replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, " ");
     var urls = text.match(/\b(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|edu|net|io|info|me|ac\.[a-z]{2}|[a-z]{2})(?:\/[^\s,;)]*)?/gi) || [];
     var skip = /(orcid|github|linkedin|bsky|twitter|x\.com|facebook|scholar\.google|doi\.org|@)/i;
     for (var i = 0; i < urls.length; i++) {
@@ -314,6 +320,7 @@
       title: role.title,
       institution: role.institution,
       website: websiteFrom(headerText),
+      email: emailFrom(headerText),
       social: socialFrom(headerText + "\n" + blocks.slice(0, 40).map(function (b) { return b.text || ""; }).join("\n")),
       education: education.map(function (e) { return e.text.replace(/\t+/g, "  "); }),
       highestDegree: highest,

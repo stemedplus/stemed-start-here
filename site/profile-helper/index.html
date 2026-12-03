@@ -60,6 +60,7 @@ details.other summary{cursor:pointer;color:var(--g);font-weight:700}
 details.other h4{margin:14px 0 4px;color:var(--ink)}
 .again{margin-top:22px}
 .works-note{background:var(--pale);border-left:4px solid var(--g);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-size:14px;line-height:1.5}
+.kv.mail{grid-column:1/-1}.mailnote{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--body);background:var(--pale);border-radius:8px;padding:8px 12px}
 .up{font-size:18px;color:var(--ink);margin:0 0 10px}
 .uploads{display:grid;grid-template-columns:3fr 2fr;gap:14px}
 @media(max-width:640px){.uploads{grid-template-columns:1fr}}
@@ -361,7 +362,7 @@ function field(id, title, note, items, opts = {}) {
   const box = document.createElement("div");
   box.className = "box"; box.contentEditable = "true"; box.id = "box-" + id; box.setAttribute("role", "textbox"); box.setAttribute("aria-multiline", "true");
   box.setAttribute("aria-labelledby", "h-" + id); box.dataset.empty = opts.empty || "Nothing found. Leave this section blank in your profile, or type here.";
-  const render = (n) => { box.innerHTML = opts.paragraph ? (items[0] ? "<p>" + esc(items[0]) + "</p>" : "") : listHtml(n ? items.slice(0, n) : items); };
+  const render = (n) => { box.innerHTML = opts.paragraph ? (items[0] ? items[0].split(/\n\n+/).map((t) => "<p>" + esc(t) + "</p>").join("") : "") : listHtml(n ? items.slice(0, n) : items); };
   render(opts.limit && items.length > opts.limit ? opts.limit : 0);
   const top = sec.querySelector(".top");
   if (opts.limit && items.length > opts.limit) {
@@ -414,6 +415,16 @@ function interestsField(found) {
   return sec;
 }
 
+// The email line at the end of About follows the Email box: "Email: you@example.edu".
+function syncEmail() {
+  const box = $("box-about"), input = $("f-email");
+  if (!box || !input) return;
+  box.querySelectorAll("p.email-line").forEach((p) => p.remove());
+  const v = input.value.trim();
+  if (v) box.insertAdjacentHTML("beforeend", `<p class="email-line">Email: ${esc(v)}</p>`);
+}
+document.addEventListener("input", (e) => { if (e.target && e.target.id === "f-email") syncEmail(); });
+
 // The STEMEd+ Library list (library.json) is saved from KC Works every day by the Publish workflow.
 let libraryList = null;
 async function library() {
@@ -429,6 +440,13 @@ async function show(r, fileName) {
   const basics = $("basics"); basics.innerHTML = "";
   [["Name", r.name], ["Title", r.title], ["Institutional affiliation", r.institution], ["Website", r.website], ["LinkedIn", r.social.linkedin]]
     .forEach(([k, v]) => basics.appendChild(kv(k, v)));
+  const mail = kv("Email", r.email || "");
+  mail.classList.add("mail");
+  mail.insertAdjacentHTML("beforeend", `<p class="mailnote"><b>Let people reach you.</b> Knowledge Commons profiles have no email
+    box, and members can no longer message each other there. So we've added your email as the last line of <b>About</b>
+    below; paste it with the rest. <a href="https://stemedplus.github.io/stemed-collaborators/" target="_blank" rel="noopener">STEMEd+ People to Meet</a>
+    shows it as an email link on your card. Change it here, or clear it if you'd rather not share an email.</p>`);
+  basics.appendChild(mail);
   const more = $("basics-more"); more.innerHTML = "";
   [["ORCID", r.social.orcid], ["Bluesky", r.social.bluesky], ["Mastodon", r.social.mastodon], ["GitHub", r.social.github],
    ["Twitter/X", r.social.twitter], ["Facebook", r.social.facebook]].forEach(([k, v]) => more.appendChild(kv(k, v)));
@@ -451,6 +469,7 @@ async function show(r, fileName) {
       : "From the statement or summary in your CV.",
     [r.about], {paragraph: true, empty: "Nothing to build a draft from. Write two or three sentences about your work here.",
       nudge: "Add a sentence in your own words: what you're working on now, or what you'd like to connect with others about."}));
+  syncEmail();
   s.appendChild(field("education", "Education", "One degree per line.", r.education));
   s.appendChild(field("projects", "Projects", (r.projectsUnreadable ? "Your projects are in a table, which can't be read reliably from a PDF. Try the Word (.docx) version of your CV, or type your current projects here."
       : r.projectsAreCurrent ? "Current grants and projects (end date today or later)." : "No current projects found, so these are the most recent ones. Keep the ones you want.")
