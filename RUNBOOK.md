@@ -39,6 +39,21 @@ Edit the page in `site/` and push. The STEMEd+ logo used by the menu bar on ever
   `CROSSREF_TYPES` or `DATACITE_TYPES` in `workmeta.js`.
 - **Checks:** `python -m unittest discover -s tests -v`.
 
+## Keeping STEMEd+ menus current (Site Builder, menu check)
+
+- **The Site Builder is always current.** In people's browsers it reads stemedplus-theme's `menu.json` live and
+  rebuilds the STEMEd+ bar and footer site map from it (`liveMenu()` in `site/build/builder.js`). Its built-in
+  copy (`COMMONS_MENU`, `COMMONS_FOOTER`, `FOOTER_PARTS`, written by `scripts/sync_footer.py` at every publish)
+  is only the fallback if GitHub can't be reached. `tests/test_sync_footer.py` checks that the browser and
+  Python build the same footer.
+- **Sites made earlier don't change by themselves.** What owners paste is a copy. The bar and footer carry the
+  class `stemedplus-menu-<fingerprint>` (a fingerprint of the menu), and the daily Sites board refresh records
+  what each site's home page has. **site/sites/menus/** lists the sites with an older menu, the ones made before
+  the stamps, and the ones that are current. After a menu change, every site moves to "older" until its owner
+  follows [Update your STEMEd+ header and footer](site/build/index.html#update); send them that link.
+- **A warning on the Publish run** ("STEMEd+ look not refreshed" or "Site Builder menu not updated") means the
+  theme couldn't be fetched or synced. The page still published with the last copies. Re-run Publish.
+
 ## Site Builder (`site/build/`)
 
 The builder writes WordPress block code for Twenty Twenty-Five, the theme every STEMEd+ site uses. Block code has to match, character for character, what WordPress itself would save; if it does not, the site owner sees "This block contains unexpected or invalid content" in the editor. So check any change to `builder.js` in WordPress, not just in the tests:

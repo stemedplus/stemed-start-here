@@ -14,7 +14,8 @@ look; only the site map is rebuilt:
 The credit line above the site map (STEMEd+ Commons, NSF grants) is left as it is.
 
 The header's STEMEd+ bar builds its dropdown menu from COMMONS_MENU in builder.js, a copy of the menu's items,
-which this script also rewrites.
+which this script also rewrites, along with FOOTER_PARTS, the pieces builder.js uses to rebuild the site map
+itself when it reads the current menu live (so the page is never behind, even between rebuilds).
 """
 import argparse
 import html
@@ -27,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILDER = ROOT / "site" / "build" / "builder.js"
 CONST = re.compile(r'(  const COMMONS_FOOTER = )("(?:[^"\\]|\\.)*")(;)')
 MENU_CONST = re.compile(r'(  const COMMONS_MENU = )(\{.*?\});\n')
+PARTS_CONST = re.compile(r'(  const FOOTER_PARTS = )(\{.*?\});\n')
 
 NAV_OPEN = ('<!-- wp:navigation {"overlayMenu":"never","style":{"typography":{"fontSize":"14px","fontWeight":"500",'
             '"lineHeight":"1.4"},"color":{"text":"#33402f"},"spacing":{"blockGap":"6px"}},"layout":{"type":"flex",'
@@ -82,6 +84,21 @@ def site_map(menu: dict) -> str:
     return COLUMNS_OPEN + "\n\n".join(cols) + "</div>\n" + COLUMNS_CLOSE
 
 
+def footer_parts() -> dict:
+    """The site-map pieces, for the copy of site_map() in builder.js that builds the footer from the live menu."""
+    return {"navOpen": NAV_OPEN, "navClose": NAV_CLOSE, "heading": HEADING, "group": GROUP, "logo": LOGO,
+            "columnsOpen": COLUMNS_OPEN, "columnsClose": COLUMNS_CLOSE}
+
+
+def menu_version(items: list) -> str:
+    """The menu's fingerprint, as menuVersion() in builder.js computes it: FNV-1a over the UTF-8 of the items as
+    compact JSON. The STEMEd+ bar and footer carry it as the class "stemedplus-menu-<fingerprint>"."""
+    h = 0x811C9DC5
+    for b in json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8"):
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return "%08x" % h
+
+
 def updated_footer(footer: str, menu: dict) -> str:
     start, end = footer.index(COLUMNS_OPEN), footer.index(COLUMNS_CLOSE) + len(COLUMNS_CLOSE)
     return footer[:start] + site_map(menu) + footer[end:]
@@ -106,6 +123,9 @@ def main(argv=None) -> int:
     mm = MENU_CONST.search(out)
     if mm:
         out = out[:mm.start(2)] + json.dumps({"items": menu.get("items") or []}, ensure_ascii=False) + out[mm.end(2):]
+    pm = PARTS_CONST.search(out)
+    if pm:
+        out = out[:pm.start(2)] + json.dumps(footer_parts(), ensure_ascii=False) + out[pm.end(2):]
     if out == src:
         print("The header menu and footer site map already match the menu.")
         return 0

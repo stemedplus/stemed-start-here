@@ -33,7 +33,9 @@ from typing import Callable, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "shared"))
+sys.path.insert(0, str(ROOT / "scripts"))
 import stemed_tagging as tagging  # noqa: E402
+import sync_footer  # noqa: E402  (scripts/sync_footer.py: the menu's fingerprint)
 
 OUT = ROOT / "site" / "sites" / "sites.json"
 OVERRIDES = ROOT / "site" / "sites" / "overrides.json"   # hand corrections: hide a site, or set its picture, about or name
@@ -138,6 +140,24 @@ def description(base: str, root: dict, pages: list, get: Callable, fallback: str
     return short(fallback or tagline)
 
 
+MENU_STAMP = re.compile(r"\bstemedplus-menu-([0-9a-f]{8})\b")
+STEMED_PARTS = re.compile(r"stemed-start-here/stemedplus-commons-logo(?:-white)?\.png|stemed-start-here/build/\"", re.I)
+
+
+def menu_on_page(page: str) -> dict:
+    """Which STEMEd+ menu a site's home page carries. The Site Builder stamps its STEMEd+ bar and footer with
+    "stemedplus-menu-<fingerprint>" (see sync_footer.menu_version). versions: the stamps found; stemed: whether the
+    page has the STEMEd+ bar or footer at all (sites made before the stamps have the parts but no stamp)."""
+    page = page or ""
+    return {"versions": sorted(set(MENU_STAMP.findall(page))), "stemed": bool(MENU_STAMP.search(page) or STEMED_PARTS.search(page))}
+
+
+def current_menu_version(builder: Path = sync_footer.BUILDER) -> str:
+    """The fingerprint of the menu the Site Builder hands out (its built-in copy, kept current by sync_footer.py)."""
+    m = sync_footer.MENU_CONST.search(builder.read_text(encoding="utf-8"))
+    return sync_footer.menu_version(json.loads(m.group(2))["items"]) if m else ""
+
+
 def tidy(raw: dict, get: Callable, groups: list) -> Optional[dict]:
     name = text(raw.get("name"))
     url = raw.get("permalink") or ("https://" + (raw.get("domain") or "") + (raw.get("path") or "/"))
@@ -165,6 +185,7 @@ def tidy(raw: dict, get: Callable, groups: list) -> Optional[dict]:
         "post": {"title": text((post.get("title") or {}).get("rendered")), "url": post.get("link"),
                  "date": (post.get("date") or "")[:10]} if post else None,
         "group": {"name": group["name"], "url": group["url"]} if group else None,
+        "menu": menu_on_page(home) if status == 200 else None,
         "d": tagging.discipline_labels_for(words),
         "p": tagging.topic_ids_for(words),
     }
@@ -224,6 +245,7 @@ def build(get: Callable = http_get, old: Optional[dict] = None, now: Optional[dt
     data = {
         "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "status": {"ok": True},
+        "menu_version": current_menu_version(),   # the menu sites should have; see menu_on_page()
         "sites": sites,
         "disciplines": [d["label"] for d in tagging.disciplines()],
         "topics": [{"id": t["id"], "label": t["label"]} for t in tagging.topics()],

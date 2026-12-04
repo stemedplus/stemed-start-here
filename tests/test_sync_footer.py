@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -53,3 +54,34 @@ class SyncFooterTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(shutil.which("node"), "Node is not installed")
+class LiveMenuTest(unittest.TestCase):
+    """builder.js rebuilds the header and footer from the live menu in people's browsers: its copy of the site map
+    and its fingerprint must match this script's, or sites would be stamped and listed wrongly."""
+
+    def node(self, script: str) -> str:
+        run = subprocess.run(["node", "-e", script], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return run.stdout
+
+    def test_browser_footer_matches_python(self):
+        menu = dict(MENU, items=MENU["items"] + [{"label": "Ünïcode & <more>", "groups": [{"heading": "Ä", "links": [
+            {"label": "Café “quoted”", "url": "https://example.org/a?b=1&c=2"}]}]}])
+        out = json.loads(self.node(
+            "const B=require('./site/build/builder.js');const m=" + json.dumps(menu) + ";"
+            "if(!B.useMenu(m))process.exit(3);process.stdout.write(JSON.stringify({f:B.commonsFooter(),v:B.menuVersion()}))"))
+        src = sf.BUILDER.read_text(encoding="utf-8")
+        footer = json.loads(sf.CONST.search(src).group(2))
+        version = sf.menu_version(menu["items"])
+        self.assertEqual(out["v"], version, "same fingerprint in the browser and in Python")
+        expected = sf.updated_footer(footer, menu)
+        cls = "stemedplus-menu-" + version
+        self.assertEqual(out["f"].replace('"className":"%s",' % cls, "").replace("wp-block-group %s " % cls, "wp-block-group "),
+                         expected, "the browser builds the same site map as sync_footer.py")
+
+    def test_built_in_fingerprint_matches_python(self):
+        src = sf.BUILDER.read_text(encoding="utf-8")
+        items = json.loads(sf.MENU_CONST.search(src).group(2))["items"]
+        self.assertEqual(self.node("process.stdout.write(require('./site/build/builder.js').menuVersion())"), sf.menu_version(items))

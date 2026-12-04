@@ -93,5 +93,25 @@ B.previewUrl(B.build(answers), answers).then((url) => {
   assert.ok(data.blog);
   assert.strictEqual(data.out.pages.length, Object.keys(B.PAGES).length, "the preview has every page");
   assert.ok(url.length < 60000, "the preview link stays short: " + url.length);
+  // The STEMEd+ bar and footer carry the menu's fingerprint; a new menu (as read live) changes both.
+  const stamp = "stemedplus-menu-" + B.menuVersion();
+  assert.ok(/^stemedplus-menu-[0-9a-f]{8}$/.test(stamp));
+  for (const [name, code] of [["bar", B.commonsBar()], ["footer", B.commonsFooter()]]) {
+    assert.ok(code.includes('"className":"' + stamp + '"') && code.includes("wp-block-group " + stamp + " "), name + " is stamped with the menu");
+    assert.ok(blocksBalance(code), name + " still balances");
+  }
+  const built = B.build({design: Object.keys(B.DESIGNS)[0]});
+  assert.ok(built.header.includes(stamp) && built.footer.includes(stamp), "built sites are stamped too");
+  assert.strictEqual(B.useMenu({items: []}), false, "an empty menu is ignored");
+  assert.strictEqual(B.useMenu({items: [{label: "x", url: "javascript:alert(1)"}]}), false, "unsafe links are refused");
+  assert.strictEqual(B.useMenu({items: [{label: "Find", groups: [{links: [{label: "Bad", url: "http://plain.example"}]}]}]}), false, "only https links");
+  const before = B.commonsFooter();
+  assert.ok(B.useMenu({items: [{label: "Why STEMEd+?", url: "https://stemedplus.github.io/stemed-start-here/"},
+    {label: "Find", groups: [{heading: "New", links: [{label: "Brand-new page", url: "https://stemedplus.github.io/new/"}]}]}]}), "a new menu is used");
+  const after = B.commonsFooter();
+  assert.notStrictEqual(after, before);
+  assert.ok(after.includes("Brand-new page") && B.commonsBar().includes("Brand-new page"), "footer and bar follow the new menu");
+  assert.ok(!after.includes(stamp) && after.includes("stemedplus-menu-" + B.menuVersion()), "and carry its new fingerprint");
+  assert.ok(after.includes("National Science Foundation"), "the credit line stays");
   console.log("site builder: all checks passed");
 }).catch((e) => { console.error(e); process.exit(1); });

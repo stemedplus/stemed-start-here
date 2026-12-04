@@ -194,4 +194,6 @@
 
   restore();
   refresh();
+  // Use the current STEMEd+ menu, read live from stemedplus-theme, so what people copy is never a day behind.
+  if (B.liveMenu) B.liveMenu().then((changed) => { if (changed) refresh(); });
 })();

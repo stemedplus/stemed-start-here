@@ -70,6 +70,22 @@ class SitesIndexTest(unittest.TestCase):
         self.assertEqual([s["name"] for s in data["sites"]], ["Chem Teaching Circle"])
         self.assertEqual((data["sites"][0]["picture"], data["sites"][0]["about"]), ("", "Hand-written."))
 
+    def test_menu_stamps(self):
+        current = si.current_menu_version()
+        self.assertRegex(current, r"^[0-9a-f]{8}$")
+        data, _ = si.build(get, overrides={})
+        self.assertEqual(data["menu_version"], current)
+        chem, lake = data["sites"]
+        self.assertEqual(chem["menu"], {"versions": [], "stemed": False})          # no STEMEd+ parts
+        self.assertEqual(lake["menu"], {"versions": [], "stemed": False})          # placeholder art is not the STEMEd+ bar
+        page = ('<div class="wp-block-group stemedplus-menu-0a1b2c3d has-background"></div>'
+                '<div class="wp-block-group stemedplus-menu-%s"></div>' % current)
+        self.assertEqual(si.menu_on_page(page), {"versions": sorted(["0a1b2c3d", current]), "stemed": True})
+        self.assertEqual(si.menu_on_page('<img src="https://stemedplus.github.io/stemed-start-here/stemedplus-commons-logo.png">'),
+                         {"versions": [], "stemed": True})
+        unread = si.tidy({"name": "Quiet", "permalink": "https://quiet.stemedplus.org/"}, lambda u, accept="": (500, ""), [])
+        self.assertIsNone(unread["menu"])                                         # home page not read: unknown
+
     def test_short(self):
         self.assertEqual(si.short("One. " * 80, 30), "One. One. One. One. One. One.")
 
