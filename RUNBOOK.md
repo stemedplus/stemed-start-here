@@ -31,6 +31,10 @@ Edit the page in `site/` and push. The STEMEd+ logo used by the menu bar on ever
 - **A lookup stops working for everyone:** open the browser console on the page. The services are
   called directly from the browser, so a service that stops sending CORS headers, or changes its
   address, shows up there. Crossref needs the DOI's slash left as `/`, not `%2F`.
+- **An institution shows up as an author** (or a real group author goes missing): publishers sometimes
+  put an affiliation in the author list. Names that look like an institution (`INSTITUTION` in
+  `workmeta.js`) are moved to the next person's affiliation, with a note on the page. Adjust that
+  pattern if a real group author is being dropped.
 - **Wrong resource type:** people can change it on the page. To change the default, edit
   `CROSSREF_TYPES` or `DATACITE_TYPES` in `workmeta.js`.
 - **Checks:** `python -m unittest discover -s tests -v`.

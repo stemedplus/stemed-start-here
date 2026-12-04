@@ -171,6 +171,9 @@
   function isbnFormat(a) { return uniq((a || []).map(function (x) { return String(x).replace(/[^0-9Xx]/g, ""); })); }
   function looksLikeTdm(url) { return /\/tdm|text-and-data|vor$|\/am$|elsevier\.com\/(?:tdm|open-access\/userlicense)|onlinelibrary\.wiley\.com\/termsAndConditions|doi\.wiley\.com\/10\.1002\/tdm|springer(nature)?\.com\/(?:tdm|gp\/)|acs\.org\/page\/policy|iop\.org\/page\/copyright|oup\.com\/journals\/pages\/open_access/i.test(url); }
 
+  var INSTITUTION = /\b(universit(y|é|à|ät|at|ade|ad|eit)|college|institut(e|o)?|school of|department of|dept\.? of|faculty of|polytechnic|politécnico|hochschule|academy of sciences|laboratory|national lab)\b/i;
+  function looksLikeInstitution(name) { return INSTITUTION.test(String(name || "")); }
+
   function person(given, family, name, extra) {
     var p = {given: clean(given), family: clean(family), name: clean(name), orcid: "", affiliation: "", role: "Author"};
     if (!p.family && !p.given && p.name) p.organization = true;
@@ -195,9 +198,18 @@
       institution: m.institution ? clean(first(m.institution).name || "") : "", series: ""};
     if (rec.type === "textDocument-book" && rec.container) { rec.series = rec.container; rec.container = ""; }
     if (rec.type === "textDocument-preprint" && !rec.container && m["group-title"]) rec.container = clean(m["group-title"]);
+    // Some publishers put an author's institution in the author list as if it were an
+    // organization. Move it to the next person's affiliation and say so.
+    var pendingInst = "";
+    rec.movedOrgs = [];
     (m.author || []).forEach(function (a) {
-      rec.creators.push(person(a.given, a.family, a.name, {orcid: orcidId(a.ORCID),
-        affiliation: tidyAffiliation((a.affiliation && a.affiliation[0] && a.affiliation[0].name) || "")}));
+      if (!a.given && !a.family && looksLikeInstitution(a.name)) {
+        rec.movedOrgs.push(clean(a.name)); pendingInst = clean(a.name); return;
+      }
+      var p = person(a.given, a.family, a.name, {orcid: orcidId(a.ORCID),
+        affiliation: tidyAffiliation((a.affiliation && a.affiliation[0] && a.affiliation[0].name) || "")});
+      if (pendingInst && !p.organization) { if (!p.affiliation) p.affiliation = pendingInst; pendingInst = ""; }
+      rec.creators.push(p);
     });
     (m.editor || []).forEach(function (a) {
       rec.editors.push(person(a.given, a.family, a.name, {orcid: orcidId(a.ORCID), role: "Editor",
@@ -378,7 +390,9 @@
     // 3. Contributors & Funding
     var contrib = [
       f("Primary Contributors", primary.map(nameLine).join("\n"), {people: personRows(primary), long: true, empty: !primary.length,
-        note: "Add each person with + Add contributor, in this order. Type the family name first; KC Works may suggest a match with the same ORCID."})
+        note: "Add each person with + Add contributor, in this order. Type the family name first; KC Works may suggest a match with the same ORCID." +
+          ((rec.movedOrgs || []).length ? " The publisher's record also lists " + rec.movedOrgs.join(" and ") +
+            " as an author. That is almost certainly an affiliation, so it is shown as one here. If it really is an author (a group or organization), add it back." : "")})
     ];
     if (others.length) contrib.push(f("Other Contributors", others.map(nameLine).join("\n"), {people: personRows(others), long: true}));
     contrib.push(f("Funding and Awards", rec.funding.map(function (x) { return x.funder + (x.award ? " — award " + x.award : ""); }).join("\n"),

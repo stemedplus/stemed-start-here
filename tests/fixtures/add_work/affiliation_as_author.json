@@ -1,0 +1,46 @@
+{
+ "DOI": "10.5670/oceanog.2024.114",
+ "type": "journal-article",
+ "title": [
+  "Code to Communicate: Empowering Bilingual Connections in Earth Science"
+ ],
+ "container-title": [
+  "Oceanography"
+ ],
+ "author": [
+  {
+   "name": "University of South Florida",
+   "sequence": "first",
+   "affiliation": []
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-2833-8914",
+   "given": "Angelique",
+   "family": "Rosa Marín",
+   "sequence": "first",
+   "affiliation": []
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0002-5270-0864",
+   "given": "Isamar",
+   "family": "Cortés",
+   "sequence": "additional",
+   "affiliation": []
+  },
+  {
+   "ORCID": "https://orcid.org/0000-0003-2741-2737",
+   "given": "Julie",
+   "family": "Libarkin",
+   "sequence": "additional",
+   "affiliation": []
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2024
+   ]
+  ]
+ },
+ "publisher": "The Oceanography Society"
+}

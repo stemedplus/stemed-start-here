@@ -1,0 +1,37 @@
+{
+ "authorships": [
+  {
+   "author": {
+    "display_name": "Angelique Rosa Marín",
+    "orcid": "https://orcid.org/0000-0002-2833-8914"
+   },
+   "institutions": [
+    {
+     "display_name": "University of South Florida St. Petersburg"
+    }
+   ]
+  },
+  {
+   "author": {
+    "display_name": "Isamar Cortes",
+    "orcid": "https://orcid.org/0000-0002-5270-0864"
+   },
+   "institutions": [
+    {
+     "display_name": "Montclair State University"
+    }
+   ]
+  },
+  {
+   "author": {
+    "display_name": "Julie C. Libarkin",
+    "orcid": "https://orcid.org/0000-0003-2741-2737"
+   },
+   "institutions": [
+    {
+     "display_name": "Michigan State University"
+    }
+   ]
+  }
+ ]
+}

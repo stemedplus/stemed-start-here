@@ -97,6 +97,20 @@ assert.strictEqual(val(form, 3, "Funding and Awards"), "National Science Foundat
 assert.deepStrictEqual(field(form, 3, "Primary Contributors").people[0], {"Organization name": "STEM Ed Collaborative", "Role": "Author"});
 assert.strictEqual(val(form, 2, "Publication Dates"), "2023-07");
 
+// ---------- an institution listed as an author (Oceanography, 10.5670/oceanog.2024.114) ----------
+rec = W.fromCrossref(fx("affiliation_as_author"));
+form = W.toForm(rec);
+let ppl = field(form, 3, "Primary Contributors").people;
+assert.strictEqual(ppl.length, 3, "the university is not an author");
+assert.strictEqual(ppl[0]["Family name"], "Rosa Marín");
+assert.strictEqual(ppl[0]["Affiliation"], "University of South Florida", "it becomes the next person's affiliation");
+assert.ok(field(form, 3, "Primary Contributors").note.includes("also lists University of South Florida as an author"));
+rec = W.mergeOpenAlex(W.fromCrossref(fx("affiliation_as_author")), fx("affiliation_as_author_openalex"));
+ppl = W.toForm(rec).pages[2].fields[0].people;
+assert.deepStrictEqual(ppl.map((p) => p["Affiliation"]), ["University of South Florida St. Petersburg", "Montclair State University", "Michigan State University"]);
+// A real group author stays an author.
+assert.deepStrictEqual(field(W.toForm(W.fromCrossref(fx("oa_article"))), 3, "Primary Contributors").people[0], {"Organization name": "STEM Ed Collaborative", "Role": "Author"});
+
 // ---------- an arXiv preprint (DataCite) ----------
 rec = W.fromDataCite(fx("arxiv"));
 form = W.toForm(rec);

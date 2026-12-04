@@ -78,7 +78,16 @@ input.line{font-weight:700}
 .found h2{margin:0 0 4px;color:var(--ink);font-size:22px;line-height:1.25}
 .found p{margin:0;font-size:14px;color:var(--muted)}
 .found .row{margin-top:12px}
-.found label{font-weight:700;color:var(--ink);font-size:15px}
+.found .eyebrow{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.found ol.next{margin:16px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:14px}
+.found ol.next li{counter-increment:n;position:relative;padding-left:40px;color:var(--body);font-size:15px;line-height:1.5}
+.found ol.next li::before{content:counter(n);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--pale);color:var(--g);font-weight:800;font-size:14px;display:grid;place-items:center}
+.found ol.next b{color:var(--ink)}
+.found .typerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 4px}
+.found .next .hint{display:block;margin:2px 0 0}
+.found .aside{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 .found select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fbfdfb;color:var(--ink)}
 .kcbtn{display:inline-block;text-decoration:none;font-weight:800;background:var(--g);color:#fff;border-radius:8px;padding:9px 18px}
 .kcbtn:hover{filter:brightness(1.15)}
@@ -129,16 +138,25 @@ input.line{font-weight:700}
 
 <section id="results" hidden aria-labelledby="found">
   <div class="found">
+    <p class="eyebrow">We found your work</p>
     <h2 id="found" tabindex="-1"></h2>
     <p id="found-src"></p>
-    <div class="row">
-      <label for="type">Resource type</label>
-      <select id="type"></select>
-      <span class="hint" style="margin:0">Wrong type? Change it and the fields below follow.</span>
-    </div>
-    <div class="row"><a class="kcbtn" id="kc-link" target="_blank" rel="noopener">Open Add a work in KC Works ↗</a><span id="copy-all-slot"></span></div>
+    <ol class="next">
+      <li>
+        <b>Check the resource type.</b> This is what KC Works will call the work, and it decides which fields the form asks for.
+        <span class="typerow"><label for="type" class="sr">Resource type</label><select id="type"></select></span>
+        <span class="hint">If it's wrong (say, a preprint marked as a journal article), change it here and the cards below change to match.</span>
+      </li>
+      <li>
+        <b>Open KC Works in a new tab</b> and sign in. Keep this page beside it.
+        <span class="typerow"><a class="kcbtn" id="kc-link" target="_blank" rel="noopener">Open Add a work in KC Works ↗</a></span>
+      </li>
+      <li>
+        <b>Work down the five cards below.</b> Each card is one page of the KC Works form, in the same order and with the same field names. Click <b>Copy</b>, then paste into the field with the same name. Fields marked <b>Check</b> were missing from the record: fill those in yourself.
+      </li>
+    </ol>
+    <p class="aside">Want it all in one place, to keep or to send to a co-author? <span id="copy-all-slot"></span></p>
   </div>
-  <p class="hint-top">Keep this page open beside KC Works. Each card below is one page of the KC Works form, in the same order, with the same field names. Fields marked <b>Check</b> had nothing in the record.</p>
   <div id="out"></div>
 
   <section class="card steps">

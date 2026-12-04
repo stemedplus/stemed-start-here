@@ -136,7 +136,10 @@
   function render() {
     var form = W.toForm(current);
     $("found").textContent = form.title || "Your work";
-    $("found-src").textContent = "Found in " + current.source + (current.doi ? " · DOI " + current.doi : "") + ". Check every field: records can have mistakes.";
+    var SRC = {Crossref: "Crossref, where publishers register their articles and books", DataCite: "DataCite, where repositories such as Zenodo and arXiv register their work",
+      "Open Library": "Open Library, a public catalog of books"};
+    $("found-src").textContent = (current.doi ? "DOI " + current.doi + ". " : "") + "Details come from " + (SRC[current.source] || current.source) +
+      ". Publishers sometimes make mistakes, so read each field before you paste it.";
     var out = $("out"); out.innerHTML = "";
     form.pages.forEach(function (pg) {
       var sec = document.createElement("section");
