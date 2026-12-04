@@ -31,6 +31,11 @@
       "file": "site/sites/index.html",
       "logo": "../stemedplus-commons-logo-white.png",
       "url": "https://stemedplus.github.io/stemed-start-here/sites/"
+    },
+    {
+      "file": "site/add-a-work/index.html",
+      "logo": "../stemedplus-commons-logo-white.png",
+      "url": "https://stemedplus.github.io/stemed-start-here/add-a-work/"
     }
   ]
 }
