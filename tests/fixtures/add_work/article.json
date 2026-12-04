@@ -1,0 +1,64 @@
+{
+ "DOI": "10.1073/pnas.1319030111",
+ "type": "journal-article",
+ "title": [
+  "Active learning increases student performance in science, engineering, and mathematics"
+ ],
+ "subtitle": [],
+ "container-title": [
+  "Proceedings of the National Academy of Sciences"
+ ],
+ "author": [
+  {
+   "given": "Scott",
+   "family": "Freeman",
+   "sequence": "first",
+   "affiliation": [
+    {
+     "name": "Department of Biology, University of Washington, Seattle, WA 98195; and"
+    }
+   ]
+  },
+  {
+   "given": "Sarah L.",
+   "family": "Eddy",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Department of Biology, University of Washington, Seattle, WA 98195; and"
+    }
+   ]
+  },
+  {
+   "given": "Miles",
+   "family": "McDonough",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Department of Biology, University of Washington, Seattle, WA 98195; and"
+    }
+   ]
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2014,
+    5,
+    12
+   ]
+  ]
+ },
+ "volume": "111",
+ "issue": "23",
+ "page": "8410-8415",
+ "publisher": "National Academy of Sciences",
+ "ISSN": [
+  "0027-8424",
+  "1091-6490"
+ ],
+ "abstract": "<jats:title>Significance</jats:title>\n                  <jats:p>The President’s Council of Advisors on Science and Technology has called for a 33% increase in the number of STEM bachelor’s degrees.</jats:p>",
+ "URL": "https://doi.org/10.1073/pnas.1319030111",
+ "language": "en",
+ "subject": []
+}

@@ -1,0 +1,51 @@
+{
+ "DOI": "10.4018/979-8-3373-6546-6.ch002",
+ "type": "book-chapter",
+ "title": [
+  "Interdisciplinary Approaches in Computer Science Teaching"
+ ],
+ "subtitle": [
+  "Foundations, Integration, and Transformation of Education"
+ ],
+ "container-title": [
+  "Pedagogical Innovations in Computer Science Education"
+ ],
+ "author": [
+  {
+   "ORCID": "https://orcid.org/0000-0002-2722-4755",
+   "given": "Qurrotul",
+   "family": "Aini",
+   "affiliation": [
+    {
+     "name": "UIN Syarif Hidayatullah Jakarta, Indonesia"
+    }
+   ]
+  },
+  {
+   "given": "Fitroh",
+   "family": "Fitroh",
+   "affiliation": [
+    {
+     "name": "UIN Syarif Hidayatullah Jakarta, Indonesia"
+    }
+   ]
+  }
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2026,
+    2,
+    25
+   ]
+  ]
+ },
+ "page": "43-72",
+ "publisher": "IGI Global Scientific Publishing",
+ "ISBN": [
+  "9798337365466",
+  "9798337365480"
+ ],
+ "abstract": "<jats:p>This section highlights the importance of an interdisciplinary approach.</jats:p>",
+ "language": "ng"
+}

@@ -1,0 +1,81 @@
+{
+ "doi": "10.48550/arxiv.1706.03762",
+ "creators": [
+  {
+   "name": "Vaswani, Ashish",
+   "nameType": "Personal",
+   "givenName": "Ashish",
+   "familyName": "Vaswani",
+   "affiliation": [],
+   "nameIdentifiers": []
+  },
+  {
+   "name": "Shazeer, Noam",
+   "nameType": "Personal",
+   "givenName": "Noam",
+   "familyName": "Shazeer",
+   "affiliation": [],
+   "nameIdentifiers": []
+  }
+ ],
+ "titles": [
+  {
+   "title": "Attention Is All You Need"
+  }
+ ],
+ "publisher": "arXiv",
+ "publicationYear": 2017,
+ "subjects": [
+  {
+   "lang": "en",
+   "subject": "Computation and Language (cs.CL)",
+   "subjectScheme": "arXiv"
+  },
+  {
+   "subject": "FOS: Computer and information sciences",
+   "subjectScheme": "Fields of Science and Technology (FOS)"
+  }
+ ],
+ "contributors": [],
+ "dates": [
+  {
+   "date": "2017-06-12T17:57:34Z",
+   "dateType": "Submitted",
+   "dateInformation": "v1"
+  },
+  {
+   "date": "2017-06",
+   "dateType": "Available",
+   "dateInformation": "v1"
+  },
+  {
+   "date": "2017",
+   "dateType": "Issued"
+  }
+ ],
+ "language": null,
+ "types": {
+  "resourceType": "Article",
+  "resourceTypeGeneral": "Preprint"
+ },
+ "version": "7",
+ "rightsList": [
+  {
+   "rights": "arXiv.org perpetual, non-exclusive license",
+   "rightsUri": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  }
+ ],
+ "descriptions": [
+  {
+   "description": "The dominant sequence transduction models are based on complex recurrent networks.",
+   "descriptionType": "Abstract"
+  },
+  {
+   "description": "15 pages, 5 figures",
+   "descriptionType": "Other"
+  }
+ ],
+ "fundingReferences": [],
+ "url": "https://arxiv.org/abs/1706.03762",
+ "container": {}
+}

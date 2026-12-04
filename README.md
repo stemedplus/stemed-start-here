@@ -49,6 +49,26 @@ Publish workflow saves the list every day to `site/profile-helper/library.json` 
 `scripts/library_index.py` (titles, years, types, links, DOIs and author names only). If KC Works
 can't be read, or the list shrinks to less than half, the last good list stays.
 
+## Add a Work Helper
+
+`site/add-a-work/` helps people deposit a work in the STEMEd+ Library. They paste a DOI, a link, an
+ISBN, or a citation, and get every field of the KC Works **Add a work** form, page by page, with a
+Copy button for each. Everything runs in the browser; the page only asks the public lookup services:
+
+- **DOIs** (and links with a DOI in them): Crossref first, then DataCite (Zenodo, arXiv, OSF, data
+  repositories). OpenAlex then fills in what those miss: abstract, ORCIDs, clean affiliations,
+  language, keywords, and a topic to search the Subjects list with.
+- **arXiv and Zenodo links** are turned into their DOIs; **PubMed and PMC links** are looked up in
+  Europe PMC for the DOI; **ISBNs** in Crossref, then Open Library.
+- **Citations** are searched in Crossref, and the five closest matches are shown to pick from.
+
+`workmeta.js` holds the logic (reading the input, and turning each service's record into the form);
+`app.js` does the lookups and the page. The field names, the five form pages, the resource types,
+and the license titles are copied from KC Works itself (MESH-Research/knowledge-commons-works:
+`site/kcworks/config/deposit_form_layout.py`, `deposit_form_mods.py`, and `app_data/vocabularies/`),
+so they match what people see. Tests: `tests/add_work_check.cjs`, with real records saved in
+`tests/fixtures/add_work/`.
+
 ## STEMEd+ Sites board
 
 `site/sites/` lists the websites built on STEMEd+ Commons, as cards with a picture, a short description, fields

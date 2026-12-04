@@ -1,0 +1,71 @@
+{
+ "doi": "10.5281/zenodo.23141990",
+ "creators": [
+  {
+   "name": "Borja Cao Romero, Rene Enrique",
+   "nameType": "Personal",
+   "givenName": "Rene Enrique",
+   "familyName": "Borja Cao Romero",
+   "nameIdentifiers": [
+    {
+     "nameIdentifier": "https://orcid.org/0000-0001-2345-678X",
+     "nameIdentifierScheme": "ORCID"
+    }
+   ],
+   "affiliation": [
+    {
+     "name": "Example University"
+    }
+   ]
+  }
+ ],
+ "titles": [
+  {
+   "title": "Classroom observation data"
+  }
+ ],
+ "publisher": "Zenodo",
+ "publicationYear": 2026,
+ "subjects": [
+  {
+   "subject": "classroom observation"
+  },
+  {
+   "subject": "STEM"
+  }
+ ],
+ "contributors": [],
+ "dates": [
+  {
+   "date": "2026-10-04",
+   "dateType": "Issued"
+  }
+ ],
+ "language": "es",
+ "types": {
+  "resourceTypeGeneral": "Dataset"
+ },
+ "version": null,
+ "rightsList": [
+  {
+   "rights": "Creative Commons Attribution 4.0 International",
+   "rightsUri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+   "rightsIdentifier": "cc-by-4.0",
+   "rightsIdentifierScheme": "SPDX"
+  }
+ ],
+ "descriptions": [
+  {
+   "description": "Observation data.",
+   "descriptionType": "Abstract"
+  }
+ ],
+ "fundingReferences": [
+  {
+   "funderName": "National Science Foundation",
+   "awardNumber": "2226271"
+  }
+ ],
+ "url": "https://zenodo.org/doi/10.5281/zenodo.23141990",
+ "container": {}
+}

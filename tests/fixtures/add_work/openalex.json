@@ -1,0 +1,67 @@
+{
+ "doi": "https://doi.org/10.1073/pnas.1319030111",
+ "language": "en",
+ "publication_date": "2014-05-12",
+ "authorships": [
+  {
+   "author": {
+    "display_name": "Scott Freeman",
+    "orcid": "https://orcid.org/0000-0003-0988-1900"
+   },
+   "institutions": [
+    {
+     "display_name": "University of Washington"
+    }
+   ]
+  },
+  {
+   "author": {
+    "display_name": "Sarah L. Eddy",
+    "orcid": "https://orcid.org/0000-0003-0902-4570"
+   },
+   "institutions": [
+    {
+     "display_name": "University of Washington"
+    }
+   ]
+  }
+ ],
+ "keywords": [
+  {
+   "display_name": "active learning",
+   "score": 1
+  },
+  {
+   "display_name": "traditional lecturing",
+   "score": 0.938
+  },
+  {
+   "display_name": "undergraduate STEM education",
+   "score": 0.824
+  },
+  {
+   "display_name": "low score",
+   "score": 0.2
+  }
+ ],
+ "primary_topic": {
+  "display_name": "Innovative Teaching Methods",
+  "subfield": {
+   "display_name": "Education"
+  }
+ },
+ "abstract_inverted_index": {
+  "To": [
+   0
+  ],
+  "test": [
+   1
+  ],
+  "the": [
+   2
+  ],
+  "hypothesis": [
+   3
+  ]
+ }
+}

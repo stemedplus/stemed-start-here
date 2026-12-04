@@ -20,6 +20,21 @@ Edit the page in `site/` and push. The STEMEd+ logo used by the menu bar on ever
   `tests/libmatch_check.cjs`.
 - **Checks:** `python -m unittest discover -s tests -v` (the Node checks are skipped without Node).
 
+## Add a Work Helper (`site/add-a-work/`)
+
+- **A field name no longer matches KC Works:** KC Works renamed or moved a field. Compare with
+  `deposit_form_layout.py` and `deposit_form_mods.py` in MESH-Research/knowledge-commons-works, then
+  change the labels in `toForm()` in `workmeta.js` and the matching lines in `tests/add_work_check.cjs`.
+- **"We couldn't find that DOI" for a DOI that works at doi.org:** it is registered somewhere other
+  than Crossref or DataCite (for example mEDRA or JaLC). Ask for the citation instead, or add that
+  agency's API to `byDoi()` in `app.js`.
+- **A lookup stops working for everyone:** open the browser console on the page. The services are
+  called directly from the browser, so a service that stops sending CORS headers, or changes its
+  address, shows up there. Crossref needs the DOI's slash left as `/`, not `%2F`.
+- **Wrong resource type:** people can change it on the page. To change the default, edit
+  `CROSSREF_TYPES` or `DATACITE_TYPES` in `workmeta.js`.
+- **Checks:** `python -m unittest discover -s tests -v`.
+
 ## Site Builder (`site/build/`)
 
 The builder writes WordPress block code for Twenty Twenty-Five, the theme every STEMEd+ site uses. Block code has to match, character for character, what WordPress itself would save; if it does not, the site owner sees "This block contains unexpected or invalid content" in the editor. So check any change to `builder.js` in WordPress, not just in the tests:
