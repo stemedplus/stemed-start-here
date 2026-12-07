@@ -42,6 +42,11 @@
       "logo": "../../stemedplus-commons-logo-white.png",
       "url": "https://stemedplus.github.io/stemed-start-here/sites/menus/",
       "share": false
+    },
+    {
+      "file": "site/doors/index.html",
+      "logo": "../stemedplus-commons-logo-white.png",
+      "url": "https://stemedplus.github.io/stemed-start-here/doors/"
     }
   ]
 }
