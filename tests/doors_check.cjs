@@ -23,6 +23,8 @@ assert.strictEqual(D.linkFor(fund, 'grad', ''), 'https://stemedplus.github.io/st
 assert.strictEqual(D.linkFor(fund, '', 'physics', 'Physics'), 'https://stemedplus.github.io/stemed-funding/#kind=Research&discipline=Physics');
 const jobs = { href: 'https://stemedplus.github.io/stemed-jobs/', kind: 'jobs' };
 assert.strictEqual(D.linkFor(jobs, 'grad', 'chemistry', 'Chemistry'), jobs.href + '#aud=postdocs&disc=Chemistry');
+const tl = { href: 'https://stemedplus.github.io/stemed-digital-tools/', kind: 'tools' };
+assert.strictEqual(D.linkFor(tl, 'k12', 'physics', 'Physics'), tl.href + '#level=K-12&discipline=Physics');
 const c = D.countsFrom({ items: [{ s: 'library', p: ['formal_education'] }, { s: 'library', p: [] }, { s: 'jobs' }] });
 assert.strictEqual(c.libteach, 1); assert.strictEqual(c.jobs, 1);
 console.log('doors ok');

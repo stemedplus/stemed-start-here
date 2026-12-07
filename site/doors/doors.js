@@ -27,10 +27,10 @@
 
   /* Who you are: each choice sets the filter a board understands (its own address words). */
   var ROLES = [
-    { id: 'k12', label: 'K-12 teacher', pd: 'K-12 teachers', funding: 'K-12 and teachers', awards: 'level=K-12', topic: 'formal_education' },
-    { id: 'faculty', label: 'College faculty', pd: 'Faculty and instructors', funding: 'Teaching and curriculum', awards: 'recognizes=Teaching', jobs: 'teaching', topic: 'formal_education' },
-    { id: 'informal', label: 'Informal educator', pd: 'Informal educators', funding: 'Outreach and informal learning', awards: 'level=Informal and public', topic: 'informal_education' },
-    { id: 'grad', label: 'Grad student or postdoc', pd: 'Graduate students and postdocs', funding: 'Students and training', jobs: 'postdocs' },
+    { id: 'k12', label: 'K-12 teacher', level: 'K-12', pd: 'K-12 teachers', funding: 'K-12 and teachers', awards: 'level=K-12', topic: 'formal_education' },
+    { id: 'faculty', label: 'College faculty', level: 'Undergraduate', pd: 'Faculty and instructors', funding: 'Teaching and curriculum', awards: 'recognizes=Teaching', jobs: 'teaching', topic: 'formal_education' },
+    { id: 'informal', label: 'Informal educator', level: 'Informal and public', pd: 'Informal educators', funding: 'Outreach and informal learning', awards: 'level=Informal and public', topic: 'informal_education' },
+    { id: 'grad', label: 'Grad student or postdoc', level: 'Graduate', pd: 'Graduate students and postdocs', funding: 'Students and training', jobs: 'postdocs' },
     { id: 'researcher', label: 'Researcher', funding: 'Research', topic: 'assessment_evaluation_research' }
   ];
 
@@ -44,7 +44,7 @@
       blurb: 'Find something to try in class, learn alongside other teachers, then share what works so the next teacher finds it.',
       stats: [['pd', 'PD programs'], ['libteach', 'teaching resources'], ['awardsteach', 'teaching awards']],
       steps: [
-        { verb: 'Find', title: 'Something to try in class', links: [L('Teaching resources in the Library', ATLAS + '#p=formal_education&s=library', 'atlas', { topic: 'formal_education', src: 'library' }), L('New teaching articles', ATLAS + '#p=formal_education&s=articles', 'atlas', { topic: 'formal_education', src: 'articles' })], why: 'Activities, lessons, and articles about teaching, not the whole Library.' },
+        { verb: 'Find', title: 'Something to try in class', links: [L('Teaching resources in the Library', ATLAS + '#p=formal_education&s=library', 'atlas', { topic: 'formal_education', src: 'library' }), L('New teaching articles', ATLAS + '#p=formal_education&s=articles', 'atlas', { topic: 'formal_education', src: 'articles' }), L('Free digital tools', GH + 'stemed-digital-tools/', 'tools')], why: 'Lessons and articles about teaching, plus free simulations and virtual labs from trusted makers.' },
         { verb: 'Learn', title: 'Alongside other teachers', links: [L('Professional development', GH + 'stemed-professional-development/', 'pd'), L('Deadlines', GH + 'stemed-deadlines/')], why: 'Check the date, then apply on the program’s own site.' },
         { verb: 'Meet', title: 'People who teach what you teach', links: [L('People to Meet', GH + 'stemed-collaborators/'), L('Lists to Join', GH + 'stemed-lists/')], why: 'Email someone from their card, or join a teaching list.' },
         { verb: 'Share', title: 'What works in your class', account: true, links: [L('Join STEMEd+', ORG + 'join-stemed/'), L('Add a Work Helper', GH + 'stemed-start-here/add-a-work/')], why: 'Your lesson gets a DOI and a citation for your evaluation file.' },
@@ -123,7 +123,7 @@
 
   /* The address a link opens, given who you are (role), your field (a discipline id) and that field's label.
      Boards take the label (their own words); a value a board doesn't have just leaves that filter empty. */
-  var FIELD_KEY = { pd: 'discipline', funding: 'discipline', awards: 'discipline', jobs: 'disc' };
+  var FIELD_KEY = { pd: 'discipline', funding: 'discipline', awards: 'discipline', jobs: 'disc', tools: 'discipline' };
   function linkFor(link, role, field, fieldLabel) {
     var r = ROLES.filter(function (x) { return x.id === role; })[0];
     var href = link.href;
@@ -143,6 +143,7 @@
       if (link.kind === 'funding' && r.funding) set('kind', r.funding);
       if (link.kind === 'awards' && r.awards) { var kv = r.awards.split('='); set(kv[0], kv[1]); }
       if (link.kind === 'jobs' && r.jobs) set('aud', r.jobs);
+      if (link.kind === 'tools' && r.level) set('level', r.level);
     }
     if (fieldLabel) set(FIELD_KEY[link.kind], fieldLabel);
     return base + (hash.length ? '#' + hash.join('&') : '');
