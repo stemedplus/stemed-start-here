@@ -1,11 +1,14 @@
-/* ---------- Home page doors (the "Pick a door" section) ----------
+/* ---------- Home page doors (the "Pick a door" hallway) ----------
    The doors' look is in the Custom HTML block; these rules add what inline styles cannot:
-   the swing on hover, a still door for people who ask for reduced motion, and the keyboard outline. */
-#sp-doors .sp-leaf { transition: transform .4s ease; transform-origin: left center; }
+   the four-across row (two across on narrow screens), the swing on hover, a still door for
+   people who ask for reduced motion, and the keyboard outline. */
+#sp-doors .sp-hall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 40px; align-items: end; }
+@media (max-width: 960px) { #sp-doors .sp-hall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#sp-doors .sp-leaf { transition: transform .35s ease; transform-origin: left center; }
 #sp-doors .sp-door:hover .sp-leaf,
-#sp-doors .sp-door:focus-visible .sp-leaf { transform: perspective(900px) rotateY(-26deg); }
-#sp-doors .sp-door:focus-visible { outline: 3px solid #014704; outline-offset: 6px; border-radius: 8px; }
-#sp-doors p a:hover { text-decoration-color: currentColor; }
+#sp-doors .sp-door:focus-visible .sp-leaf { transform: perspective(700px) rotateY(-24deg); }
+#sp-doors .sp-door:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; border-radius: 6px; box-shadow: 0 0 0 6px #014704; }
+#sp-doors a:not(.sp-door):focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   #sp-doors .sp-leaf { transition: none; }
   #sp-doors .sp-door:hover .sp-leaf, #sp-doors .sp-door:focus-visible .sp-leaf { transform: none; }
