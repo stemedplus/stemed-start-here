@@ -181,13 +181,38 @@
 
   function num(key) { return Number(state.counts[key] || 0).toLocaleString('en-US'); }
 
+  /* The strip: the home page's doors, exactly (same lintels, windows, signs, knobs, and stoops), without the
+     number plaques, since each section below shows its own numbers. The door you came through stands open. */
+  var GROUPS = [['Teaching & Research', 'green', ['teach', 'study']], ['People & Careers', 'rust', ['people', 'career']]];
+  var DIAMOND = '<span aria-hidden="true" style="flex:none;width:9px;height:9px;background:#0f1a0f;transform:rotate(45deg);border-radius:0 50% 0 50%"></span>';
+  function homeDoor(d) {
+    var f = FAM[d.fam], c = f.c, open = d.id === state.door;
+    return '<div style="display:flex;flex-direction:column;align-items:center">' +
+      '<a class="sp-door' + (open ? ' is-open' : '') + '" href="?door=' + d.id + '" data-door="' + d.id + '"' + (open ? ' aria-current="page"' : '') + ' aria-label="I want to ' + esc(d.label.toLowerCase()) + '" style="display:flex;width:100%;max-width:214px;text-decoration:none">' +
+      '<span aria-hidden="true" style="width:100%;height:316px;box-sizing:border-box;padding:10px 10px 0;background:#ffffff;border:1px solid ' + f.mid + ';border-bottom:none;border-radius:107px 107px 0 0;display:flex">' +
+      '<span style="flex:1;display:flex;background:#fff3dc;border-radius:97px 97px 0 0">' +
+      '<span class="sp-leaf" style="position:relative;flex:1;display:flex;flex-direction:column;gap:14px;padding:40px 20px 18px;box-sizing:border-box;background:#f3ecdc;border:4px solid ' + c + ';border-bottom:none;border-radius:97px 97px 0 0">' +
+      '<span style="align-self:center;width:72%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 10px;background:#ffffff;border:4px solid ' + c + ';border-radius:60px 60px 6px 6px">' +
+      '<span style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:' + f.tint + ';color:' + c + '">' + svg(d.id, 22) + '</span>' +
+      '<span style="font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#4a3f2e;white-space:nowrap">I want to</span></span>' +
+      '<span style="flex:1;display:flex;align-items:center;justify-content:center;padding:10px 6px;background:#ffffff;border:4px solid ' + c + ';border-radius:4px;font-size:18px;font-weight:800;line-height:1.2;color:#0f1a0f;text-align:center">' + esc(d.label) + '</span>' +
+      '<span style="position:absolute;right:4px;top:58%;width:13px;height:13px;border-radius:50%;background:' + c + '"></span>' +
+      '</span></span></span></a>' +
+      '<span aria-hidden="true" style="width:100%;max-width:228px;height:9px;background:#b9a47c;border-radius:2px"></span>' +
+      '<span class="sp-here" style="margin:10px 0 24px;font-size:14px;font-weight:800;color:' + c + ';visibility:' + (open ? 'visible' : 'hidden') + '">You are here</span>' +
+      '</div>';
+  }
   function strip() {
-    return DOORS.map(function (d) {
-      var f = FAM[d.fam], open = d.id === state.door;
-      return '<a class="mini' + (open ? ' is-open' : '') + '" href="?door=' + d.id + '" data-door="' + d.id + '"' + (open ? ' aria-current="page"' : '') + ' style="--c:' + f.c + ';--tint:' + f.tint + '">' +
-        '<span class="mini-casing" aria-hidden="true"><span class="mini-opening"><span class="mini-leaf">' +
-        '<span class="mini-win">' + svg(d.id, 16) + '</span><span class="mini-knob"></span></span></span></span>' +
-        '<span class="mini-step" aria-hidden="true"></span><span class="mini-label">' + esc(d.label) + '</span></a>';
+    return GROUPS.map(function (g) {
+      var f = FAM[g[1]];
+      var doors = g[2].map(function (id) { return DOORS.filter(function (d) { return d.id === id; })[0]; });
+      return '<section aria-label="' + esc(g[0].replace('&', 'and')) + '" style="display:flex;flex-direction:column;padding:0 40px;background:#ffffff">' +
+        '<span aria-hidden="true" style="display:block;height:18px;margin:0 -48px;background:' + f.c + ';border-radius:3px"></span>' +
+        '<span aria-hidden="true" style="display:block;height:6px;margin:0 -43px;background:' + f.dark + '"></span>' +
+        '<p class="sp-name" style="margin:0 -40px 30px;padding:16px 20px 15px;background:#ffffff;border-bottom:3px solid ' + f.dark + ';display:flex;align-items:center;justify-content:center;gap:18px;font-family:Georgia,\'Times New Roman\',serif;font-size:24px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#0f1a0f;line-height:1.2;text-align:center">' + DIAMOND + '<span>' + esc(g[0]) + '</span>' + DIAMOND + '</p>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:30px">' + doors.map(homeDoor).join('') + '</div>' +
+        '<span aria-hidden="true" style="display:block;height:10px;margin:auto -40px 0;background:' + f.dark + ';border-radius:3px 3px 0 0"></span>' +
+        '</section>';
     }).join('');
   }
 
@@ -247,11 +272,11 @@
     if (root.history && root.history.replaceState) root.history.replaceState(null, '', '?door=' + door);
     render();
     if (focus) { var h = doc.getElementById('h-' + door); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
-    var s = doc.getElementById('strip'); if (s && s.scrollIntoView) s.scrollIntoView({ block: 'start' });
+    var s = doc.getElementById(door); if (s && s.scrollIntoView) s.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
   doc.addEventListener('click', function (e) {
-    var m = e.target.closest && e.target.closest('a.mini');
+    var m = e.target.closest && e.target.closest('a.sp-door');
     if (m) { e.preventDefault(); go(m.getAttribute('data-door'), true); return; }
     var b = e.target.closest && e.target.closest('button.role');
     if (b) { var id = b.getAttribute('data-role'); state.role = state.role === id ? '' : id; roleButtons(); render(); return; }
