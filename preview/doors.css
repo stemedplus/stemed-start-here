@@ -1,0 +1,12 @@
+/* ---------- Home page doors (the "Pick a door" section) ----------
+   The doors' look is in the Custom HTML block; these rules add what inline styles cannot:
+   the swing on hover, a still door for people who ask for reduced motion, and the keyboard outline. */
+#sp-doors .sp-leaf { transition: transform .4s ease; transform-origin: left center; }
+#sp-doors .sp-door:hover .sp-leaf,
+#sp-doors .sp-door:focus-visible .sp-leaf { transform: perspective(900px) rotateY(-26deg); }
+#sp-doors .sp-door:focus-visible { outline: 3px solid #014704; outline-offset: 6px; border-radius: 8px; }
+#sp-doors p a:hover { text-decoration-color: currentColor; }
+@media (prefers-reduced-motion: reduce) {
+  #sp-doors .sp-leaf { transition: none; }
+  #sp-doors .sp-door:hover .sp-leaf, #sp-doors .sp-door:focus-visible .sp-leaf { transform: none; }
+}
