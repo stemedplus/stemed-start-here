@@ -11,11 +11,16 @@ a{color:var(--g)}
 .top h1{margin:0;font-size:clamp(28px,4vw,38px);line-height:1.15;color:var(--ink)}
 .top p{margin:6px 0 0;font-size:17px}
 /* the strip of doors: the home page's doors, exactly */
-#strip{max-width:1200px;margin:22px auto 0;padding:0 24px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:28px;align-items:stretch}
-#strip .sp-leaf{transition:transform .4s ease;transform-origin:left center}
-#strip .sp-door:hover .sp-leaf,#strip .sp-door:focus-visible .sp-leaf,#strip .sp-door.is-open .sp-leaf{transform:perspective(900px) rotateY(-26deg)}
-#strip .sp-door:focus-visible{outline:3px solid var(--g);outline-offset:6px;border-radius:8px}
-@media (max-width:520px){#strip .sp-name{font-size:18px!important;letter-spacing:.1em!important}}
+#strip{position:relative;margin:22px 0 0;background:#e8f1e8;padding-top:28px}
+#strip .hall-floor{position:absolute;left:0;right:0;bottom:34px;height:120px;background:#d7ead7;border-top:6px solid #c3dcc3}
+#strip .hall-base{position:relative;height:34px;background:#0b3d10;border-top:4px solid #062a0a}
+#strip .sp-hall{position:relative;max-width:1060px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 40px;align-items:end}
+@media (max-width:960px){#strip .sp-hall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#strip .sp-door{text-decoration:none;display:flex;flex-direction:column;align-items:center}
+#strip .sp-here{min-height:20px;margin:6px 0 2px;font-size:14px;font-weight:800;color:#0f1a0f}
+#strip .sp-leaf{transition:transform .35s ease;transform-origin:left center}
+#strip .sp-door:hover .sp-leaf,#strip .sp-door:focus-visible .sp-leaf,#strip .sp-door.is-open .sp-leaf{transform:perspective(700px) rotateY(-24deg)}
+#strip .sp-door:focus-visible{outline:3px solid var(--g);outline-offset:4px;border-radius:6px}
 /* narrow your path */
 .narrow{max-width:1100px;margin:26px auto 0;padding:0 20px}
 .narrow-in{border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
@@ -86,5 +91,5 @@ select{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border-radiu
 <p class="asof">Numbers update daily from the STEMEd+ boards. As of <span id="asof">Dec 6, 2026</span>.</p>
 </main>
 <footer class="sp-footer"><div class="sp-fin"><p><strong>This site is part of <a href="https://stemedplus.org/">STEMEd+ Commons</a>, a Commons within <a href="https://hcommons.org/">Knowledge Commons</a>. STEMEd+ Commons brings together teachers, researchers, and learning professionals from every field to share work, find each other, and build what comes next. As an open access platform, STEMEd+ Commons helps ensure STEM+ teaching and STEM+ education research are accessible for all people, in all communities. This material is based upon work supported by the National Science Foundation under grants </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2226271">OAC-2226271</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2321946">DRL-2321946</a><strong>, </strong><a href="https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2531819">OAC-2531819</a> and by Michigan State University through the <a href="https://research.msu.edu/find-funding/msu-funding-opportunities/jenison-support">Jenison Fund</a>.</p></div><script data-goatcounter="https://stemedplus.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></footer>
-<script src="doors.js?v=2026-12-07b"></script>
+<script src="doors.js?v=2026-12-07c"></script>
 </body></html>
