@@ -188,19 +188,21 @@
   /* The strip: the home page's hallway, the same four doors. The door you came through stands open. */
   function hallDoor(d) {
     var c = FAM[d.fam].c, open = d.id === state.door;
+    var TAN = '#b9a47c', EDGE = '#9c875f', PANE = 'background:#fbf8f1;box-shadow:inset 0 0 0 3px rgba(0,0,0,0.18);';
     return '<a class="sp-door' + (open ? ' is-open' : '') + '" href="?door=' + d.id + '" data-door="' + d.id + '"' + (open ? ' aria-current="page"' : '') + ' aria-label="I want to ' + esc(d.label.toLowerCase()) + '">' +
-      '<span aria-hidden="true" style="width:100%;max-width:212px;height:16px;background:#ffffff;border:1px solid #b9cbb9;border-bottom:none;border-radius:3px 3px 0 0"></span>' +
-      '<span style="width:calc(100% - 8px);max-width:204px;height:310px;box-sizing:border-box;padding:9px 9px 0;background:#ffffff;border:1px solid #b9cbb9;border-bottom:none;display:flex">' +
+      '<span aria-hidden="true" style="width:100%;max-width:212px;height:16px;background:' + TAN + ';border:1px solid ' + EDGE + ';border-bottom:none;border-radius:3px 3px 0 0"></span>' +
+      '<span style="width:calc(100% - 8px);max-width:204px;height:310px;box-sizing:border-box;padding:9px 9px 0;background:' + TAN + ';border:1px solid ' + EDGE + ';border-bottom:none;display:flex">' +
       '<span style="flex:1;background:#3b2f22;display:flex">' +
-      '<span class="sp-leaf" style="position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:14px 12px 16px;background:' + c + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,0.3)">' +
-      '<span style="background:#fbf8f1;border-radius:4px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 1px 0 rgba(0,0,0,0.25)">' +
-      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[d.id] + '"></path></svg>' +
-      '<span style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#4a3f2e">I want to</span>' +
-      '<span style="font-size:17px;font-weight:800;line-height:1.15;color:#0f1a0f;text-align:center">' + esc(d.label) + '</span></span>' +
+      '<span class="sp-leaf" style="position:relative;flex:1;display:flex;flex-direction:column;gap:12px;padding:14px 21px 16px 12px;background:' + c + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,0.3)">' +
+      '<span style="border-radius:4px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;' + PANE + '">' +
+      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[d.id] + '"></path></svg>' +
+      '<span style="font-size:13px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#4a3f2e">I want to</span></span>' +
+      '<span style="min-height:104px;display:flex;align-items:center;justify-content:center;padding:10px 8px;border-radius:3px;' + PANE + '">' +
+      '<span style="font-size:20px;font-weight:800;line-height:1.2;color:#0f1a0f;text-align:center">' + esc(d.label) + '</span></span>' +
       '<span aria-hidden="true" style="flex:1;border:3px solid rgba(0,0,0,0.22);border-radius:3px;box-shadow:inset 0 0 0 3px rgba(255,255,255,0.12)"></span>' +
-      '<span aria-hidden="true" style="position:absolute;right:12px;top:56%;width:12px;height:12px;border-radius:50%;background:#d4ad4a;box-shadow:0 1px 2px rgba(0,0,0,0.35)"></span>' +
+      '<span aria-hidden="true" style="position:absolute;right:5px;top:58%;width:12px;height:12px;border-radius:50%;background:#d4ad4a;box-shadow:0 1px 2px rgba(0,0,0,0.35)"></span>' +
       '</span></span></span>' +
-      '<span aria-hidden="true" style="width:100%;max-width:232px;height:9px;background:#b9a47c;border-radius:2px"></span>' +
+      '<span aria-hidden="true" style="width:100%;max-width:232px;height:9px;background:' + TAN + ';border-radius:2px"></span>' +
       '<span class="sp-here">' + (open ? 'You are here' : '') + '</span></a>';
   }
   function strip() {
