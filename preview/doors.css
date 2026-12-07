@@ -7,7 +7,7 @@
 #sp-doors .sp-leaf { transition: transform .35s ease; transform-origin: left center; }
 #sp-doors .sp-door:hover .sp-leaf,
 #sp-doors .sp-door:focus-visible .sp-leaf { transform: perspective(700px) rotateY(-24deg); }
-#sp-doors .sp-door:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; border-radius: 6px; box-shadow: 0 0 0 6px #014704; }
+#sp-doors .sp-door:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; border-radius: 6px; box-shadow: 0 0 0 6px #1e2f4d; }
 #sp-doors a:not(.sp-door):focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   #sp-doors .sp-leaf { transition: none; }
