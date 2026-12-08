@@ -35,7 +35,7 @@
       about: "People ask to join, and a moderator approves them. Only members can read posts. The group is still listed.",
       join: "To join, click Request Membership, and a moderator will approve you."},
     hidden: {label: "Hidden", invite: "Organizers and moderators",
-      about: "By invitation only. The group isn't listed anywhere, including the STEMEd+ Groups board.",
+      about: "By invitation only. The group isn't listed anywhere, including the STEMEd+ Lists board.",
       join: "Membership is by invitation."}
   };
 
@@ -91,7 +91,7 @@
     var welcomeTitle = "Welcome to " + name + "!";
     var welcome = ["Welcome, everyone! " + kind.welcome,
       "Please reply to introduce yourself: your name, where you work, and what you hope to get from this group.",
-      "This is an email list: every post comes to your inbox, and you can reply straight from the email. To change how often you get posts, open the group's Email Options.",
+      "This is an email list: every post comes to your inbox. To reply straight from the email, keep the group's Email Options on All Email; replying by email works only with All Email. If you switch to a digest, reply on the group's page instead.",
       "When you post, start the subject with a tag so people can sort their mail: [Job], [CFP], [Funding], [Event], [Question], or [Resource].",
       "A few ways to start:\n" + kind.starters.map(function (s) { return "- " + s; }).join("\n")];
     if (lead) welcome.push("Thanks for being here,\n" + lead);

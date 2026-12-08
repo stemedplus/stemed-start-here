@@ -90,7 +90,7 @@
       stats: [['members', 'members'], ['sites', 'member sites']],
       steps: [
         { verb: 'Find', title: 'People by topic and skill', links: [L('People to Meet', GH + 'stemed-collaborators/'), L('Funded projects', GH + 'stemed-funded-projects/')], why: 'Search by interest, see who offers what you need, or see who is funded to work on it.' },
-        { verb: 'Join', title: 'A conversation', links: [L('Lists to Join', GH + 'stemed-lists/'), L('Groups', ORG + 'stemed-groups/')], why: 'Topic and project lists you can reply to from your inbox.' },
+        { verb: 'Join', title: 'A conversation', links: [L('Lists to Join', GH + 'stemed-lists/'), L('Groups', ORG + 'stemed-groups/')], why: 'Topic and project lists (Knowledge Commons groups) you can reply to from your inbox when your Email Options are set to All Email.' },
         { verb: 'Explore', title: 'Labs, projects, and networks', links: [L('Sites to Explore', GH + 'stemed-start-here/sites/')], why: 'See what groups already work on before you reach out.' },
         { verb: 'Be found', title: 'So others can reach you', account: true, links: [L('Profile Helper', GH + 'stemed-start-here/profile-helper/')], why: 'Add interests, Offer: and Need:, and your email.' },
         { verb: 'Stay', title: 'In the loop', account: true, links: [L('Join STEMEd+ Members', MEMBERS_GROUP)], why: 'The monthly Roundup, and any important news.' }
