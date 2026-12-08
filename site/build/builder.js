@@ -940,7 +940,12 @@
     teaching: {title: "Teaching", blurb: "Courses, teaching materials, and ways we support learners.",
       make(ctx, page) { return cardsPage(ctx, page, "[Course or material]", "[Who it is for and what learners do. One or two sentences.]", "Syllabus or materials"); }},
     resources: {title: "Resources", blurb: "Tools, guides, data, and materials others can use.",
-      make(ctx, page) { return cardsPage(ctx, page, "[Resource name]", "[What it is and how someone could use it.]", "Open the resource"); }},
+      make(ctx, page) {
+        return join([
+          cardsPage(ctx, page, "[Resource name]", "[What it is and how someone could use it.]", "Open the resource"),
+          wideSection([body(ctx, 'Made a free simulation, lab, or data tool? <a href="https://stemedplus.github.io/stemed-digital-tools/#add">Suggest it for STEMEd+ Digital Tools</a>. Deposit guides and materials in the <a href="https://stemedplus.github.io/stemed-start-here/add-a-work/">STEMEd+ Library</a> to give them a lasting DOI.')], {layout: {type: "constrained", contentSize: "820px"}}),
+        ]);
+      }},
     events: {title: "Events", blurb: "Talks, workshops, and gatherings, and how to join them.", count: 3,
       make(ctx, page) {
         const n = Math.max(1, Math.min(20, parseInt(page.count, 10) || 3));
@@ -959,6 +964,7 @@
           lead(ctx, page),
           wideSection([h2("Upcoming"), group({style: {spacing: {blockGap: S(20)}}, layout: {type: "default"}}, rows)], {layout: {type: "constrained", contentSize: "820px"}}),
           wideSection([h2("Past events"), body(ctx, "[Links to recordings, slides, or notes. Recordings and slides can go in the STEMEd+ Library.]")], {layout: {type: "constrained", contentSize: "820px"}}),
+          ctaBand(ctx, "Share your talks with STEMEd+", "List your seminars, webinars, and graduate defenses on STEMEd+ Talks & Seminars, where people across STEMEd+ find them and add them to their calendars. Recordings can go in the STEMEd+ Library with a DOI.", {text: "Share a talk", url: "https://github.com/stemedplus/stemed-talks/issues/new?template=share_talk.yml"}),
         ]);
       }},
     "join-us": {title: "Join Us", blurb: "Openings for students, postdocs, and collaborators, and how to get involved.",
@@ -967,6 +973,7 @@
         return join([
           lead(ctx, page),
           wideSection([grid3(roles.map(([t, d], i) => tintCard(ctx, [image(ph(ctx, ["tiles", "cells", "network"][i]), "", {aspectRatio: "16/10", style: {border: {radius: ctx.radius.image}}}), h3(t, ctx.c.deep), body(ctx, d)])))]),
+          wideSection([body(ctx, 'Have an opening? <a href="https://stemedplus.github.io/stemed-jobs/#add">Post it on STEMEd+ Jobs</a>, and <a href="https://stemedplus.github.io/stem-ed-research-programs/#add">add your graduate program</a>, so people across STEMEd+ can find them.')], {layout: {type: "constrained", contentSize: "820px"}}),
           ctaBand(ctx, "Interested?", "[What to send: a short note about your interests, a CV, or a question.]", {text: "Get in touch", url: contactUrl(ctx)}),
         ]);
       }},
