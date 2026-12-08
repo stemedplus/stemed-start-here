@@ -44,6 +44,8 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-vi
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .swatches button{width:36px;height:36px;border-radius:999px;border:2px solid #fff;box-shadow:0 0 0 1px #b8ccb8;cursor:pointer}
 .note{font-size:14.5px;margin:6px 0}
+.heads-up{margin:14px 0;padding:12px 16px;border:1px solid #e8d9a0;border-radius:10px;background:#fff7dc;color:#33301f}
+.heads-up p{margin:4px 0}
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:12px}
 @media(min-width:640px){.picks{grid-template-columns:1fr 1fr}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -202,6 +204,12 @@ It opens in a new tab and takes about 30 seconds to start. Nothing you do there 
 <h2 id="paste-h">3. Put it on your site</h2>
 <p>Each step below has a <b>Copy</b> button. The code already has your name, words, and color in it.
 If you change the form later, copy again: the code updates as you type.</p>
+<div class="heads-up" role="note">
+<p><b>You may see "Attempt Recovery."</b> After you paste, a block may show a message such as
+<i>"This block contains unexpected or invalid content"</i> with an <b>Attempt Recovery</b> button.
+It usually appears when a block's saved markup doesn't match what WordPress expects, not because anything is broken.</p>
+<p><b>Click Attempt Recovery. It usually works.</b> If it doesn't, delete that block, copy that step's code again, and paste it in its place.</p>
+</div>
 
 <h3 id="s-create"><span class="n">A</span> Create your site</h3>
 <ol><li>Sign in to STEMEd+ Commons, then go to <a href="https://stemedplus.org/sites/create/">Create a Site</a>.</li>
