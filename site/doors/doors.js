@@ -71,10 +71,10 @@
       stats: [['articles', 'new articles'], ['fundres', 'funding calls'], ['conf', 'conferences']],
       steps: [
         { verb: 'Read', title: 'What’s new in your area', links: [L('New research in the Digest', GH + 'STEMEd-Digest/'), L('Research on the Atlas', ATLAS + '#p=assessment_evaluation_research', 'atlas', { topic: 'assessment_evaluation_research' })], why: 'New articles every week, mapped by field and topic.' },
-        { verb: 'Fund', title: 'Your next study', links: [L('Research funding', GH + 'stemed-funding/#kind=Research', 'funding'), L('Deadlines', GH + 'stemed-deadlines/')], why: 'Open calls with their deadlines, in one place.' },
+        { verb: 'Fund', title: 'Your next study', links: [L('Research funding', GH + 'stemed-funding/#kind=Research', 'funding'), L('Funded projects', GH + 'stemed-funded-projects/'), L('Deadlines', GH + 'stemed-deadlines/')], why: 'Open calls with their deadlines, and the projects agencies have already funded.' },
         { verb: 'Present', title: 'And publish', links: [L('Education conferences', GH + 'stemed-conferences/#kind=education'), L('Where to Publish', GH + 'STEMEd-Digest/publish.html')], why: 'Meetings, proposal deadlines, and journals that take education research.' },
         { verb: 'Share', title: 'Papers, instruments, and data', account: true, links: [L('Add a Work Helper', GH + 'stemed-start-here/add-a-work/'), L('STEMEd+ Data', DATA)], why: 'DOIs and versions, so others can find, cite, and reuse your work.' },
-        { verb: 'Partner', title: 'When your proposal needs a home', links: [L('Partner with STEMEd+', ORG + 'collaborate/')], why: 'A site, a repository, and data plan wording that outlive the grant.' }
+        { verb: 'Partner', title: 'When your proposal needs a home', account: true, links: [L('Partner with STEMEd+', ORG + 'collaborate/')], why: 'A site, a repository, and data plan wording that outlive the grant.' }
       ],
       story: { who: 'Dr. Rivera, a physics education researcher', lines: ['Saw a federal deadline in the monthly Roundup.', 'Read the call on Funding, then on the funder’s site.', 'Needed a data plan and a broader-impacts story, so she opened Partner with Us.', 'Got a facilities paragraph, a letter of collaboration, and data plan wording.', 'Once funded, her project got its site, lists, and a collection as its repository.'] },
       beyond: [
@@ -90,7 +90,7 @@
       blurb: 'Find collaborators by what they work on and what they offer, join the conversations, and make yourself easy to find.',
       stats: [['members', 'members'], ['sites', 'member sites']],
       steps: [
-        { verb: 'Find', title: 'People by topic and skill', links: [L('People to Meet', GH + 'stemed-collaborators/')], why: 'Search by interest, or see who offers what you need.' },
+        { verb: 'Find', title: 'People by topic and skill', links: [L('People to Meet', GH + 'stemed-collaborators/'), L('Funded projects', GH + 'stemed-funded-projects/')], why: 'Search by interest, see who offers what you need, or see who is funded to work on it.' },
         { verb: 'Join', title: 'A conversation', links: [L('Lists to Join', GH + 'stemed-lists/'), L('Groups', ORG + 'stemed-groups/')], why: 'Topic and project lists you can reply to from your inbox.' },
         { verb: 'Explore', title: 'Labs, projects, and networks', links: [L('Sites to Explore', GH + 'stemed-start-here/sites/')], why: 'See what groups already work on before you reach out.' },
         { verb: 'Be found', title: 'So others can reach you', account: true, links: [L('Profile Helper', GH + 'stemed-start-here/profile-helper/')], why: 'Add interests, Offer: and Need:, and your email.' },
@@ -111,8 +111,8 @@
         { verb: 'Find', title: 'Your next position', links: [L('Jobs', GH + 'stemed-jobs/', 'jobs')], why: 'Faculty, postdoc, graduate, and staff roles.' },
         { verb: 'Train', title: 'Build your skills', links: [L('Graduate programs', GH + 'stem-ed-research-programs/'), L('Professional development', GH + 'stemed-professional-development/', 'pd')], why: 'Where to study, and programs for every career stage.' },
         { verb: 'Fund', title: 'And get recognized', links: [L('Fellowships and training funds', GH + 'stemed-funding/#kind=Students%20and%20training', 'funding'), L('Awards', GH + 'stemed-awards/', 'awards')], why: 'Fellowships, travel funds, and awards with their dates.' },
-        { verb: 'Show', title: 'Your work', account: true, links: [L('Profile Helper', GH + 'stemed-start-here/profile-helper/'), L('Add a Work Helper', GH + 'stemed-start-here/add-a-work/')], why: 'A profile search committees can find, with your posters and papers.' },
-        { verb: 'Present', title: 'Where people will see it', links: [L('Conferences', GH + 'stemed-conferences/')], why: 'Meetings and their proposal deadlines.' }
+        { verb: 'Present', title: 'Where people will see it', links: [L('Conferences', GH + 'stemed-conferences/')], why: 'Meetings and their proposal deadlines.' },
+        { verb: 'Show', title: 'Your work', account: true, links: [L('Profile Helper', GH + 'stemed-start-here/profile-helper/'), L('Add a Work Helper', GH + 'stemed-start-here/add-a-work/')], why: 'A profile search committees can find, with your posters and papers.' }
       ],
       story: { who: 'Dev, on the job market', lines: ['Found the Jobs board through a link a friend posted.', 'Checked Funding for dissertation fellowships and Where to Publish for a first journal.', 'Added his posters and a preprint to the Library, so they show on his profile.', 'Made his card findable by topic on People to Meet.', 'Applied, with DOIs he could cite on his CV.'] },
       beyond: [
@@ -121,6 +121,15 @@
       more: [L('Post a job', GH + 'stemed-jobs/#add'), L('Where to Publish', GH + 'STEMEd-Digest/publish.html'), L('Deadlines', GH + 'stemed-deadlines/')]
     }
   ];
+
+  /* Where each number on a door links. */
+  var STAT_URL = {
+    pd: GH + 'stemed-professional-development/', libteach: ATLAS + '#p=formal_education&s=library',
+    awardsteach: GH + 'stemed-awards/#recognizes=Teaching', articles: ATLAS + '#p=assessment_evaluation_research&s=articles',
+    fundres: GH + 'stemed-funding/#kind=Research', conf: GH + 'stemed-conferences/',
+    members: 'https://stemedplus.profile.hcommons.org/members/', sites: GH + 'stemed-start-here/sites/',
+    jobs: GH + 'stemed-jobs/', grad: GH + 'stem-ed-research-programs/', awards: GH + 'stemed-awards/'
+  };
 
   var FALLBACK = { pd: 43, libteach: 58, awardsteach: 32, articles: 484, fundres: 61, conf: 43, members: 1114, sites: 8, jobs: 213, grad: 136, awards: 43 };
 
@@ -170,7 +179,7 @@
     return [DOORS[ids.indexOf(first)]].concat(DOORS.filter(function (d) { return d.id !== first; }));
   }
 
-  var api = { DOORS: DOORS, ROLES: ROLES, FAM: FAM, FALLBACK: FALLBACK, linkFor: linkFor, countsFrom: countsFrom, order: order };
+  var api = { DOORS: DOORS, ROLES: ROLES, FAM: FAM, FALLBACK: FALLBACK, STAT_URL: STAT_URL, linkFor: linkFor, countsFrom: countsFrom, order: order };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   /* ---------- the page ---------- */
@@ -213,6 +222,27 @@
     return '<a class="' + (cls || '') + '" href="' + esc(linkFor(l, state.role, state.field, (FIELDS.filter(function (x) { return x.id === state.field; })[0] || {}).label)) + '">' + esc(l.t) + '</a>';
   }
 
+  /* The steps in two groups: what anyone can search, and what needs a free account (solid circles). */
+  function stepHtml(s, n) {
+    return '<li class="step' + (s.account ? ' acct' : '') + '"><span class="num" aria-hidden="true">' + (n + 1) + '</span>' +
+      '<span class="verb">' + esc(s.verb) + '</span>' +
+      '<span class="stitle">' + esc(s.title) + '</span>' +
+      '<span class="links">' + s.links.map(function (l) { return linkHtml(l, 'chip'); }).join('') + '</span>' +
+      '<span class="why">' + esc(s.why) + '</span></li>';
+  }
+  function paths(d) {
+    var numbered = d.steps.map(function (s, n) { return { s: s, n: n }; });
+    function grp(acct, title, note) {
+      var mine = numbered.filter(function (x) { return !!x.s.account === acct; });
+      if (!mine.length) return '';
+      return '<div class="grp' + (acct ? ' acct' : '') + '" style="flex-grow:' + mine.length + '">' +
+        '<h3 class="sub grp-h"><span class="dot" aria-hidden="true"></span>' + title + ' <span class="grp-note">' + note + '</span></h3>' +
+        '<ol class="path" start="' + (mine[0].n + 1) + '" style="--n:' + mine.length + '">' + mine.map(function (x) { return stepHtml(x.s, x.n); }).join('') + '</ol></div>';
+    }
+    return '<div class="paths">' + grp(false, 'Open to search', 'no account needed') +
+      grp(true, 'Register on STEMEd+ Commons', '<a href="' + ORG + 'join-stemed/">free account</a>') + '</div>';
+  }
+
   function section(d, i) {
     var f = FAM[d.fam];
     var fieldLabel = (FIELDS.filter(function (x) { return x.id === state.field; })[0] || {}).label;
@@ -224,15 +254,8 @@
       '<p class="eyebrow">' + esc(d.group) + (i === 0 ? ' · the door you opened' : '') + '</p>' +
       '<h2 id="h-' + d.id + '"><span class="sec-icon">' + svg(d.id, 26) + '</span>I want to ' + esc(d.label.charAt(0).toLowerCase() + d.label.slice(1)) + '</h2>' +
       '<p class="blurb">' + esc(d.blurb) + '</p>' +
-      '<p class="stats">' + d.stats.map(function (s) { return '<span><strong data-sp-count="' + s[0] + '">' + num(s[0]) + '</strong> ' + esc(s[1]) + '</span>'; }).join('') + '</p>' +
-      '<h3 class="sub">Your path through STEMEd+</h3>' +
-      '<ol class="path">' + d.steps.map(function (s, n) {
-        return '<li class="step' + (s.account ? ' acct' : '') + '"><span class="num" aria-hidden="true">' + (n + 1) + '</span>' +
-          '<span class="verb">' + esc(s.verb) + (s.account ? ' <span class="tag">free account</span>' : '') + '</span>' +
-          '<span class="stitle">' + esc(s.title) + '</span>' +
-          '<span class="links">' + s.links.map(function (l) { return linkHtml(l, 'chip'); }).join('') + '</span>' +
-          '<span class="why">' + esc(s.why) + '</span></li>';
-      }).join('') + '</ol>' +
+      '<p class="stats">' + d.stats.map(function (s) { return '<a href="' + esc(STAT_URL[s[0]]) + '"><strong data-sp-count="' + s[0] + '">' + num(s[0]) + '</strong> ' + esc(s[1]) + '</a>'; }).join('') + '</p>' +
+      paths(d) +
       '<div class="pair">' +
       '<div class="story"><h3 class="sub">Someone like you</h3><p class="who">' + esc(d.story.who) + '</p><ol>' + d.story.lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="note">An example from the STEMEd+ user journeys.</p></div>' +
       '<div class="beyond"><h3 class="sub">Trusted resources beyond STEMEd+</h3><ul>' + beyond.map(function (o) {
