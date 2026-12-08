@@ -10,7 +10,6 @@
   var ATLAS = GH + 'stemed-atlas/';
   var ORG = 'https://stemedplus.org/';
   var LIBRARY = 'https://works.hcommons.org/collections/stemedplus/records?q=&l=list&p=1&s=10&sort=newest';
-  var DATA = 'https://works.hcommons.org/collections/stemedplus-data/?q=&l=list&p=1&s=10&sort=newest';
   var MEMBERS_GROUP = ORG + 'stemed-groups/stemed-commons-discussion-group/';
 
   /* Each door's own color (the Rusts palette), used for its door and its section. */
@@ -73,7 +72,7 @@
         { verb: 'Read', title: 'What’s new in your area', links: [L('New research in the Digest', GH + 'STEMEd-Digest/'), L('Research on the Atlas', ATLAS + '#p=assessment_evaluation_research', 'atlas', { topic: 'assessment_evaluation_research' })], why: 'New articles every week, mapped by field and topic.' },
         { verb: 'Fund', title: 'Your next study', links: [L('Research funding', GH + 'stemed-funding/#kind=Research', 'funding'), L('Funded projects', GH + 'stemed-funded-projects/'), L('Deadlines', GH + 'stemed-deadlines/')], why: 'Open calls with their deadlines, and the projects agencies have already funded.' },
         { verb: 'Present', title: 'And publish', links: [L('Education conferences', GH + 'stemed-conferences/#kind=education'), L('Where to Publish', GH + 'STEMEd-Digest/publish.html')], why: 'Meetings, proposal deadlines, and journals that take education research.' },
-        { verb: 'Share', title: 'Papers, instruments, and data', account: true, links: [L('Add a Work Helper', GH + 'stemed-start-here/add-a-work/'), L('STEMEd+ Data', DATA)], why: 'DOIs and versions, so others can find, cite, and reuse your work.' },
+        { verb: 'Share', title: 'Papers, instruments, and data', account: true, links: [L('Add a Work Helper', GH + 'stemed-start-here/add-a-work/')], why: 'DOIs and versions, so others can find, cite, and reuse your work.' },
         { verb: 'Partner', title: 'When your proposal needs a home', account: true, links: [L('Partner with STEMEd+', ORG + 'collaborate/')], why: 'A site, a repository, and data plan wording that outlive the grant.' }
       ],
       story: { who: 'Dr. Rivera, a physics education researcher', lines: ['Saw a federal deadline in the monthly Roundup.', 'Read the call on Funding, then on the funder’s site.', 'Needed a data plan and a broader-impacts story, so she opened Partner with Us.', 'Got a facilities paragraph, a letter of collaboration, and data plan wording.', 'Once funded, her project got its site, lists, and a collection as its repository.'] },
