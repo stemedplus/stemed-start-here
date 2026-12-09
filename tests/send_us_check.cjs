@@ -35,4 +35,6 @@ const opts = S.formOptions();
 assert.strictEqual(new Set(opts).size, opts.length);
 assert.strictEqual(opts[0], "Add my organization to People to Meet");
 assert.ok(opts.includes("STEMEd+ Talks & Seminars: share a talk or a series"));
+assert.ok(opts.includes("STEMEd+ Jobs: post a position or suggest a job board"));
+assert.ok(S.find("conference").note.includes("for-profit"));
 console.log("send us: ok (" + S.TOPICS.length + " topics, " + opts.length + " form topics)");

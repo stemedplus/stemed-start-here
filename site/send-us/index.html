@@ -65,6 +65,7 @@ input:focus,textarea:focus{outline:3px solid var(--g);outline-offset:1px}
   </section>
   <section class="card" id="details" aria-labelledby="s2" hidden><h2 id="s2"><span class="stepno">2</span><span id="d-title">Details</span></h2>
     <p class="intro" id="d-intro" hidden></p>
+    <p class="choose" id="d-note" hidden></p>
     <p class="hint">Fields marked <span class="req">*</span> are required. We'll check what you send before it appears.</p>
     <form id="d-form" novalidate></form>
   </section>
@@ -114,6 +115,7 @@ input:focus,textarea:focus{outline:3px solid var(--g);outline-offset:1px}
     var radio = document.querySelector('input[name=topic][value="' + id + '"]'); if (radio) radio.checked = true;
     document.getElementById("d-title").textContent = t.label;
     var intro = document.getElementById("d-intro"); intro.hidden = !t.intro; intro.textContent = t.intro || "";
+    var note = document.getElementById("d-note"); note.hidden = !t.note; note.textContent = t.note || "";
     var form = document.getElementById("d-form"); form.textContent = "";
     t.fields.forEach(function (f) {
       var q = el("div", {"class": "q"}), lab = el("label", {"for": "f-" + f.key}, f.label + " ");

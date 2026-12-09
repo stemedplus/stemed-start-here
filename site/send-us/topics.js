@@ -40,32 +40,62 @@
     {id: "correct", label: "Correct a listing", group: "Corrections",
       form: "Correct a listing on any board",
       intro: "Spotted something wrong on any board: a wrong date, a closed job, a broken link, a listing in the wrong place?",
+      note: "Deadlines combines the other boards: to correct a deadline, name the board it comes from (Funding, Awards, Conferences, Professional Development, or Jobs).",
       fields: [
         f("board", "Which board", {hint: "Such as Jobs, Funding, Conferences, or Talks & Seminars."}),
         f("listing", "The listing's full name"),
         f("change", "What should change", {long: true}),
-        f("source", "Where you saw the correct information", {hint: OFFICIAL})
+        f("source", "Where you saw the correct information", {hint: "Ideally a link to the official page."})
       ]},
-    {id: "job", label: "Post a job", group: "Add a listing",
-      form: "STEMEd+ Jobs: post a position", board: BOARD + "stemed-jobs/#add",
-      github: GH + "stemed-jobs/issues/new?template=post-a-job.yml",
+    {id: "jobwrong", label: "Report a job in the wrong list, or missing", group: "Corrections",
+      form: "Correct a listing on any board", board: BOARD + "stemed-jobs/",
+      github: GH + "stemed-jobs/issues/new?template=wrong-list.yml",
       fields: [
         f("title", "Job title"),
-        f("employer", "Institution or employer"),
+        f("link", "Link to the job"),
+        f("problem", "What's wrong", {hint: "Wrong discipline, wrong audience, shouldn't appear, or missing."}),
+        f("seen", "Where you saw it", {hint: "Which list or view on the Jobs board."}),
+        f("belongs", "Where it belongs"),
+        f("wording", "The wording in the ad that shows why", {long: true})
+      ]},
+    {id: "job", label: "Post a job", group: "Add a listing",
+      form: "STEMEd+ Jobs: post a position or suggest a job board", board: BOARD + "stemed-jobs/#add",
+      github: GH + "stemed-jobs/issues/new?template=post-a-job.yml",
+      note: "An editor reviews each position before it appears.",
+      fields: [
+        f("title", "Position title"),
+        f("employer", "Institution or organization", {hint: "Its full name, not an abbreviation."}),
         f("location", "Location", {hint: "City and state or country, or Remote."}),
-        f("link", "Link to the posting", {hint: OFFICIAL}),
-        f("deadline", "Application deadline", {optional: true}),
-        f("who", "Who it's for", {optional: true, hint: "Faculty, staff, postdoc, graduate student, or K-12."})
+        f("who", "Who it's for", {hint: "Graduate Student, Postdoc, Faculty, and/or Professional Staff."}),
+        f("disciplines", "Disciplines", {optional: true}),
+        f("link", "Link to the official posting", {hint: "Where applicants read the full ad and apply."}),
+        f("deadline", "Application deadline", {hint: "A date, or rolling."}),
+        f("review", "Date review of applications begins", {optional: true, hint: "If the ad gives one."}),
+        f("description", "A short description of the position", {long: true, hint: "Up to 2,000 characters."})
+      ]},
+    {id: "jobboard", label: "Suggest a job board", group: "Add a listing",
+      form: "STEMEd+ Jobs: post a position or suggest a job board", board: BOARD + "stemed-jobs/",
+      github: GH + "stemed-jobs/issues/new?template=suggest-board.yml",
+      intro: "A job board or listing site that Jobs should read every day.",
+      fields: [
+        f("name", "The board's name"),
+        f("website", "Its website"),
+        f("feed", "Its RSS or API feed address", {optional: true, hint: "If it has one."})
       ]},
     {id: "funding", label: "Suggest a funding opportunity", group: "Add a listing",
       form: "STEMEd+ Funding: suggest a funding opportunity", board: BOARD + "stemed-funding/#add",
       github: GH + "stemed-funding/issues/new?template=suggest_opportunity.yml",
+      note: "Federal calls posted on Grants.gov are added automatically, so this is mainly for foundations, societies, and state or regional programs.",
       fields: [
-        f("name", "Opportunity name"),
+        f("name", "Program name"),
         f("funder", "Funder"),
-        f("link", "Link to the call", {hint: OFFICIAL}),
-        f("deadline", "Deadline", {optional: true}),
-        f("who", "Who can apply", {optional: true})
+        f("type", "Funder type", {hint: "Foundation, society or association, state or regional, or federal."}),
+        f("link", "Link to the funder's own page for this program"),
+        f("deadline", "Next deadline", {optional: true, hint: "If known."}),
+        f("amount", "Amount, and who can apply"),
+        f("what", "What it funds", {long: true, hint: "A sentence or two."}),
+        f("disciplines", "Disciplines", {optional: true, hint: "Leave blank if it's open to all STEM+ fields."}),
+        f("region", "States or region", {optional: true, hint: "Only if it's limited to some."})
       ]},
     {id: "federal", label: "Suggest a federal program for Funded Projects", group: "Add a listing",
       form: "STEMEd+ Funded Projects: suggest a federal program", board: BOARD + "stemed-funded-projects/#add",
@@ -89,12 +119,18 @@
     {id: "conference", label: "Suggest a conference or new dates", group: "Add a listing",
       form: "STEMEd+ Conferences: suggest a meeting or add new dates", board: BOARD + "stemed-conferences/#add",
       github: GH + "stemed-conferences/issues/new?template=suggest_conference.yml",
+      note: "We list meetings run by scholarly or professional societies or funded by a US federal agency; meetings run by for-profit conference companies are not listed. For new dates of a listed meeting, include the city, venue, and any deadlines.",
       fields: [
         f("name", "Meeting name"),
-        f("dates", "Dates"),
-        f("where", "Location", {hint: "City, or Virtual."}),
-        f("link", "Link to the meeting's page", {hint: OFFICIAL}),
-        f("deadline", "Submission or registration deadline", {optional: true})
+        f("sponsor", "Who runs or funds it", {hint: "The society, association, or agency, and whether it's a US society, an international society, or a US federal agency."}),
+        f("sponsorlink", "Link to the sponsor's own page about the meeting", {hint: "This is how we check who runs it."}),
+        f("link", "Meeting page", {optional: true, hint: "If different from the sponsor's page."}),
+        f("dates", "Next dates and place", {optional: true, hint: "If announced."}),
+        f("deadline", "Proposal or abstract deadline", {optional: true, hint: "If announced."}),
+        f("often", "How often it meets"),
+        f("support", "Travel awards, scholarships, or stipends", {optional: true}),
+        f("type", "Type", {hint: "An education conference, a discipline meeting with education sessions, or a field meeting."}),
+        f("disciplines", "Disciplines", {optional: true, hint: "Leave blank if it covers all STEM+ fields."})
       ]},
     {id: "talk", label: "Share a talk, seminar, or defense", group: "Add a listing",
       form: "STEMEd+ Talks & Seminars: share a talk or a series", board: BOARD + "stemed-talks/",
@@ -122,30 +158,41 @@
     {id: "pd", label: "Suggest a professional development program", group: "Add a listing",
       form: "STEMEd+ Professional Development: suggest a program", board: BOARD + "stemed-professional-development/#add",
       github: GH + "stemed-professional-development/issues/new?template=suggest_program.yml",
+      note: "We list national programs only, not state, regional, or district ones.",
       fields: [
         f("name", "Program name"),
-        f("provider", "Who runs it"),
-        f("who", "Who it's for", {hint: "College faculty, K-12 educators, informal educators, or graduate students."}),
-        f("link", "Link to the program's page", {hint: OFFICIAL}),
-        f("dates", "Dates and application deadline", {optional: true})
+        f("provider", "Who runs or funds it", {hint: "A US or international society, a US federal agency, a federally funded program, the Smithsonian, or a national foundation or nonprofit."}),
+        f("link", "Link to their own page about the program"),
+        f("who", "Who it's for", {hint: "K-12 teachers, informal educators, college and university faculty and instructors, or graduate students and postdocs preparing to teach."}),
+        f("grades", "Grade bands or career stage", {optional: true, hint: "If limited."}),
+        f("kind", "Kind of program", {hint: "Such as a research experience, workshop or institute, fellowship or cohort, online course, or mentoring network."}),
+        f("cost", "Cost, stipend, or support"),
+        f("dates", "Next application deadline, and when it runs")
       ]},
     {id: "grad", label: "Add or update a graduate program", group: "Add a listing",
       form: "Graduate Programs: add or update a program", board: BOARD + "stem-ed-research-programs/#add",
       github: GH + "stem-ed-research-programs/issues/new?template=add_program.yml",
+      note: "Please don't include email addresses.",
       fields: [
-        f("university", "University"),
-        f("program", "Program name and degree", {hint: "Such as PhD in Chemistry (chemistry education research)."}),
-        f("link", "Link to the program's page", {hint: OFFICIAL}),
-        f("deadline", "Application deadline", {optional: true})
+        f("update", "If updating a listed program, what's changed", {optional: true, long: true, hint: "Still correct, a detail to correct, a faculty member to add or remove, or the program no longer exists."}),
+        f("institution", "Institution and country"),
+        f("department", "Home department, school, or institute that grants the degree"),
+        f("degrees", "Degree types", {hint: "Such as MS, MEd, EdD, PhD, or Certificate."}),
+        f("discipline", "Discipline"),
+        f("faculty", "Faculty who supervise education research students", {optional: true, long: true, hint: "One per line. Only people who agree to be listed or whom the program lists publicly."}),
+        f("link", "Program or research group web page"),
+        f("source", "Where the information comes from", {hint: "Such as the program's page, or I am faculty in this program."})
       ]},
     {id: "journal", label: "Suggest a journal", group: "Add a listing",
       form: "STEMEd+ Digest: suggest a journal", board: BOARD + "STEMEd-Digest/publish.html#add",
       github: GH + "STEMEd-Digest/issues/new?template=suggest_journal.yml",
+      note: "Journals should come from a professional society or an established publisher. To share your own work, add it to the STEMEd+ Library instead: it then appears in the Digest automatically.",
       fields: [
         f("name", "Journal name"),
-        f("publisher", "Publisher"),
-        f("link", "Link to the journal's home page"),
-        f("issn", "ISSN", {optional: true})
+        f("link", "Journal website"),
+        f("issn", "ISSN", {optional: true, hint: "If you know it."}),
+        f("discipline", "Discipline"),
+        f("why", "Why it belongs", {long: true, hint: "Such as who reads it, or what STEM+ education work it publishes."})
       ]},
     {id: "tool", label: "Suggest a digital tool", group: "Add a listing",
       form: "STEMEd+ Digital Tools: suggest a tool", board: BOARD + "stemed-digital-tools/#add",
@@ -162,10 +209,9 @@
       form: "Request a STEMEd+ Collection",
       intro: "A collection gathers works in the STEMEd+ Library for a society, project, conference, or community.",
       fields: [
-        f("name", "Collection name"),
-        f("who", "Who will curate it"),
-        f("what", "What it will collect", {long: true}),
-        f("website", "Website", {optional: true})
+        f("what", "The topic, project, or need the collection is for", {long: true}),
+        f("name", "A suggested name"),
+        f("related", "STEMEd+ Sites or lists it relates to", {optional: true})
       ]},
     {id: "board", label: "Suggest a new board", group: "Other",
       form: "Suggest a new board",
@@ -177,8 +223,9 @@
     {id: "site", label: "Suggest a change to stemedplus.org", group: "Other",
       form: "Suggest a change to stemedplus.org",
       fields: [
-        f("page", "Link to the page"),
-        f("change", "What should change", {long: true})
+        f("page", "The page", {hint: "A link is best."}),
+        f("change", "What should change, and why", {long: true}),
+        f("broken", "For a broken link or error: what you clicked and what happened", {optional: true, long: true})
       ]},
     {id: "other", label: "Something else", group: "Other",
       form: "Something else",
