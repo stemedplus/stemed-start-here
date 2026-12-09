@@ -29,7 +29,7 @@
         f("logo", "Logo", {optional: true, hint: "A link to a square logo image. Without one, the card shows your initials."})
       ]},
     {id: "partner", label: "Collaborate or partner with STEMEd+", group: "People and organizations",
-      form: "I want to collaborate or partner with STEMEd+",
+      form: "I want to collaborate or partner with STEMEd+ Commons",
       intro: "For societies, centers, networks, programs, and projects that want to work with STEMEd+ Commons itself: hosting, community building, research, or a new board.",
       fields: [
         f("name", "Your name"),
