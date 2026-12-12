@@ -66,6 +66,20 @@ class MemberCountTests(unittest.TestCase):
                 member_count.update(12, out)
             self.assertEqual(json.loads(out.read_text())["count"], 988)
 
+    def test_starts_from_a_higher_published_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "members.json"
+            out.write_text(json.dumps({"count": 988, "as_of": "2026-11-23"}))
+            member_count.start_from_published(lambda url: {"count": 1147, "as_of": "2026-12-11"}, out)
+            self.assertEqual(json.loads(out.read_text())["count"], 1147)
+            member_count.start_from_published(lambda url: {"count": 900, "as_of": "2026-12-12"}, out)  # never backwards
+            self.assertEqual(json.loads(out.read_text())["count"], 1147)
+
+            def offline(url):
+                raise OSError("no network")
+            member_count.start_from_published(offline, out)
+            self.assertEqual(json.loads(out.read_text())["count"], 1147)
+
     def test_main_reads_saved_pages(self):
         with tempfile.TemporaryDirectory() as tmp:
             saved = Path(tmp) / "pages.json"

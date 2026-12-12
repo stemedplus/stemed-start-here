@@ -86,8 +86,28 @@ def update(count: int, out: Path = OUT, today: dt.date = None) -> str:
     return f"{count} members as of {today.isoformat()}"
 
 
+#: The count the live site shows now. A failed count falls back to this, never to an older saved number.
+PUBLISHED = "https://stemedplus.github.io/stemed-start-here/members.json"
+
+
+def start_from_published(fetch=get_json, out: Path = OUT, url: str = PUBLISHED) -> str:
+    """If the live site shows a newer count than the saved file, start from it, so a failed count keeps it."""
+    try:
+        live = fetch(url)
+        saved = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    except Exception as error:  # noqa: BLE001 - the saved file is still there
+        return f"Could not read the published count ({type(error).__name__})"
+    if int(live.get("count") or 0) > int(saved.get("count") or 0):
+        out.write_text(json.dumps({"count": int(live["count"]), "as_of": live.get("as_of", ""), "source": SOURCE}, indent=2)
+                       + "\n", encoding="utf-8")
+        return f"Started from the published count, {live['count']}"
+    return "The saved count is current"
+
+
 def main(argv=None, out: Path = OUT) -> int:
     argv = sys.argv[1:] if argv is None else argv
+    if not argv:
+        print(start_from_published(out=out))
     try:
         if argv:
             pages = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
