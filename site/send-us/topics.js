@@ -205,6 +205,17 @@
         f("what", "What it does", {long: true}),
         f("fields", "Fields it's for", {optional: true, hint: "Such as Chemistry, Physics, or every field."})
       ]},
+    {id: "humeta", label: "Tell us you use HuMeta, or offer to help", group: "HuMeta Portal",
+      form: "HuMeta: I use it or want to help",
+      intro: "HuMeta is in beta. Tell us how you use it, or offer to test it, review Library records, or bring it to a class or workshop. Problems with a page? Use Send feedback at the bottom of that page in HuMeta instead.",
+      fields: [
+        f("name", "Your name"),
+        f("org", "Institution or project", {optional: true}),
+        f("use", "How you use HuMeta, or how you would like to help", {long: true,
+          hint: "For example: describing a past or current study, teaching, testing new features, reviewing instrument records."}),
+        f("mention", "May we name you as a HuMeta user when we describe who uses it, such as in reports to funders?", {optional: true,
+          hint: "Yes or no. We will ask before quoting you."})
+      ]},
     {id: "collection", label: "Request a STEMEd+ Collection", group: "Other",
       form: "Request a STEMEd+ Collection",
       intro: "A collection gathers works in the STEMEd+ Library for a society, project, conference, or community.",
