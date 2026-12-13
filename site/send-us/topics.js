@@ -218,7 +218,7 @@
       ]},
     {id: "collection", label: "Request a STEMEd+ Collection", group: "Other",
       form: "Request a STEMEd+ Collection",
-      intro: "A collection gathers works in the STEMEd+ Library for a society, project, conference, or community.",
+      intro: "A collection gathers works in the STEMEd+ Library for a lab, society, project, conference, or community.",
       fields: [
         f("what", "The topic, project, or need the collection is for", {long: true}),
         f("name", "A suggested name"),
