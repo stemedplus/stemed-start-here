@@ -38,3 +38,14 @@ assert.ok(opts.includes("STEMEd+ Talks & Seminars: share a talk or a series"));
 assert.ok(opts.includes("STEMEd+ Jobs: post a position or suggest a job board"));
 assert.ok(S.find("conference").note.includes("for-profit"));
 console.log("send us: ok (" + S.TOPICS.length + " topics, " + opts.length + " form topics)");
+
+// Topics are grouped by type: every topic's group is listed, in order, and no group is empty.
+const names = S.GROUPS.map(g => g.name);
+S.TOPICS.forEach(t => assert.ok(names.includes(t.group), t.id + " is in an unlisted group: " + t.group));
+names.forEach(n => assert.ok(S.TOPICS.some(t => t.group === n), "empty group " + n));
+// Writing STEMEd+ into a proposal has its own contact form topic, next to partnering.
+const prop = S.find("proposal");
+assert.strictEqual(prop.form, "I'm writing STEMEd+ into a proposal");
+assert.strictEqual(opts.indexOf(prop.form) + 1, opts.indexOf("I want to collaborate or partner with STEMEd+ Commons"));
+assert.deepStrictEqual(prop.fields.filter(f => f.required).map(f => f.key), ["name", "org", "funder", "level"]);
+console.log("send us groups: ok (" + names.length + " groups)");
