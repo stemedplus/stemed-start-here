@@ -9,7 +9,7 @@
   var GH = 'https://stemedplus.github.io/';
   var ATLAS = GH + 'stemed-atlas/';
   var ORG = 'https://stemedplus.org/';
-  var LIBRARY = 'https://stemedplus.github.io/stemed-library/';
+  var LIBRARY = 'https://stemedplus.org/library/';
   var MEMBERS_GROUP = ORG + 'stemed-groups/stemed-commons-discussion-group/';
 
   /* Each door's own color (the Rusts palette), used for its door and its section. */
