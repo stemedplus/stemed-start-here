@@ -512,7 +512,7 @@ function libraryField(mine, unmatched) {
   if (!mine.length) {
     const sec = document.createElement("section"); sec.className = "field";
     sec.innerHTML = `<div class="top"><h3>Your work in the STEMEd+ Library</h3></div>
-      <p class="note">We didn't find anything of yours in the STEMEd+ Library yet. <a href="https://stemedplus.org/deposit/">Add a paper, poster, dataset or teaching material</a> to give it a lasting DOI, and it will be linked here next time.</p>` + WORKS_NOTE;
+      <p class="note">We didn't find anything of yours in the STEMEd+ Library yet. <a href="https://stemedplus.github.io/stemed-start-here/add-a-work/">Add a paper, poster, dataset or teaching material</a> to give it a lasting DOI, and it will be linked here next time.</p>` + WORKS_NOTE;
     return sec;
   }
   const items = unmatched.map((w) => ({text: `${w.t}${w.y ? " (" + w.y + ")" : ""}${w.k ? ". " + w.k : ""}.`, links: [libLink(w)]}));
