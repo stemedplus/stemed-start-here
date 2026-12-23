@@ -144,7 +144,7 @@
     }
     document.querySelectorAll(".pp").forEach((el) => { el.querySelector(".more").hidden = !el.querySelector("input[type=checkbox]").checked; });
     document.getElementById("pageLinks").innerHTML = current.pages.map((p) => '<option value="/' + p.slug + '/">' + B.esc(p.title) + "</option>").join("") +
-      (a.email ? '<option value="mailto:' + B.esc(a.email) + '">Email ' + B.esc(a.email) + "</option>" : "");
+      (a.email ? '<option value="mailto:' + B.escAttr(a.email) + '">Email ' + B.esc(a.email) + "</option>" : "");
     renderPages(current.pages);
     const link = document.getElementById("previewLink");
     const stamp = ++previewStamp;
