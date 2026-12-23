@@ -155,8 +155,12 @@
     var s = String(html || "");
     s = s.replace(/<(?:jats:)?title[^>]*>([\s\S]*?)<\/(?:jats:)?title>/gi, "\n$1\n");
     s = s.replace(/<\/(?:jats:)?p>|<br\s*\/?>/gi, "\n");
-    s = s.replace(/<[^>]+>/g, "");
-    s = s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ");
+    // Remove tags until none are left (a tag hidden inside another, "<<b>script>", comes back after one pass), and
+    // decode &amp; last, so "&amp;lt;" becomes the text "&lt;" rather than "<" (CodeQL: multi-character sanitization,
+    // double unescaping). The result is only ever shown as text.
+    var before;
+    do { before = s; s = s.replace(/<[^<>]*>/g, ""); } while (s !== before);
+    s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
     return s.split("\n").map(clean).filter(Boolean).join("\n\n");
   }
   function datePartsToString(dp) {
