@@ -374,10 +374,11 @@
     pagesOut.push({step: 1, name: "Files and Rights", fields: [
       f("Resource Type", group && group !== typeLabel ? group + " → " + typeLabel : typeLabel,
         {note: "Pick this in the Resource Type menu first: it changes the rest of the form."}),
-      f("Licenses", lic, {note: lic ? "This license is in the publisher's or repository's record." :
+      f("Licenses", lic, {empty: !lic, note: rec.fromFile ? "You choose. If the work isn't published yet, you usually still hold the copyright, so you can pick an open license such as CC BY 4.0 (others may reuse it with credit). If you've signed a publishing agreement, check what it allows first." :
+        lic ? "This license is in the publisher's or repository's record." :
         (rec.licenseNote ? "The record lists a license we can't match: " + rec.licenseNote + ". Check it before choosing." :
           "No open license is listed. If the publisher holds the copyright, check your publishing agreement: you may only be allowed to share the accepted manuscript."),
-        empty: !lic}),
+        }),
       f("File Upload", "", {note: "Upload your own copy of the work (PDF or other file). This helper can't attach files.", manual: true})
     ]});
 
@@ -386,21 +387,28 @@
       f("Digital Object Identifier", rec.doi, {note: rec.doi ? "Answer Yes to “Does your work already have a DOI?” and paste this." :
         "No DOI found. Answer No and KC Works will make one for you.", empty: !rec.doi}),
       f(TITLE_LABELS[type] || "Title", fullTitle),
-      f("Publication Dates", rec.date, {note: "Year, month and day as KC Works expects (YYYY-MM-DD). A year alone is fine."}),
+      f("Publication Dates", rec.date, {note: rec.fromFile ? "Today's date, for sharing it now (YYYY-MM-DD). Change it if the work came out earlier." :
+        "Year, month and day as KC Works expects (YYYY-MM-DD). A year alone is fine."}),
       f("Abstract and Descriptions", rec.abstract, {long: true, empty: !rec.abstract,
-        note: rec.abstract ? "" : "No abstract in the record. Write a short summary: it is what people see in search results."})
+        note: rec.abstract ? (rec.fromFile ? "Read from your paper. Check where it starts and stops." : "") :
+          (rec.fromFile ? "We couldn't find an abstract in the file. Paste it in, or write a short summary: it is what people see in search results." :
+            "No abstract in the record. Write a short summary: it is what people see in search results.")})
     ]});
 
     // 3. Contributors & Funding
     var contrib = [
       f("Primary Contributors", primary.map(nameLine).join("\n"), {people: personRows(primary), long: true, empty: !primary.length,
-        note: "Add each person with + Add contributor, in this order. Type the family name first; KC Works may suggest a match with the same ORCID." +
+        note: (rec.fromFile ? "Names read from your paper: check spelling, order, and that nobody is missing. " : "") +
+          "Add each person with + Add contributor, in this order. Type the family name first; KC Works may suggest a match with the same ORCID." +
+          (rec.fromFile && (rec.affiliations || []).length > 1 ? " The paper lists these affiliations: " + rec.affiliations.join("; ") + ". Add each to the right person." : "") +
           ((rec.movedOrgs || []).length ? " The publisher's record also lists " + rec.movedOrgs.join(" and ") +
             " as an author. That is almost certainly an affiliation, so it is shown as one here. If it really is an author (a group or organization), add it back." : "")})
     ];
     if (others.length) contrib.push(f("Other Contributors", others.map(nameLine).join("\n"), {people: personRows(others), long: true}));
     contrib.push(f("Funding and Awards", rec.funding.map(function (x) { return x.funder + (x.award ? " — award " + x.award : ""); }).join("\n"),
-      {long: rec.funding.length > 1, empty: !rec.funding.length, note: rec.funding.length ? "Search for the funder by name, then add the award number." : "No funding listed in the record."}));
+      {long: rec.funding.length > 1, empty: !rec.funding.length, note: rec.funding.length ? "Search for the funder by name, then add the award number." +
+        (rec.fromFile ? " Found in your paper's acknowledgments: check the award numbers." : "") :
+        (rec.fromFile ? "No funding found in the paper. If the work was funded, add the funder and award number." : "No funding listed in the record.")}));
     pagesOut.push({step: 3, name: "Contributors & Funding", fields: contrib});
 
     // 4. Details (named per type in KC Works)
