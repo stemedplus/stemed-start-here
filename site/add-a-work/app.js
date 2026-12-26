@@ -1,8 +1,23 @@
 // Add a Work helper page: looks the work up, then shows each KC Works field with a Copy button.
 (function () {
   "use strict";
-  var W = window.WorkMeta, $ = function (id) { return document.getElementById(id); };
+  var W = window.WorkMeta, P = window.PaperParse, $ = function (id) { return document.getElementById(id); };
+  var VENDOR = "../profile-helper/vendor/";   // the same pdf.js and JSZip the Profile Helper uses
   var KC_NEW = "https://works.hcommons.org/uploads/new?community=stemedplus&page=1";
+  // The subcollections taking deposits, published daily by the STEMEd+ Library.
+  var COLLECTIONS = "https://stemedplus.github.io/stemed-library/collections.json";
+  var collections = [], wanted = new URLSearchParams(location.search).get("collection") || "";
+  function kcLink(slug) { return "https://works.hcommons.org/uploads/new?community=" + encodeURIComponent(slug || "stemedplus") + "&page=1"; }
+  function chosenCollection() {
+    var slug = $("coll").value;
+    return collections.filter(function (c) { return c.slug === slug; })[0] || null;
+  }
+  function setCollectionLinks() {
+    var c = chosenCollection();
+    $("kc-link").href = kcLink(c && c.slug); $("kc-link-2").href = kcLink(c && c.slug);
+    $("kc-chosen").textContent = c ? c.title : "STEMEd+ Commons";
+    if (current) current.collection = c;
+  }
   var current = null; // the looked-up record
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
@@ -124,8 +139,116 @@
     $("cands").querySelector("h2").focus();
   }
 
+  // ---------- reading a paper (in the browser; nothing is uploaded) ----------
+  function loadScript(src) {
+    return new Promise(function (ok, fail) {
+      var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error("Couldn't load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function readDocx(buf) {
+    return (window.JSZip ? Promise.resolve() : loadScript(VENDOR + "jszip.min.js")).then(function () {
+      return window.JSZip.loadAsync(buf);
+    }).then(function (zip) {
+      var doc = zip.file("word/document.xml");
+      if (!doc) throw new Error("notdocx");
+      return doc.async("string");
+    }).then(P.docxLines);
+  }
+  function readPdf(buf) {
+    return import(new URL(VENDOR + "pdf.min.mjs", document.baseURI).href).then(function (pdfjs) {
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL(VENDOR + "pdf.worker.min.mjs", document.baseURI).href;
+      return pdfjs.getDocument({data: buf, isEvalSupported: false}).promise;
+    }).then(function (pdf) {
+      var n = Math.min(pdf.numPages, 40), pages = [];
+      function page(i) {
+        return pdf.getPage(i).then(function (pg) {
+          var width = pg.getViewport({scale: 1}).width;
+          return pg.getTextContent().then(function (tc) {
+            pages.push({i: i, width: width, items: tc.items.filter(function (it) { return it.str && it.str.trim(); }).map(function (it) {
+              var font = it.fontName + " " + ((tc.styles[it.fontName] || {}).fontFamily || "");
+              return {x: it.transform[4], y: it.transform[5], w: it.width, h: Math.abs(it.transform[3]) || it.height || 10, s: it.str, bold: /bold|black|heavy|semibold/i.test(font)};
+            })});
+          });
+        });
+      }
+      var chain = Promise.resolve();
+      for (var i = 1; i <= n; i++) chain = chain.then(page.bind(null, i));
+      return chain.then(function () { return pdfLines(pages); });
+    });
+  }
+  // Text items -> lines, reading a two-column page left column first.
+  function pdfLines(pages) {
+    var sizes = {};
+    pages.forEach(function (p) { p.items.forEach(function (it) { var k = Math.round(it.h); sizes[k] = (sizes[k] || 0) + it.s.length; }); });
+    var body = +Object.keys(sizes).sort(function (a, b) { return sizes[b] - sizes[a]; })[0] || 10;
+    var out = [];
+    pages.forEach(function (p) {
+      // Tiny raised marks (author numbers, footnote marks) are not part of the text.
+      var items = p.items.filter(function (it) { return !(it.h < body * 0.8 && it.s.trim().length <= 3); });
+      var lines = [];
+      items.forEach(function (it) {
+        var line = lines.filter(function (l) { return Math.abs(l.y - it.y) < Math.max(it.h, l.h) * 0.6; })[0];
+        if (!line) { line = {y: it.y, h: it.h, items: []}; lines.push(line); }
+        line.items.push(it); line.h = Math.max(line.h, it.h);
+      });
+      // Split each line where there is a wide gap: that's the gap between columns.
+      var segs = [];
+      lines.forEach(function (l) {
+        l.items.sort(function (a, b) { return a.x - b.x; });
+        var cur = null;
+        l.items.forEach(function (it) {
+          if (cur && it.x - cur.end > l.h * 2) { segs.push(cur); cur = null; }
+          if (!cur) cur = {x: it.x, y: l.y, h: 0, text: "", end: it.x, bold: true};
+          cur.text += (cur.text && it.x - cur.end > l.h * 0.15 && !/\s$/.test(cur.text) ? " " : "") + it.s;
+          cur.end = it.x + it.w; cur.h = Math.max(cur.h, it.h); cur.bold = cur.bold && it.bold;
+        });
+        if (cur) segs.push(cur);
+      });
+      var mid = p.width / 2;
+      var right = segs.filter(function (sg) { return sg.x >= mid * 0.95; });
+      var twoCol = right.length >= segs.length * 0.25;
+      var byY = function (a, b) { return b.y - a.y; };
+      var ordered = twoCol ? segs.filter(function (sg) { return sg.x < mid * 0.95; }).sort(byY).concat(right.sort(byY)) : segs.sort(byY);
+      ordered.forEach(function (sg) { out.push({text: sg.text, size: Math.round(sg.h * 2) / 2, bold: sg.bold, page: p.i}); });
+    });
+    return out;
+  }
+  function readPaper() {
+    var file = $("paper").files[0];
+    if (!file) return;
+    $("cands").hidden = true; $("results").hidden = true;
+    var name = file.name, ext = (name.split(".").pop() || "").toLowerCase();
+    if (file.size > 40 * 1024 * 1024) { status("That file is over 40 MB. Save a smaller copy (just the paper) and try again.", "warn"); return; }
+    if (["pdf", "docx", "tex", "txt"].indexOf(ext) < 0) { status("Choose a Word file (.docx), a LaTeX file (.tex), or a PDF. For older Word files (.doc), save as .docx first.", "warn"); return; }
+    status("Reading " + esc(name) + "… (in your browser; nothing is uploaded)", "busy");
+    var job = ext === "tex" ? file.text().then(function (src) { return P.fromTex(src, name); }) :
+      ext === "txt" ? file.text().then(P.textLines) :
+      file.arrayBuffer().then(function (buf) { return ext === "pdf" ? readPdf(buf) : readDocx(buf); });
+    job.then(function (lines) {
+      var rec = Array.isArray(lines) ? (lines.length ? P.fromPaper(lines, name) : null) : lines;
+      if (!rec) throw new Error("empty");
+      if (ext === "tex" && !rec.title) throw new Error("notex");
+      if (!rec.title) throw new Error("notitle");
+      show(rec);
+      if (rec.foundDoi) status("This paper mentions a DOI, <b>" + esc(rec.foundDoi) + "</b>. If that's the DOI of this work (not of something it cites), " +
+        '<a href="#" id="use-doi">look it up instead</a> for the most exact details.', "warn");
+      var u = $("use-doi");
+      if (u) u.addEventListener("click", function (e) { e.preventDefault(); $("q").value = rec.foundDoi; find(); window.scrollTo(0, 0); });
+    }).catch(function (err) {
+      var m = {
+        empty: "We couldn't find any text in that file. If it's a scan, it has no text to read: use a PDF saved from your word processor instead.",
+        notitle: "We read the file but couldn't tell which line is the title. Check that the first page starts with the title, or fill the fields in by hand.",
+        notdocx: "That doesn't look like a Word file. Save it again as .docx, or as a PDF.",
+        notex: "We couldn't find a \\title in that LaTeX file. Choose the main .tex file (the one with \\begin{document}), or a PDF of the paper."
+      }[err.message] || "We couldn't read that file (" + esc(err.message) + "). Try saving it as a PDF from your word processor.";
+      status(m, "warn");
+    }).then(function () { $("paper").value = ""; });
+  }
+
   function show(rec) {
     current = rec;
+    current.collection = chosenCollection();
     status("");
     $("type").value = W.TYPES[rec.type] ? rec.type : "textDocument-other";
     render();
@@ -136,9 +259,14 @@
   function render() {
     var form = W.toForm(current);
     $("found").textContent = form.title || "Your work";
+    $("eyebrow").textContent = current.fromFile ? "From your paper" : "We found your work";
     var SRC = {Crossref: "Crossref, where publishers register their articles and books", DataCite: "DataCite, where repositories such as Zenodo and arXiv register their work",
       "Open Library": "Open Library, a public catalog of books"};
-    $("found-src").textContent = (current.doi ? "DOI " + current.doi + ". " : "") + "Details come from " + (SRC[current.source] || current.source) +
+    $("found-src").textContent = current.fromFile ?
+      "Read from " + current.fileName + ", here in your browser: the file wasn't uploaded anywhere. Reading a paper is never perfect, so check each field before you paste it" +
+        (/\.pdf$/i.test(current.fileName) ? " (a Word or LaTeX file reads more accurately than a PDF, if you have one). " : ". ") +
+        "It's set up as a Preprint; if Working paper or another type fits better, choose it here." :
+      (current.doi ? "DOI " + current.doi + ". " : "") + "Details come from " + (SRC[current.source] || current.source) +
       ". Publishers sometimes make mistakes, so read each field before you paste it.";
     var out = $("out"); out.innerHTML = "";
     form.pages.forEach(function (pg) {
@@ -195,11 +323,23 @@
   });
   sel.addEventListener("change", function () { if (current) { current.type = sel.value; render(); } });
   $("form").addEventListener("submit", find);
+  $("paper").addEventListener("change", readPaper);
   $("kc-link").href = KC_NEW; $("kc-link-2").href = KC_NEW;
+  // The collection menu: if the list can't be read, the menu just offers the STEMEd+ Library.
+  $("coll").addEventListener("change", function () { setCollectionLinks(); if (current) render(); });
+  getJSON(COLLECTIONS).then(function (list) {
+    collections = (list || []).filter(function (c) { return c && c.slug && c.title; });
+    collections.forEach(function (c) {
+      var o = document.createElement("option"); o.value = c.slug; o.textContent = c.title; $("coll").appendChild(o);
+    });
+    if (wanted && collections.some(function (c) { return c.slug === wanted; })) $("coll").value = wanted;
+    setCollectionLinks();
+    if (current) render();
+  }, function () {});
   Array.prototype.forEach.call(document.querySelectorAll("[data-try]"), function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); $("q").value = a.getAttribute("data-try"); find(); });
   });
-  $("again").addEventListener("click", function () { $("q").value = ""; $("results").hidden = true; $("cands").hidden = true; status(""); current = null; $("q").focus(); });
+  $("again").addEventListener("click", function () { $("paper").value = ""; $("q").value = ""; $("results").hidden = true; $("cands").hidden = true; status(""); current = null; $("q").focus(); });
   var pre = new URLSearchParams(location.search).get("q");
   if (pre) { $("q").value = pre; find(); }
 })();

@@ -152,3 +152,110 @@ assert.strictEqual(c.type, "Journal article");
 
 assert.strictEqual(W.abstractFromIndex({b: [1], a: [0], c: [2]}), "a b c");
 console.log("add a work: ok");
+
+// ---------- reading an unpublished paper (paperparse.js) ----------
+{
+  const P = require("../site/add-a-work/paperparse.js");
+  const L = (text, size, extra) => Object.assign({text, size: size || 11, page: 1}, extra || {});
+  // A PDF's lines, as the page hands them over: a big title over two lines, authors, affiliations, abstract, keywords.
+  const pdf = [
+    L("Preprint – not peer reviewed", 9),
+    L("Noticing Student Thinking: How Novice Teachers", 18, {bold: true}), L("Learn to Respond During Science Discussions", 18, {bold: true}),
+    L("Maria Gonzalez, David K. Chen, and Aisha Rahman*"),
+    L("Michigan State University, East Lansing, MI, USA", 9),
+    L("* Corresponding author: arahman@msu.edu", 9),
+    L("Abstract", 11, {bold: true}),
+    L("This study examines how novice science teachers learn to notice student thinking. We identify three patterns of respon-"),
+    L("siveness during whole-class discussions."),
+    L("Keywords: teacher noticing; responsive teaching; science discussions"),
+    L("1. Introduction", 13, {bold: true}),
+    L("Responsive teaching matters (Smith, 2020, https://doi.org/10.1002/sce.21234).", 11, {page: 1}),
+    L("This material is based upon work supported by the National Science Foundation under Grant No. DRL-2321946.", 11, {page: 9})
+  ];
+  const rec = P.fromPaper(pdf, "paper.pdf");
+  assert.strictEqual(rec.title, "Noticing Student Thinking");
+  assert.strictEqual(rec.subtitle, "How Novice Teachers Learn to Respond During Science Discussions");
+  assert.deepStrictEqual(rec.creators.map((c) => [c.given, c.family]), [["Maria", "Gonzalez"], ["David K.", "Chen"], ["Aisha", "Rahman"]]);
+  assert.ok(rec.creators.every((c) => c.affiliation === "Michigan State University, East Lansing, MI, USA"), "one affiliation goes to everyone");
+  assert.strictEqual(rec.abstract, "This study examines how novice science teachers learn to notice student thinking. We identify three patterns of responsiveness during whole-class discussions.",
+    "the abstract stops at Keywords, and a word broken over two lines is mended");
+  assert.deepStrictEqual(rec.keywords, ["teacher noticing", "responsive teaching", "science discussions"]);
+  assert.deepStrictEqual(rec.funding, [{funder: "U.S. National Science Foundation", award: "DRL-2321946"}], "the full stop in 'Grant No.' doesn't hide the award");
+  assert.strictEqual(rec.foundDoi, "", "a DOI the paper only cites, below the abstract, isn't taken for the paper's own");
+  assert.strictEqual(rec.type, "textDocument-preprint");
+  assert.strictEqual(rec.language, "English");
+  assert.match(rec.date, /^\d{4}-\d{2}-\d{2}$/);
+
+  // It becomes the same KC Works fields as a looked-up record, with notes for a paper read from a file.
+  const form = W.toForm(rec);
+  assert.strictEqual(val(form, 2, "Preprint title"), "Noticing Student Thinking: How Novice Teachers Learn to Respond During Science Discussions");
+  assert.match(field(form, 1, "Licenses").note, /usually still hold the copyright/);
+  assert.match(field(form, 2, "Abstract and Descriptions").note, /Read from your paper/);
+  assert.match(field(form, 3, "Primary Contributors").note, /Names read from your paper/);
+  assert.strictEqual(val(form, 3, "Funding and Awards"), "U.S. National Science Foundation — award DRL-2321946");
+
+  // A DOI printed at the top of the first page is offered as a better way in.
+  assert.strictEqual(P.fromPaper([L("Title of a Posted Paper Here", 18), L("Ana Lopez"), L("https://doi.org/10.31219/osf.io/abc12", 9), L("Abstract"), L("Short.")]).foundDoi, "10.31219/osf.io/abc12");
+
+  // Word: the Title style, superscript author marks dropped, two affiliations listed rather than guessed.
+  const xml = '<w:body>' +
+    '<w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr><w:r><w:t>Belonging and Persistence Among First-Generation Engineering Students</w:t></w:r></w:p>' +
+    '<w:p><w:r><w:t>Lena Hoffmann</w:t></w:r><w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>1</w:t></w:r><w:r><w:t xml:space="preserve"> &amp; Grace van der Berg</w:t></w:r><w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>2</w:t></w:r></w:p>' +
+    '<w:p><w:r><w:t>1 Purdue University, West Lafayette, IN</w:t></w:r></w:p>' +
+    '<w:p><w:r><w:t>2 Delft University of Technology, Netherlands</w:t></w:r></w:p>' +
+    '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Abstract</w:t></w:r></w:p>' +
+    '<w:p><w:r><w:t>We test whether belonging mediates persistence for first-generation students.</w:t></w:r></w:p>' +
+    '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Introduction</w:t></w:r></w:p>' +
+    '<w:p><w:r><w:t>Funded by the Institute of Education Sciences (R305A210123).</w:t></w:r></w:p></w:body>';
+  const d = P.fromPaper(P.docxLines(xml), "paper.docx");
+  assert.strictEqual(d.title, "Belonging and Persistence Among First-Generation Engineering Students");
+  assert.deepStrictEqual(d.creators.map((c) => [c.given, c.family, c.affiliation]), [["Lena", "Hoffmann", ""], ["Grace", "van der Berg", ""]]);
+  assert.deepStrictEqual(d.affiliations, ["Purdue University, West Lafayette, IN", "Delft University of Technology, Netherlands"]);
+  assert.strictEqual(d.abstract, "We test whether belonging mediates persistence for first-generation students.");
+  assert.deepStrictEqual(d.funding, [{funder: "Institute of Education Sciences", award: "R305A210123"}]);
+  assert.match(field(W.toForm(d), 3, "Primary Contributors").note, /Purdue University.*Delft/);
+
+  // Names: particles stay with the family name; degrees and marks are dropped.
+  assert.deepStrictEqual(P.splitName("Ludwig van Beethoven, PhD"), {given: "Ludwig", family: "van Beethoven"});
+  assert.deepStrictEqual(P.splitName("Rahman, Aisha"), {given: "Aisha", family: "Rahman"});
+}
+
+// ---------- LaTeX, and choosing a subcollection ----------
+{
+  const P = require("../site/add-a-work/paperparse.js");
+  const tex = String.raw`\documentclass{article}
+% \title{An old title left in a comment}
+\title{Modeling Climate Feedbacks in High School Physics:\\ A Design Study}
+\author{Jos\'e Mart\'{\i}nez\thanks{Corresponding author. Supported by the National Science Foundation under Grant No.~DRL-2226271.} \and Hannah M\"uller \and Wei Zhang}
+\affil{University of Michigan, Ann Arbor, MI}
+\begin{document}
+\maketitle
+\begin{abstract}
+We report a design study in which students built computational models of climate feedbacks over 3--4 weeks~\cite{lee2020}. Students' models improved.
+\end{abstract}
+\keywords{climate education; computational modeling; physics}
+\section{Introduction}
+As shown in https://doi.org/10.1002/sce.21234, models help.
+\end{document}`;
+  const r = P.fromTex(tex, "paper.tex");
+  assert.strictEqual(r.title, "Modeling Climate Feedbacks in High School Physics", "a commented-out \\title is ignored");
+  assert.strictEqual(r.subtitle, "A Design Study");
+  assert.deepStrictEqual(r.creators.map((c) => [c.given, c.family, c.affiliation]),
+    [["José", "Martínez", "University of Michigan, Ann Arbor, MI"], ["Hannah", "Müller", "University of Michigan, Ann Arbor, MI"], ["Wei", "Zhang", "University of Michigan, Ann Arbor, MI"]],
+    "accents are turned into letters, \\thanks is dropped from the name, one \\affil goes to everyone");
+  assert.strictEqual(r.abstract, "We report a design study in which students built computational models of climate feedbacks over 3–4 weeks. Students' models improved.");
+  assert.deepStrictEqual(r.keywords, ["climate education", "computational modeling", "physics"]);
+  assert.deepStrictEqual(r.funding, [{funder: "U.S. National Science Foundation", award: "DRL-2226271"}], "funding found in \\thanks");
+  assert.strictEqual(r.foundDoi, "", "a DOI cited in the body isn't the paper's own");
+
+  // A LaTeX or Word paper: upload both the PDF and the source file.
+  const form = W.toForm(r);
+  assert.match(field(form, 1, "File Upload").note, /a PDF.*and your Word or LaTeX file/);
+
+  // A chosen subcollection becomes the community to submit to.
+  r.collection = {slug: "humetainstrumentlibrary", title: "HuMeta Instrument Library"};
+  const f2 = W.toForm(r);
+  assert.strictEqual(val(f2, 5, "Community submission"), "HuMeta Instrument Library");
+  assert.match(field(f2, 5, "Community submission").note, /also appear in the STEMEd\+ Library/);
+  assert.strictEqual(val(W.toForm(Object.assign({}, r, {collection: null})), 5, "Community submission"), "STEMEd+ Commons");
+}
