@@ -185,7 +185,9 @@
       var size = 0, bold = true, text = "";
       (p.match(/<w:r[ >][\s\S]*?<\/w:r>/g) || []).forEach(function (r) {
         if (/<w:vertAlign w:val="superscript"/.test(r)) return;   // author markers, footnote numbers
-        var t = (r.match(/<w:t[^>]*>[\s\S]*?<\/w:t>|<w:tab\/>/g) || []).map(function (x) { return x === "<w:tab/>" ? " " : x.replace(/<[^>]+>/g, ""); }).join("");
+        // Take the text between <w:t> and </w:t> (Word escapes any < or > inside it), rather than stripping tags.
+        var t = "", m, re = /<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>|<w:tab\/>/g;
+        while ((m = re.exec(r))) t += m[1] === undefined ? " " : m[1];
         if (!t) return;
         var sz = +((r.match(/<w:sz w:val="(\d+)"/) || [])[1] || 0) / 2;
         if (sz > size) size = sz;
