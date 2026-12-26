@@ -10,35 +10,84 @@
   "use strict";
 
   // ---------- resource types (id -> label shown in KC Works) ----------
+  // Every KC Works resource type (works.hcommons.org/api/vocabularies/resourcetypes, 78 in December 2026), grouped.
   var TYPES = {
-    "textDocument-journalArticle": "Journal article",
+    "textDocument-abstract": "Abstract",
+    "textDocument-bibliography": "Bibliography",
+    "textDocument-blogPost": "Blog post",
     "textDocument-book": "Book",
     "textDocument-bookSection": "Book section",
-    "textDocument-proceedingsPaper": "Conference proceedings paper",
     "textDocument-conferenceProceeding": "Conference proceeding",
-    "textDocument-preprint": "Preprint",
-    "textDocument-report": "Report",
-    "textDocument-workingPaper": "Working paper",
-    "textDocument-thesis": "Thesis or dissertation",
-    "textDocument-review": "Review",
+    "textDocument-proceedingsPaper": "Conference proceedings paper",
+    "textDocument-dataManagementPlan": "Data management plan",
     "textDocument-editorial": "Editorial",
-    "textDocument-magazineArticle": "Magazine article",
-    "textDocument-newspaperArticle": "Newspaper article",
-    "textDocument-blogPost": "Blog post",
-    "textDocument-technicalStandard": "Technical standard",
+    "textDocument-essay": "Essay",
+    "textDocument-interviewTranscript": "Interview transcript",
     "textDocument-journal": "Journal",
+    "textDocument-journalArticle": "Journal article",
+    "textDocument-legalComment": "Legal comment",
+    "textDocument-legalResponse": "Legal response",
+    "textDocument-magazineArticle": "Magazine article",
+    "textDocument-monograph": "Monograph",
+    "textDocument-musicalNotation": "Musical notation",
+    "textDocument-newspaperArticle": "Newspaper article",
+    "textDocument-onlinePublication": "Online publication",
+    "textDocument-poeticWork": "Poetic work",
+    "textDocument-preprint": "Preprint",
+    "textDocument-proposal": "Proposal",
+    "textDocument-report": "Report",
+    "textDocument-review": "Review",
+    "textDocument-documentation": "Technical documentation",
+    "textDocument-technicalStandard": "Technical standard",
+    "textDocument-thesis": "Thesis or dissertation",
+    "textDocument-whitePaper": "White paper",
+    "textDocument-workingPaper": "Working paper",
     "textDocument-other": "Other text document",
+    "textDocument": "Text Document",
     "presentation-conferencePaper": "Conference paper",
     "presentation-conferencePoster": "Conference poster",
+    "presentation-presentationText": "Presentation text",
     "presentation-slides": "Slides",
-    "dataset": "Dataset",
-    "software": "Software",
-    "image-figure": "Figure",
-    "image": "Image",
-    "audiovisual-videoRecording": "Video recording",
-    "audiovisual-audioRecording": "Audio recording",
+    "presentation-other": "Other presentation material",
+    "presentation": "Presentation",
+    "instructionalResource-curriculum": "Curriculum",
+    "instructionalResource-lessonPlan": "Lesson plan",
+    "instructionalResource-syllabus": "Syllabus",
+    "instructionalResource-other": "Other instructional resource",
     "instructionalResource": "Instructional resource",
+    "image-chart": "Chart or graph",
+    "image-diagram": "Diagram",
+    "image-figure": "Figure",
+    "image-map": "Map",
+    "image-photograph": "Photograph",
+    "image-visualArt": "Visual art",
+    "image-other": "Other image",
+    "image": "Image",
+    "audiovisual-audioRecording": "Audio recording",
+    "audiovisual-documentary": "Documentary",
+    "audiovisual-interviewRecording": "Interview recording",
+    "audiovisual-musicalRecording": "Musical recording",
+    "audiovisual-performance": "Performance",
+    "audiovisual-podcastEpisode": "Podcast episode",
+    "audiovisual-videoRecording": "Video recording",
+    "audiovisual-other": "Other audiovisual material",
+    "audiovisual": "Audiovisual",
+    "dataset": "Dataset",
+    "software-3DModel": "3D Model",
+    "software-application": "Application",
+    "software-computationalModel": "Computational model",
+    "software-computationalNotebook": "Computational notebook",
+    "software-service": "Software service",
+    "software-other": "Other software resource",
+    "software": "Software",
+    "other-catalog": "Catalog",
+    "other-collection": "Collection",
+    "other-event": "Event",
+    "other-interactiveResource": "Interactive resource",
+    "other-notes": "Notes",
+    "other-patent": "Patent",
     "other-peerReview": "Peer review",
+    "other-physicalObject": "Physical object",
     "other-workflow": "Workflow",
     "other": "Other"
   };
@@ -357,6 +406,17 @@
     return o;
   }
 
+  // What to upload for a work read from a file: one copy anyone can open, plus the editable original.
+  function uploadNote(rec) {
+    var ext = String(rec.fileName || "").split(".").pop().toLowerCase();
+    var paper = /^(docx?|tex|pdf|txt|md|odt|rtf)$/.test(ext) && /^textDocument|^presentation-(conferencePaper|presentationText)/.test(rec.type);
+    var slides = /^(pptx?|key|odp)$/.test(ext) || /^presentation-(slides|conferencePoster)/.test(rec.type);
+    return (paper ? "Upload two files: a PDF, so anyone can read it, and your Word or LaTeX file (for LaTeX, the .tex file, or a .zip with its figures and .bib), so the work can be updated and built on later." :
+      slides ? "Upload two files when you can: a PDF, so anyone can view it, and the original (PowerPoint, Keynote or the poster's source file), so it can be updated and reused." :
+      "Upload the work itself, and the editable original too if there is one (for example a spreadsheet as well as a CSV, or a project file as well as an exported image or video), so it can be updated and reused.") +
+      " This helper can't attach files.";
+  }
+
   function toForm(rec) {
     var type = TYPES[rec.type] ? rec.type : "textDocument-other";
     var group = GROUPS[type.split("-")[0]] || "";
@@ -379,8 +439,7 @@
         (rec.licenseNote ? "The record lists a license we can't match: " + rec.licenseNote + ". Check it before choosing." :
           "No open license is listed. If the publisher holds the copyright, check your publishing agreement: you may only be allowed to share the accepted manuscript."),
         }),
-      f("File Upload", "", {note: rec.fromFile ?
-        "Upload two files: a PDF, so anyone can read it, and your Word or LaTeX file (for LaTeX, the .tex file, or a .zip with its figures and .bib), so the work can be updated and built on later. This helper can't attach files." :
+      f("File Upload", "", {note: rec.fromFile ? uploadNote(rec) :
         "Upload your own copy of the work (PDF or other file). This helper can't attach files.", manual: true})
     ]});
 
@@ -392,25 +451,25 @@
       f("Publication Dates", rec.date, {note: rec.fromFile ? "Today's date, for sharing it now (YYYY-MM-DD). Change it if the work came out earlier." :
         "Year, month and day as KC Works expects (YYYY-MM-DD). A year alone is fine."}),
       f("Abstract and Descriptions", rec.abstract, {long: true, empty: !rec.abstract,
-        note: rec.abstract ? (rec.fromFile ? "Read from your paper. Check where it starts and stops." : "") :
-          (rec.fromFile ? "We couldn't find an abstract in the file. Paste it in, or write a short summary: it is what people see in search results." :
+        note: rec.abstract ? (rec.fromFile ? "Read from your file. Check where it starts and stops." : "") :
+          (rec.fromFile ? "Nothing to copy from the file. Write a short description of the work: it is what people see in search results." :
             "No abstract in the record. Write a short summary: it is what people see in search results.")})
     ]});
 
     // 3. Contributors & Funding
     var contrib = [
       f("Primary Contributors", primary.map(nameLine).join("\n"), {people: personRows(primary), long: true, empty: !primary.length,
-        note: (rec.fromFile ? "Names read from your paper: check spelling, order, and that nobody is missing. " : "") +
+        note: (rec.fromFile ? (rec.creators.length ? "Names read from your file: check spelling, order, and that nobody is missing. " : "Add the creators yourself: we couldn't read names from this file. ") : "") +
           "Add each person with + Add contributor, in this order. Type the family name first; KC Works may suggest a match with the same ORCID." +
-          (rec.fromFile && (rec.affiliations || []).length > 1 ? " The paper lists these affiliations: " + rec.affiliations.join("; ") + ". Add each to the right person." : "") +
+          (rec.fromFile && (rec.affiliations || []).length > 1 ? " The file lists these affiliations: " + rec.affiliations.join("; ") + ". Add each to the right person." : "") +
           ((rec.movedOrgs || []).length ? " The publisher's record also lists " + rec.movedOrgs.join(" and ") +
             " as an author. That is almost certainly an affiliation, so it is shown as one here. If it really is an author (a group or organization), add it back." : "")})
     ];
     if (others.length) contrib.push(f("Other Contributors", others.map(nameLine).join("\n"), {people: personRows(others), long: true}));
     contrib.push(f("Funding and Awards", rec.funding.map(function (x) { return x.funder + (x.award ? " — award " + x.award : ""); }).join("\n"),
       {long: rec.funding.length > 1, empty: !rec.funding.length, note: rec.funding.length ? "Search for the funder by name, then add the award number." +
-        (rec.fromFile ? " Found in your paper's acknowledgments: check the award numbers." : "") :
-        (rec.fromFile ? "No funding found in the paper. If the work was funded, add the funder and award number." : "No funding listed in the record.")}));
+        (rec.fromFile ? " Found in your file: check the award numbers." : "") :
+        (rec.fromFile ? "No funding found in the file. If the work was funded, add the funder and award number." : "No funding listed in the record.")}));
     pagesOut.push({step: 3, name: "Contributors & Funding", fields: contrib});
 
     // 4. Details (named per type in KC Works)
@@ -485,5 +544,5 @@
 
   return {parseInput: parseInput, fromCrossref: fromCrossref, fromDataCite: fromDataCite, fromOpenLibrary: fromOpenLibrary,
     mergeOpenAlex: mergeOpenAlex, toForm: toForm, summaryText: summaryText, candidateLine: candidateLine,
-    licenseFrom: licenseFrom, stripTags: stripTags, abstractFromIndex: abstractFromIndex, TYPES: TYPES};
+    licenseFrom: licenseFrom, stripTags: stripTags, abstractFromIndex: abstractFromIndex, TYPES: TYPES, GROUPS: GROUPS};
 });

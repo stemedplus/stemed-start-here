@@ -190,8 +190,8 @@ console.log("add a work: ok");
   const form = W.toForm(rec);
   assert.strictEqual(val(form, 2, "Preprint title"), "Noticing Student Thinking: How Novice Teachers Learn to Respond During Science Discussions");
   assert.match(field(form, 1, "Licenses").note, /usually still hold the copyright/);
-  assert.match(field(form, 2, "Abstract and Descriptions").note, /Read from your paper/);
-  assert.match(field(form, 3, "Primary Contributors").note, /Names read from your paper/);
+  assert.match(field(form, 2, "Abstract and Descriptions").note, /Read from your file/);
+  assert.match(field(form, 3, "Primary Contributors").note, /Names read from your file/);
   assert.strictEqual(val(form, 3, "Funding and Awards"), "U.S. National Science Foundation — award DRL-2321946");
 
   // A DOI printed at the top of the first page is offered as a better way in.
@@ -258,4 +258,58 @@ As shown in https://doi.org/10.1002/sce.21234, models help.
   assert.strictEqual(val(f2, 5, "Community submission"), "HuMeta Instrument Library");
   assert.match(field(f2, 5, "Community submission").note, /also appear in the STEMEd\+ Library/);
   assert.strictEqual(val(W.toForm(Object.assign({}, r, {collection: null})), 5, "Community submission"), "STEMEd+ Commons");
+}
+
+// ---------- any kind of work, not just papers ----------
+{
+  const P = require("../site/add-a-work/paperparse.js");
+  assert.strictEqual(Object.keys(W.TYPES).length, 78, "all of KC Works' resource types");
+  assert.ok(W.TYPES["textDocument-poeticWork"] && W.TYPES["image-visualArt"] && W.TYPES["instructionalResource-lessonPlan"]);
+
+  // The type from the kind of file.
+  const t = (n) => P.typeFromName(n);
+  assert.strictEqual(t("talk.pptx"), "presentation-slides");
+  assert.strictEqual(t("stream data.xlsx"), "dataset");
+  assert.strictEqual(t("analysis.ipynb"), "software-computationalNotebook");
+  assert.strictEqual(t("interview.mp3"), "audiovisual-audioRecording");
+  assert.strictEqual(t("demo.MOV"), "audiovisual-videoRecording");
+  assert.strictEqual(t("bridge.stl"), "software-3DModel");
+  assert.strictEqual(t("paper.docx"), "", "a Word file could be anything: its text decides");
+
+  // A file with no text to read: title from its name, type from its kind, a poster by name.
+  const img = P.fromFileName("2026_Spring-Field_Trip_photo_FINAL (2).jpg");
+  assert.strictEqual(img.title, "Spring Field Trip photo");
+  assert.strictEqual(img.type, "image-photograph");
+  assert.ok(img.titleFromName && img.fromFile);
+  assert.strictEqual(P.fromFileName("NARST poster.pdf").type, "presentation-conferencePoster");
+  const imgForm = W.toForm(img);
+  assert.match(field(imgForm, 3, "Primary Contributors").note, /couldn't read names/);
+  assert.match(field(imgForm, 1, "File Upload").note, /editable original/);
+
+  // A Word lesson plan without an abstract is a lesson plan, not a preprint.
+  const lp = P.fromPaper([
+    {text: "Exploring Buoyancy with Clay Boats", size: 20, style: "Title"},
+    {text: "Ana Lopez"},
+    {text: "Grade level: 6–8"},
+    {text: "Learning objectives: Students will be able to explain why boats float."}], "buoyancy.docx");
+  assert.strictEqual(lp.type, "instructionalResource-lessonPlan");
+  assert.deepStrictEqual(lp.creators.map((c) => c.family), ["Lopez"]);
+  // A paper that mentions learning objectives but has an abstract is still a preprint.
+  assert.strictEqual(P.fromPaper([{text: "A Study of Lessons", size: 20, style: "Title"}, {text: "Abstract"},
+    {text: "We studied learning objectives in 40 classrooms."}], "study.docx").type, "textDocument-preprint");
+
+  // PowerPoint: the title placeholder of slide 1 is the title, the subtitle holds the names, other slides follow.
+  const s1 = '<p:sld><p:cSld><p:spTree>' +
+    '<p:sp><p:nvSpPr><p:nvPr><p:ph type="ctrTitle"/></p:nvPr></p:nvSpPr><p:txBody><a:p><a:r><a:t>Teaching Evolution</a:t></a:r></a:p><a:p><a:r><a:t>with Local Fossils</a:t></a:r></a:p></p:txBody></p:sp>' +
+    '<p:sp><p:nvSpPr><p:nvPr><p:ph type="subTitle" idx="1"/></p:nvPr></p:nvSpPr><p:txBody><a:p><a:r><a:t>Rosa Diaz and Tom Becker</a:t></a:r></a:p><a:p><a:r><a:t>Field Museum of Natural History</a:t></a:r></a:p></p:txBody></p:sp>' +
+    '</p:spTree></p:cSld></p:sld>';
+  const s2 = '<p:sld><p:cSld><p:spTree><p:sp><p:nvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr><p:txBody><a:p><a:r><a:t>Acknowledgments</a:t></a:r></a:p></p:txBody></p:sp>' +
+    '<p:sp><p:txBody><a:p><a:r><a:t>Supported by NSF award 2148290.</a:t></a:r></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>';
+  const deck = P.fromPaper(P.slideLines(s1, 1).concat(P.slideLines(s2, 2)), "evolution talk.pptx");
+  assert.strictEqual(deck.title, "Teaching Evolution with Local Fossils");
+  assert.strictEqual(deck.type, "presentation-slides");
+  assert.deepStrictEqual(deck.creators.map((c) => [c.given, c.family, c.affiliation]),
+    [["Rosa", "Diaz", "Field Museum of Natural History"], ["Tom", "Becker", "Field Museum of Natural History"]]);
+  assert.deepStrictEqual(deck.funding, [{funder: "U.S. National Science Foundation", award: "2148290"}]);
+  assert.match(field(W.toForm(deck), 1, "File Upload").note, /PowerPoint, Keynote/);
 }
