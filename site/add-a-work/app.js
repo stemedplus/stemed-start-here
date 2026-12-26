@@ -139,7 +139,7 @@
     $("cands").querySelector("h2").focus();
   }
 
-  // ---------- reading a paper (in the browser; nothing is uploaded) ----------
+  // ---------- reading the work's own file (in the browser; nothing is uploaded) ----------
   function loadScript(src) {
     return new Promise(function (ok, fail) {
       var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error("Couldn't load " + src)); };
@@ -154,6 +154,18 @@
       if (!doc) throw new Error("notdocx");
       return doc.async("string");
     }).then(P.docxLines);
+  }
+  function readPptx(buf) {
+    return (window.JSZip ? Promise.resolve() : loadScript(VENDOR + "jszip.min.js")).then(function () {
+      return window.JSZip.loadAsync(buf);
+    }).then(function (zip) {
+      var slides = Object.keys(zip.files).filter(function (n) { return /^ppt\/slides\/slide\d+\.xml$/.test(n); })
+        .sort(function (a, b) { return +a.match(/\d+/)[0] - +b.match(/\d+/)[0]; }).slice(0, 60);
+      if (!slides.length) throw new Error("notpptx");
+      return Promise.all(slides.map(function (n) { return zip.file(n).async("string"); }));
+    }).then(function (xmls) {
+      return [].concat.apply([], xmls.map(function (x, i) { return P.slideLines(x, i + 1); }));
+    });
   }
   function readPdf(buf) {
     return import(new URL(VENDOR + "pdf.min.mjs", document.baseURI).href).then(function (pdfjs) {
@@ -174,7 +186,15 @@
       }
       var chain = Promise.resolve();
       for (var i = 1; i <= n; i++) chain = chain.then(page.bind(null, i));
-      return chain.then(function () { return pdfLines(pages); });
+      return chain.then(function () {
+        var lines = pdfLines(pages);
+        // Page shapes say a lot: one very large page is a poster; several landscape pages are usually slides.
+        return pdf.getPage(1).then(function (pg) {
+          var v = pg.getViewport({scale: 1});
+          lines.meta = {pages: pdf.numPages, w: v.width, h: v.height};
+          return lines;
+        });
+      });
     });
   }
   // Text items -> lines, reading a two-column page left column first.
@@ -214,33 +234,47 @@
     });
     return out;
   }
+  var READABLE = {pdf: 40, docx: 40, pptx: 80, tex: 10, txt: 10, md: 10};   // file types we read, and the most MB we'll read
   function readPaper() {
     var file = $("paper").files[0];
     if (!file) return;
     $("cands").hidden = true; $("results").hidden = true;
     var name = file.name, ext = (name.split(".").pop() || "").toLowerCase();
-    if (file.size > 40 * 1024 * 1024) { status("That file is over 40 MB. Save a smaller copy (just the paper) and try again.", "warn"); return; }
-    if (["pdf", "docx", "tex", "txt"].indexOf(ext) < 0) { status("Choose a Word file (.docx), a LaTeX file (.tex), or a PDF. For older Word files (.doc), save as .docx first.", "warn"); return; }
+    // Recordings, images, data, models, or a file too big to read: start from its name and kind.
+    if (!READABLE[ext] || file.size > READABLE[ext] * 1024 * 1024) {
+      show(P.fromFileName(name));
+      if (READABLE[ext]) status("That file is too big to read here, so the title comes from its file name. Check it, and fill in the rest.", "warn");
+      else if (/^(doc|ppt|rtf|odt|odp|pages|key)$/.test(ext)) status("We can't read ." + esc(ext) + " files here, so the title comes from the file name. Save a copy as Word (.docx), PowerPoint (.pptx) or PDF to fill in more.", "warn");
+      $("paper").value = "";
+      return;
+    }
     status("Reading " + esc(name) + "… (in your browser; nothing is uploaded)", "busy");
     var job = ext === "tex" ? file.text().then(function (src) { return P.fromTex(src, name); }) :
-      ext === "txt" ? file.text().then(P.textLines) :
-      file.arrayBuffer().then(function (buf) { return ext === "pdf" ? readPdf(buf) : readDocx(buf); });
+      (ext === "txt" || ext === "md") ? file.text().then(P.textLines) :
+      file.arrayBuffer().then(function (buf) { return ext === "pdf" ? readPdf(buf) : ext === "pptx" ? readPptx(buf) : readDocx(buf); });
     job.then(function (lines) {
       var rec = Array.isArray(lines) ? (lines.length ? P.fromPaper(lines, name) : null) : lines;
       if (!rec) throw new Error("empty");
       if (ext === "tex" && !rec.title) throw new Error("notex");
+      if (!rec.title) { rec.title = P.titleFromName(name); rec.titleFromName = !!rec.title; }
       if (!rec.title) throw new Error("notitle");
+      var meta = lines && lines.meta;
+      if (meta && !/poster/i.test(rec.type)) {
+        if (meta.pages === 1 && Math.max(meta.w, meta.h) > 1190) rec.type = "presentation-conferencePoster";
+        else if (meta.pages >= 3 && meta.w > meta.h && !rec.abstract) rec.type = "presentation-slides";
+      }
       show(rec);
-      if (rec.foundDoi) status("This paper mentions a DOI, <b>" + esc(rec.foundDoi) + "</b>. If that's the DOI of this work (not of something it cites), " +
+      if (rec.foundDoi) status("This file mentions a DOI, <b>" + esc(rec.foundDoi) + "</b>. If that's the DOI of this work (not of something it cites), " +
         '<a href="#" id="use-doi">look it up instead</a> for the most exact details.', "warn");
       var u = $("use-doi");
       if (u) u.addEventListener("click", function (e) { e.preventDefault(); $("q").value = rec.foundDoi; find(); window.scrollTo(0, 0); });
     }).catch(function (err) {
       var m = {
         empty: "We couldn't find any text in that file. If it's a scan, it has no text to read: use a PDF saved from your word processor instead.",
-        notitle: "We read the file but couldn't tell which line is the title. Check that the first page starts with the title, or fill the fields in by hand.",
+        notitle: "We read the file but couldn't tell which line is the title. Check that it starts with the title, or fill the fields in by hand.",
+        notpptx: "That doesn't look like a PowerPoint file. Save it again as .pptx, or as a PDF.",
         notdocx: "That doesn't look like a Word file. Save it again as .docx, or as a PDF.",
-        notex: "We couldn't find a \\title in that LaTeX file. Choose the main .tex file (the one with \\begin{document}), or a PDF of the paper."
+        notex: "We couldn't find a \\title in that LaTeX file. Choose the main .tex file (the one with \\begin{document}), or a PDF of the work."
       }[err.message] || "We couldn't read that file (" + esc(err.message) + "). Try saving it as a PDF from your word processor.";
       status(m, "warn");
     }).then(function () { $("paper").value = ""; });
@@ -259,13 +293,15 @@
   function render() {
     var form = W.toForm(current);
     $("found").textContent = form.title || "Your work";
-    $("eyebrow").textContent = current.fromFile ? "From your paper" : "We found your work";
+    $("eyebrow").textContent = current.fromFile ? "From your file" : "We found your work";
     var SRC = {Crossref: "Crossref, where publishers register their articles and books", DataCite: "DataCite, where repositories such as Zenodo and arXiv register their work",
       "Open Library": "Open Library, a public catalog of books"};
     $("found-src").textContent = current.fromFile ?
-      "Read from " + current.fileName + ", here in your browser: the file wasn't uploaded anywhere. Reading a paper is never perfect, so check each field before you paste it" +
-        (/\.pdf$/i.test(current.fileName) ? " (a Word or LaTeX file reads more accurately than a PDF, if you have one). " : ". ") +
-        "It's set up as a Preprint; if Working paper or another type fits better, choose it here." :
+      (current.titleFromName ?
+        "There's no text to read from this file, so the title comes from its name (" + current.fileName + ") and the type from what kind of file it is. Check both, and fill in the rest. " :
+        "Read from " + current.fileName + ", here in your browser: the file wasn't uploaded anywhere. Reading a file is never perfect, so check each field before you paste it" +
+        (/\.pdf$/i.test(current.fileName) ? " (a Word, LaTeX or PowerPoint file reads more accurately than a PDF, if you have one). " : ". ")) +
+        "Our guess for the resource type is \u201c" + (W.TYPES[current.type] || "Other") + "\u201d. KC Works has 78 types, so choose the right one here." :
       (current.doi ? "DOI " + current.doi + ". " : "") + "Details come from " + (SRC[current.source] || current.source) +
       ". Publishers sometimes make mistakes, so read each field before you paste it.";
     var out = $("out"); out.innerHTML = "";
@@ -317,9 +353,12 @@
   }
 
   // ---------- setup ----------
-  var sel = $("type");
+  // All of KC Works' resource types, grouped as KC Works groups them.
+  var sel = $("type"), groups = {};
   Object.keys(W.TYPES).forEach(function (id) {
-    var o = document.createElement("option"); o.value = id; o.textContent = W.TYPES[id]; sel.appendChild(o);
+    var g = id.split("-")[0];
+    if (!groups[g]) { groups[g] = document.createElement("optgroup"); groups[g].label = W.GROUPS[g] || g; sel.appendChild(groups[g]); }
+    var o = document.createElement("option"); o.value = id; o.textContent = W.TYPES[id]; groups[g].appendChild(o);
   });
   sel.addEventListener("change", function () { if (current) { current.type = sel.value; render(); } });
   $("form").addEventListener("submit", find);

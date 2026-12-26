@@ -1,5 +1,6 @@
-// Add a Work helper: reads the title, authors, abstract, keywords and funding from a paper that
-// isn't published yet, so the KC Works fields can be filled from the paper itself.
+// Add a Work helper: fills the KC Works fields from a work's own file when there's no DOI to look up:
+// a paper, slides, a poster, a lesson plan, data, a recording, an image... Text is read where there is
+// any (Word, LaTeX, PDF, PowerPoint, plain text); the resource type is guessed from the file and its text.
 // Pure functions only (no network, no page), so tests can run them in Node. The page reads the
 // file in the browser (pdf.js for PDF, JSZip for Word) and hands this module a list of lines:
 //   {text, size, bold, style, page}   size = font size (PDF points, or Word size); style = Word paragraph style
@@ -153,6 +154,57 @@
     return m ? m[0] : "";
   }
 
+  // ---------- guessing the resource type ----------
+  // From the file name alone (for files with no text to read, or as a starting point).
+  var BY_EXT = [
+    [/^(pptx?|key|odp)$/, "presentation-slides"],
+    [/^(csv|tsv|xlsx?|ods|sav|dta|parquet|json|xml|nc|h5|hdf5|rds|rdata)$/, "dataset"],
+    [/^ipynb$/, "software-computationalNotebook"],
+    [/^(py|r|js|ts|java|c|cpp|m|jl|sh|rb|go|rs|zip|tar|gz)$/, "software"],
+    [/^(stl|obj|glb|gltf|ply|fbx|3mf|step|stp|blend)$/, "software-3DModel"],
+    [/^(mp3|wav|m4a|aac|flac|ogg|aiff?)$/, "audiovisual-audioRecording"],
+    [/^(mp4|mov|m4v|avi|mkv|webm|wmv)$/, "audiovisual-videoRecording"],
+    [/^(jpe?g|png|gif|tiff?|webp|heic|bmp|raw|cr2|nef)$/, "image-photograph"],
+    [/^(svg|ai|eps|psd)$/, "image"],
+    [/^(geojson|kml|kmz|shp)$/, "image-map"],
+    [/^(mscz|musicxml|mxl|mid|midi)$/, "textDocument-musicalNotation"],
+    [/^(epub)$/, "textDocument-book"]
+  ];
+  function typeFromName(name) {
+    var ext = String(name || "").split(".").pop().toLowerCase();
+    for (var i = 0; i < BY_EXT.length; i++) if (BY_EXT[i][0].test(ext)) return BY_EXT[i][1];
+    return "";
+  }
+  // From the words in a text document. The first clear match wins; a paper with an abstract is a preprint.
+  var BY_TEXT = [
+    [/\b(lesson plan|learning objectives?|students will be able to|grade level|materials needed)\b/i, "instructionalResource-lessonPlan"],
+    [/\b(syllabus|course description|office hours|grading policy|course schedule)\b/i, "instructionalResource-syllabus"],
+    [/\b(curriculum|unit plan|scope and sequence)\b/i, "instructionalResource-curriculum"],
+    [/\bdata management (and sharing )?plan\b/i, "textDocument-dataManagementPlan"],
+    [/\b(submitted in (partial )?fulfil?lment|doctor of philosophy|master of (arts|science|education))\b/i, "textDocument-thesis"],
+    [/\b(project summary|specific aims|statement of work|budget justification|proposal)\b/i, "textDocument-proposal"],
+    [/\bwhite paper\b/i, "textDocument-whitePaper"],
+    [/\b(interviewer|interviewee|transcript)\s*:/i, "textDocument-interviewTranscript"],
+    [/\b(executive summary|technical report|annual report|final report)\b/i, "textDocument-report"],
+    [/\b(abstract|summary)\b/i, "textDocument-preprint"]
+  ];
+  function typeFromText(text) {
+    var head = String(text || "").slice(0, 4000);
+    for (var i = 0; i < BY_TEXT.length; i++) if (BY_TEXT[i][0].test(head)) return BY_TEXT[i][1];
+    return "";
+  }
+  function guessType(fileName, title, fromText) {
+    if (/poster/i.test(String(fileName) + " " + String(title))) return "presentation-conferencePoster";
+    return typeFromName(fileName) || fromText || "textDocument-other";
+  }
+  // A readable title from a file name: "2026_spring-STEM_poster_v3.pptx" -> "Spring STEM poster".
+  function titleFromName(name) {
+    var t = String(name || "").replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").replace(/(\D)-(\D)/g, "$1 $2")
+      .replace(/\b(final|draft|copy|v\d+|version \d+|\d{4}[-.]?\d{2}[-.]?\d{2}|\d{8})\b/gi, "").replace(/\(\d+\)/g, "");
+    t = clean(t.replace(/^\d{4}\s+/, "")).replace(/^[\s\-–.]+|[\s\-–.]+$/g, "");
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+  }
+
   // ---------- one record, in the shape workmeta.js uses ----------
   function fromPaper(lines, fileName) {
     lines = (lines || []).map(function (l) { return {text: clean(l.text), size: l.size || 0, bold: !!l.bold, style: l.style || "", page: l.page || 1}; })
@@ -168,7 +220,7 @@
     var english = (all.match(/\b(the|and|of|to|in|that|is)\b/gi) || []).length > all.split(/\s+/).length * 0.05;
     return {
       source: "your file", fromFile: true, fileName: fileName || "", doi: "", foundDoi: findDoi(top),
-      type: "textDocument-preprint", title: t.title, subtitle: t.subtitle, date: today(),
+      type: guessType(fileName, t.title, abs.abstract ? "textDocument-preprint" : typeFromText(all)), title: t.title, subtitle: t.subtitle, date: today(),
       abstract: abs.abstract, container: "", volume: "", issue: "", pages: "", publisher: "", place: "",
       issn: [], isbn: [], url: "", language: english ? "English" : "", keywords: findKeywords(lines), subjects: [],
       creators: au.creators, editors: [], funding: findFunding(all), license: null, licenseNote: "",
@@ -280,7 +332,7 @@
     var top = texText(src.split(/\\begin\{abstract\}/)[0]);
     return {
       source: "your file", fromFile: true, fileName: fileName || "", doi: "", foundDoi: findDoi(top),
-      type: "textDocument-preprint", title: title, subtitle: subtitle, date: today(),
+      type: abstract ? "textDocument-preprint" : (typeFromText(all) || "textDocument-other"), title: title, subtitle: subtitle, date: today(),
       abstract: clean(abstract), container: "", volume: "", issue: "", pages: "", publisher: "", place: "",
       issn: [], isbn: [], url: "", language: english ? "English" : "", keywords: keywords, subjects: [],
       creators: people.map(function (pp, k) {
@@ -292,5 +344,37 @@
     };
   }
 
-  return {fromPaper: fromPaper, fromTex: fromTex, docxLines: docxLines, textLines: textLines, findFunding: findFunding, splitName: splitName, findDoi: findDoi};
+  // ---------- PowerPoint: one slide's XML -> lines ----------
+  // The title placeholder becomes a Title line; the first slide's other text (often names and affiliations) follows it.
+  function slideLines(xml, n) {
+    var out = [];
+    (String(xml).match(/<p:sp>[\s\S]*?<\/p:sp>/g) || []).forEach(function (sp) {
+      var ph = (sp.match(/<p:ph[^>]*type="([^"]+)"/) || [])[1] || "";
+      var paras = (sp.match(/<a:p>[\s\S]*?<\/a:p>/g) || []).map(function (p) {
+        var t = "", m, re = /<a:t>([^<]*)<\/a:t>/g;
+        while ((m = re.exec(p))) t += m[1];
+        return t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+      }).filter(function (t) { return clean(t); });
+      var title = /^(title|ctrTitle)$/.test(ph);
+      if (title) paras = [paras.join(" ")];
+      paras.forEach(function (t) { out.push({text: t, size: title ? 28 : 14, style: title && n === 1 ? "Title" : "", page: n === 1 ? 1 : 2}); });
+    });
+    // Put the title first on each slide.
+    return out.sort(function (a, b) { return (b.size - a.size); });
+  }
+
+  // ---------- a file with no text to read: a recording, an image, data, a model... ----------
+  function fromFileName(fileName) {
+    return {
+      source: "your file", fromFile: true, fileName: fileName || "", doi: "", foundDoi: "",
+      type: guessType(fileName, "", "other"), title: titleFromName(fileName), subtitle: "", date: today(), titleFromName: true,
+      abstract: "", container: "", volume: "", issue: "", pages: "", publisher: "", place: "", issn: [], isbn: [], url: "",
+      language: "", keywords: [], subjects: [], creators: [], editors: [], funding: [], license: null, licenseNote: "",
+      edition: "", event: null, institution: "", series: "", movedOrgs: [], affiliations: []
+    };
+  }
+
+  return {fromPaper: fromPaper, fromTex: fromTex, fromFileName: fromFileName, docxLines: docxLines, slideLines: slideLines, textLines: textLines,
+    typeFromName: typeFromName, typeFromText: typeFromText, titleFromName: titleFromName,
+    findFunding: findFunding, splitName: splitName, findDoi: findDoi};
 });
