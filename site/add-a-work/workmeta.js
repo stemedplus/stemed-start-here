@@ -379,7 +379,9 @@
         (rec.licenseNote ? "The record lists a license we can't match: " + rec.licenseNote + ". Check it before choosing." :
           "No open license is listed. If the publisher holds the copyright, check your publishing agreement: you may only be allowed to share the accepted manuscript."),
         }),
-      f("File Upload", "", {note: "Upload your own copy of the work (PDF or other file). This helper can't attach files.", manual: true})
+      f("File Upload", "", {note: rec.fromFile ?
+        "Upload two files: a PDF, so anyone can read it, and your Word or LaTeX file (for LaTeX, the .tex file, or a .zip with its figures and .bib), so the work can be updated and built on later. This helper can't attach files." :
+        "Upload your own copy of the work (PDF or other file). This helper can't attach files.", manual: true})
     ]});
 
     // 2. Basics
@@ -450,7 +452,9 @@
 
     // 5. Make It Findable
     pagesOut.push({step: 5, name: "Make It Findable", fields: [
-      f("Community submission", "STEMEd+ Commons", {note: "Choose STEMEd+ Commons so the work joins the STEMEd+ Library."}),
+      rec.collection && rec.collection.title ?
+        f("Community submission", rec.collection.title, {note: "Choose " + rec.collection.title + ". The Open Add a work button above already picks it for you. Works in this collection also appear in the STEMEd+ Library."}) :
+        f("Community submission", "STEMEd+ Commons", {note: "Choose STEMEd+ Commons so the work joins the STEMEd+ Library."}),
       f("Subjects", rec.subjects.slice(0, 6).join("\n"), {long: true, empty: !rec.subjects.length,
         note: "KC Works picks subjects from its own list. Search for these words and choose the closest match."}),
       f("User-defined Keywords", rec.keywords.join(", "), {empty: !rec.keywords.length, note: rec.keywords.length ? "Add each one separately." : "Add a few words people would search for."})

@@ -219,3 +219,43 @@ console.log("add a work: ok");
   assert.deepStrictEqual(P.splitName("Ludwig van Beethoven, PhD"), {given: "Ludwig", family: "van Beethoven"});
   assert.deepStrictEqual(P.splitName("Rahman, Aisha"), {given: "Aisha", family: "Rahman"});
 }
+
+// ---------- LaTeX, and choosing a subcollection ----------
+{
+  const P = require("../site/add-a-work/paperparse.js");
+  const tex = String.raw`\documentclass{article}
+% \title{An old title left in a comment}
+\title{Modeling Climate Feedbacks in High School Physics:\\ A Design Study}
+\author{Jos\'e Mart\'{\i}nez\thanks{Corresponding author. Supported by the National Science Foundation under Grant No.~DRL-2226271.} \and Hannah M\"uller \and Wei Zhang}
+\affil{University of Michigan, Ann Arbor, MI}
+\begin{document}
+\maketitle
+\begin{abstract}
+We report a design study in which students built computational models of climate feedbacks over 3--4 weeks~\cite{lee2020}. Students' models improved.
+\end{abstract}
+\keywords{climate education; computational modeling; physics}
+\section{Introduction}
+As shown in https://doi.org/10.1002/sce.21234, models help.
+\end{document}`;
+  const r = P.fromTex(tex, "paper.tex");
+  assert.strictEqual(r.title, "Modeling Climate Feedbacks in High School Physics", "a commented-out \\title is ignored");
+  assert.strictEqual(r.subtitle, "A Design Study");
+  assert.deepStrictEqual(r.creators.map((c) => [c.given, c.family, c.affiliation]),
+    [["José", "Martínez", "University of Michigan, Ann Arbor, MI"], ["Hannah", "Müller", "University of Michigan, Ann Arbor, MI"], ["Wei", "Zhang", "University of Michigan, Ann Arbor, MI"]],
+    "accents are turned into letters, \\thanks is dropped from the name, one \\affil goes to everyone");
+  assert.strictEqual(r.abstract, "We report a design study in which students built computational models of climate feedbacks over 3–4 weeks. Students' models improved.");
+  assert.deepStrictEqual(r.keywords, ["climate education", "computational modeling", "physics"]);
+  assert.deepStrictEqual(r.funding, [{funder: "U.S. National Science Foundation", award: "DRL-2226271"}], "funding found in \\thanks");
+  assert.strictEqual(r.foundDoi, "", "a DOI cited in the body isn't the paper's own");
+
+  // A LaTeX or Word paper: upload both the PDF and the source file.
+  const form = W.toForm(r);
+  assert.match(field(form, 1, "File Upload").note, /a PDF.*and your Word or LaTeX file/);
+
+  // A chosen subcollection becomes the community to submit to.
+  r.collection = {slug: "humetainstrumentlibrary", title: "HuMeta Instrument Library"};
+  const f2 = W.toForm(r);
+  assert.strictEqual(val(f2, 5, "Community submission"), "HuMeta Instrument Library");
+  assert.match(field(f2, 5, "Community submission").note, /also appear in the STEMEd\+ Library/);
+  assert.strictEqual(val(W.toForm(Object.assign({}, r, {collection: null})), 5, "Community submission"), "STEMEd+ Commons");
+}

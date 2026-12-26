@@ -4,6 +4,20 @@
   var W = window.WorkMeta, P = window.PaperParse, $ = function (id) { return document.getElementById(id); };
   var VENDOR = "../profile-helper/vendor/";   // the same pdf.js and JSZip the Profile Helper uses
   var KC_NEW = "https://works.hcommons.org/uploads/new?community=stemedplus&page=1";
+  // The subcollections taking deposits, published daily by the STEMEd+ Library.
+  var COLLECTIONS = "https://stemedplus.github.io/stemed-library/collections.json";
+  var collections = [], wanted = new URLSearchParams(location.search).get("collection") || "";
+  function kcLink(slug) { return "https://works.hcommons.org/uploads/new?community=" + encodeURIComponent(slug || "stemedplus") + "&page=1"; }
+  function chosenCollection() {
+    var slug = $("coll").value;
+    return collections.filter(function (c) { return c.slug === slug; })[0] || null;
+  }
+  function setCollectionLinks() {
+    var c = chosenCollection();
+    $("kc-link").href = kcLink(c && c.slug); $("kc-link-2").href = kcLink(c && c.slug);
+    $("kc-chosen").textContent = c ? c.title : "STEMEd+ Commons";
+    if (current) current.collection = c;
+  }
   var current = null; // the looked-up record
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
@@ -206,13 +220,15 @@
     $("cands").hidden = true; $("results").hidden = true;
     var name = file.name, ext = (name.split(".").pop() || "").toLowerCase();
     if (file.size > 40 * 1024 * 1024) { status("That file is over 40 MB. Save a smaller copy (just the paper) and try again.", "warn"); return; }
-    if (["pdf", "docx", "txt"].indexOf(ext) < 0) { status("Choose a PDF, a Word file (.docx), or a plain text file. For older Word files (.doc), save as .docx first.", "warn"); return; }
+    if (["pdf", "docx", "tex", "txt"].indexOf(ext) < 0) { status("Choose a Word file (.docx), a LaTeX file (.tex), or a PDF. For older Word files (.doc), save as .docx first.", "warn"); return; }
     status("Reading " + esc(name) + "… (in your browser; nothing is uploaded)", "busy");
-    var job = ext === "txt" ? file.text().then(P.textLines) :
+    var job = ext === "tex" ? file.text().then(function (src) { return P.fromTex(src, name); }) :
+      ext === "txt" ? file.text().then(P.textLines) :
       file.arrayBuffer().then(function (buf) { return ext === "pdf" ? readPdf(buf) : readDocx(buf); });
     job.then(function (lines) {
-      if (!lines.length) throw new Error("empty");
-      var rec = P.fromPaper(lines, name);
+      var rec = Array.isArray(lines) ? (lines.length ? P.fromPaper(lines, name) : null) : lines;
+      if (!rec) throw new Error("empty");
+      if (ext === "tex" && !rec.title) throw new Error("notex");
       if (!rec.title) throw new Error("notitle");
       show(rec);
       if (rec.foundDoi) status("This paper mentions a DOI, <b>" + esc(rec.foundDoi) + "</b>. If that's the DOI of this work (not of something it cites), " +
@@ -223,7 +239,8 @@
       var m = {
         empty: "We couldn't find any text in that file. If it's a scan, it has no text to read: use a PDF saved from your word processor instead.",
         notitle: "We read the file but couldn't tell which line is the title. Check that the first page starts with the title, or fill the fields in by hand.",
-        notdocx: "That doesn't look like a Word file. Save it again as .docx, or as a PDF."
+        notdocx: "That doesn't look like a Word file. Save it again as .docx, or as a PDF.",
+        notex: "We couldn't find a \\title in that LaTeX file. Choose the main .tex file (the one with \\begin{document}), or a PDF of the paper."
       }[err.message] || "We couldn't read that file (" + esc(err.message) + "). Try saving it as a PDF from your word processor.";
       status(m, "warn");
     }).then(function () { $("paper").value = ""; });
@@ -231,6 +248,7 @@
 
   function show(rec) {
     current = rec;
+    current.collection = chosenCollection();
     status("");
     $("type").value = W.TYPES[rec.type] ? rec.type : "textDocument-other";
     render();
@@ -245,7 +263,8 @@
     var SRC = {Crossref: "Crossref, where publishers register their articles and books", DataCite: "DataCite, where repositories such as Zenodo and arXiv register their work",
       "Open Library": "Open Library, a public catalog of books"};
     $("found-src").textContent = current.fromFile ?
-      "Read from " + current.fileName + ", here in your browser: the file wasn't uploaded anywhere. Reading a paper is never perfect, so check each field before you paste it. " +
+      "Read from " + current.fileName + ", here in your browser: the file wasn't uploaded anywhere. Reading a paper is never perfect, so check each field before you paste it" +
+        (/\.pdf$/i.test(current.fileName) ? " (a Word or LaTeX file reads more accurately than a PDF, if you have one). " : ". ") +
         "It's set up as a Preprint; if Working paper or another type fits better, choose it here." :
       (current.doi ? "DOI " + current.doi + ". " : "") + "Details come from " + (SRC[current.source] || current.source) +
       ". Publishers sometimes make mistakes, so read each field before you paste it.";
@@ -306,6 +325,17 @@
   $("form").addEventListener("submit", find);
   $("paper").addEventListener("change", readPaper);
   $("kc-link").href = KC_NEW; $("kc-link-2").href = KC_NEW;
+  // The collection menu: if the list can't be read, the menu just offers the STEMEd+ Library.
+  $("coll").addEventListener("change", function () { setCollectionLinks(); if (current) render(); });
+  getJSON(COLLECTIONS).then(function (list) {
+    collections = (list || []).filter(function (c) { return c && c.slug && c.title; });
+    collections.forEach(function (c) {
+      var o = document.createElement("option"); o.value = c.slug; o.textContent = c.title; $("coll").appendChild(o);
+    });
+    if (wanted && collections.some(function (c) { return c.slug === wanted; })) $("coll").value = wanted;
+    setCollectionLinks();
+    if (current) render();
+  }, function () {});
   Array.prototype.forEach.call(document.querySelectorAll("[data-try]"), function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); $("q").value = a.getAttribute("data-try"); find(); });
   });

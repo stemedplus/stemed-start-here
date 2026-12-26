@@ -147,8 +147,9 @@ input.line{font-weight:700}
   <div class="row"><button class="btn" id="go" type="submit">Find my work</button></div>
   <p class="try">Try one: <a href="#" data-try="10.1073/pnas.1319030111">a journal article</a> · <a href="#" data-try="https://doi.org/10.1007/978-3-030-24013-4">a book</a> · <a href="#" data-try="https://arxiv.org/abs/1706.03762">an arXiv preprint</a> · <a href="#" data-try="Prain and Hand, Theorizing the Future of Science Education Research, Springer 2019">a citation</a></p>
   <div class="paper">
-    <p><strong>Not published yet?</strong> Start from the paper itself instead. Choose your PDF or Word file and we'll fill in the title, authors, abstract, keywords and funding. The file is read here in your browser and isn't uploaded anywhere.</p>
-    <input type="file" id="paper" class="sr" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+    <p><strong>Not published yet?</strong> Start from the paper itself instead. Choose your paper and we'll fill in the title, authors, abstract, keywords and funding. The file is read here in your browser and isn't uploaded anywhere.</p>
+    <p class="hint"><b>A Word (.docx) or LaTeX (.tex) file works best here:</b> it says which line is the title, who the authors are, and where the abstract is. A PDF works too, but we have to guess more. When you deposit in KC Works, upload a PDF <i>and</i> your Word or LaTeX file, so others can read the work and it can be updated later.</p>
+    <input type="file" id="paper" class="sr" accept=".docx,.tex,.pdf,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/x-tex,text/x-tex,application/pdf,text/plain">
     <label class="btn ghost filebtn" for="paper">Choose your paper</label>
   </div>
   <p class="status" id="status" role="status" aria-live="polite" hidden></p>
@@ -171,6 +172,11 @@ input.line{font-weight:700}
         <span class="typerow"><label for="type" class="sr">Resource type</label><select id="type"></select></span>
         <span class="hint">If it's wrong (say, a preprint marked as a journal article), change it here and the cards below change to match.</span>
       </li>
+      <li id="coll-step">
+        <b>Choose where it goes.</b> Every work joins the STEMEd+ Library. If it belongs to a group's or project's collection, pick that collection too.
+        <span class="typerow"><label for="coll" class="sr">Collection</label><select id="coll"><option value="">STEMEd+ Library</option></select></span>
+        <span class="hint">Works in a collection also appear in the STEMEd+ Library. Want a collection for your own group or project? <a href="https://stemedplus.org/contact-us/" target="_blank" rel="noopener">Ask us</a>.</span>
+      </li>
       <li>
         <b>Open KC Works in a new tab</b> and sign in. Keep this page beside it.
         <span class="typerow"><a class="kcbtn" id="kc-link" target="_blank" rel="noopener">Open Add a work in KC Works ↗</a></span>
@@ -186,9 +192,9 @@ input.line{font-weight:700}
   <section class="card steps">
     <h2>Then, in KC Works</h2>
     <ol>
-      <li><strong>Sign in</strong> and open <a id="kc-link-2" target="_blank" rel="noopener">Add a work</a>. It opens with STEMEd+ Commons chosen.</li>
+      <li><strong>Sign in</strong> and open <a id="kc-link-2" target="_blank" rel="noopener">Add a work</a>. It opens with <span id="kc-chosen">STEMEd+ Commons</span> chosen.</li>
       <li><strong>Pick the Resource Type first.</strong> The form changes to match it.</li>
-      <li><strong>Upload your file</strong>, choose a license, and paste each field from the cards above.</li>
+      <li><strong>Upload your file</strong>, choose a license, and paste each field from the cards above. Sharing your own paper? Upload a PDF and your Word or LaTeX file together.</li>
       <li>On the last page, choose who can see the work, then <strong>Save draft</strong>, <strong>Preview</strong>, and <strong>Publish</strong>. STEMEd+ moderators review it for the STEMEd+ Library.</li>
     </ol>
   </section>

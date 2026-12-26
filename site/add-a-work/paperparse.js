@@ -205,5 +205,90 @@
     return String(text).split(/\r?\n/).map(function (t, i) { return {text: t, size: 0, page: i < 60 ? 1 : 2}; });
   }
 
-  return {fromPaper: fromPaper, docxLines: docxLines, textLines: textLines, findFunding: findFunding, splitName: splitName, findDoi: findDoi};
+  // ---------- LaTeX: read the commands themselves ----------
+  // \title, \author (\and, \\, commas), \affil/\affiliation/\institute, the abstract environment,
+  // \keywords or a keyword environment, and funding from \thanks, \funding or an acknowledgments section.
+  var ACCENTS = {"'": {a: "á", e: "é", i: "í", o: "ó", u: "ú", y: "ý", A: "Á", E: "É", I: "Í", O: "Ó", U: "Ú", c: "ć", n: "ń", s: "ś", z: "ź"},
+    "`": {a: "à", e: "è", i: "ì", o: "ò", u: "ù", A: "À", E: "È"}, '"': {a: "ä", e: "ë", i: "ï", o: "ö", u: "ü", A: "Ä", O: "Ö", U: "Ü"},
+    "^": {a: "â", e: "ê", i: "î", o: "ô", u: "û"}, "~": {n: "ñ", a: "ã", o: "õ", N: "Ñ"}, "c": {c: "ç", C: "Ç", s: "ş"}, "v": {c: "č", s: "š", z: "ž", r: "ř", C: "Č", S: "Š", Z: "Ž"}};
+  // The text inside the braces that follow position i (which points at "{"), allowing nested braces.
+  function braced(src, i) {
+    if (src[i] !== "{") return null;
+    var depth = 0;
+    for (var j = i; j < src.length; j++) {
+      if (src[j] === "\\") { j++; continue; }
+      if (src[j] === "{") depth++;
+      else if (src[j] === "}" && --depth === 0) return {text: src.slice(i + 1, j), end: j + 1};
+    }
+    return null;
+  }
+  // Every argument of \name{...} (skipping [options]).
+  function args(src, name) {
+    var out = [], re = new RegExp("\\\\" + name + "\\*?\\s*(\\[[^\\]]*\\])?\\s*(?=\\{)", "g"), m;
+    while ((m = re.exec(src))) { var b = braced(src, m.index + m[0].length); if (b) { out.push(b.text); re.lastIndex = b.end; } }
+    return out;
+  }
+  function env(src, name) {
+    var m = src.match(new RegExp("\\\\begin\\{" + name + "\\}(?:\\[[^\\]]*\\])?([\\s\\S]*?)\\\\end\\{" + name + "\\}"));
+    return m ? m[1] : "";
+  }
+  function dropCmd(src, name) {   // remove \name{...} with its argument
+    var out = "", i = 0, re = new RegExp("\\\\" + name + "\\*?\\s*(\\[[^\\]]*\\])?\\s*(?=\\{)", "g"), m;
+    while ((m = re.exec(src))) { var b = braced(src, m.index + m[0].length); if (!b) break; out += src.slice(i, m.index); i = b.end; re.lastIndex = b.end; }
+    return out + src.slice(i);
+  }
+  function texText(t) {
+    t = String(t || "");
+    ["thanks", "footnote", "inst", "affil", "affiliation", "orcid", "email", "textsuperscript", "footnotemark", "label", "cite", "citep", "citet", "ref"].forEach(function (c) { t = dropCmd(t, c); });
+    t = t.replace(/\\([`'"^~cv])\s*\{?\s*\\?([A-Za-z])\}?/g, function (all, acc, ch) { return (ACCENTS[acc] || {})[ch] || ch; })
+      .replace(/\\ss\b/g, "ß").replace(/\\o\b/g, "ø").replace(/\\aa\b/g, "å")
+      .replace(/\$\^\{?[^$]*\}?\$/g, "").replace(/\$([^$]*)\$/g, "$1")
+      .replace(/\\(&|%|\$|#|_)/g, "$1").replace(/---/g, "—").replace(/--/g, "–").replace(/``|''/g, '"')
+      .replace(/\\\\(\[[^\]]*\])?/g, "\n").replace(/~/g, " ")
+      .replace(/\\[a-zA-Z]+\*?(\[[^\]]*\])?\s*/g, "").replace(/[{}]/g, "");
+    return t.split("\n").map(function (l) { return clean(l).replace(/\s+([.,;:)])/g, "$1"); }).filter(Boolean).join("\n");
+  }
+  function fromTex(src, fileName) {
+    src = String(src || "").replace(/(^|[^\\])%.*$/gm, "$1");   // comments
+    var doc = src.split(/\\begin\{document\}/)[1] || src;
+    var title = texText((args(src, "title")[0] || "").replace(/\\\\/g, " "));
+    var subtitle = texText(args(src, "subtitle")[0] || "");
+    if (!subtitle) { var m = title.match(/^(.{8,}?):\s+(.{4,})$/); if (m) { title = m[1]; subtitle = m[2]; } }
+    var affiliations = [].concat(args(src, "affil"), args(src, "affiliation"), args(src, "institute"), args(src, "address"))
+      .map(function (a) { return texText(a).replace(/\n/g, ", "); }).filter(Boolean);
+    var people = [], orcids = [];
+    args(src, "author").forEach(function (block) {
+      (block.match(/\d{4}-\d{4}-\d{4}-\d{3}[\dX]/g) || []).forEach(function (o) { orcids.push(o); });
+      // In \author{A \and B}, lines after "\\" are often the affiliation: keep the first line of each part.
+      block.split(/\\and\b|\\AND\b/).forEach(function (part) {
+        var lines = texText(part).split("\n");
+        lines.slice(1).forEach(function (l) { if (INSTITUTION.test(l)) affiliations.push(l); });
+        namesIn(lines[0] || "").forEach(function (n) { var sp = splitName(n); if (sp && looksLikeName(n)) people.push(sp); });
+      });
+    });
+    affiliations = uniq(affiliations);
+    var abstract = texText(env(doc, "abstract") || (args(src, "abstract")[0] || "")).replace(/\n/g, " ");
+    var kw = args(src, "keywords")[0] || env(doc, "keywords") || env(doc, "keyword") || args(src, "keyword")[0] || "";
+    var keywords = uniq(texText(kw.replace(/\\sep\b/g, ",")).split(/\s*[;,·•\n]\s*/).map(function (k) { return k.replace(/\.$/, ""); })
+      .filter(function (k) { return k.length > 1 && k.length < 60; })).slice(0, 12);
+    var ack = (doc.match(/\\(?:section|subsection)\*?\{(?:acknowledge?ments?|funding)\}([\s\S]{0,1500})/i) || [])[1] || "";
+    var fundText = texText([].concat(args(src, "thanks"), args(src, "funding"), [env(doc, "acknowledgments"), env(doc, "acknowledgements"), ack]).join(" "));
+    var all = texText(doc);
+    var english = (all.match(/\b(the|and|of|to|in|that|is)\b/gi) || []).length > all.split(/\s+/).length * 0.05;
+    var top = texText(src.split(/\\begin\{abstract\}/)[0]);
+    return {
+      source: "your file", fromFile: true, fileName: fileName || "", doi: "", foundDoi: findDoi(top),
+      type: "textDocument-preprint", title: title, subtitle: subtitle, date: today(),
+      abstract: clean(abstract), container: "", volume: "", issue: "", pages: "", publisher: "", place: "",
+      issn: [], isbn: [], url: "", language: english ? "English" : "", keywords: keywords, subjects: [],
+      creators: people.map(function (pp, k) {
+        return {given: pp.given, family: pp.family, name: "", role: "Author", orcid: orcids.length === people.length ? orcids[k] : "",
+          affiliation: affiliations.length === 1 ? affiliations[0] : ""};
+      }),
+      editors: [], funding: findFunding(fundText || all), license: null, licenseNote: "",
+      edition: "", event: null, institution: "", series: "", movedOrgs: [], affiliations: affiliations
+    };
+  }
+
+  return {fromPaper: fromPaper, fromTex: fromTex, docxLines: docxLines, textLines: textLines, findFunding: findFunding, splitName: splitName, findDoi: findDoi};
 });
